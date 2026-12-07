@@ -7,6 +7,18 @@ const METERS_PER_DEGREE = 111_320;
 const FRAME_MS = 1000 / 30;
 
 const params = new URLSearchParams(location.search);
+const mini = params.has("mini");
+const PLAYBACK = mini ? +(params.get("playback") ?? 1) : 1;
+if (mini && params.has("seed")) {
+  let seed = +params.get("seed") >>> 0;
+  Math.random = () => {
+    seed = (seed + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+if (mini) document.documentElement.classList.add("mini");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 
@@ -2571,9 +2583,9 @@ function showStop(area, stop, fly) {
 
   const camera = {
     center: stop.lngLat,
-    zoom: innerWidth < 768 ? 17.5 : 18,
+    zoom: mini ? +(params.get("zoom") ?? 16.9) : innerWidth < 768 ? 17.5 : 18,
     pitch: innerWidth < 768 ? 50 : 55,
-    bearing: sameArea ? state.map.getBearing() : Math.round(Math.random() * 40 - 20),
+    bearing: params.has("bearing") ? +params.get("bearing") : sameArea ? state.map.getBearing() : Math.round(Math.random() * 40 - 20),
     padding: trayInsets(),
   };
   if (state.weather.ready && !sameArea) updateSky(stop);
@@ -2769,6 +2781,7 @@ async function start() {
   });
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="https://registry.opendata.aws/dataforgood-fb-forests/">Canopy height © Meta &amp; WRI, CC BY 4.0</a>' }), "bottom-right");
   state.map = map;
+  if (mini) map.once("load", () => document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
   state.weather = new Weather(map, document.getElementById("weather"));
 
   showStop(area, stop, false);
@@ -2810,8 +2823,9 @@ async function start() {
     if (!running) return;
     requestAnimationFrame(tick);
     if (now - last < FRAME_MS - 2) return;
-    const dt = Math.min((now - last) / 1000, 0.1);
+    const dt = Math.min((now - last) / 1000, 0.1) * PLAYBACK;
     last = now;
+    if (mini) window.simTime = (window.simTime ?? 0) + dt;
     for (const bus of state.buses) bus.step(dt, state.buses);
     state.map.triggerRepaint();
     if (++frame % 6 === 0) updateCrowding();
@@ -2819,7 +2833,7 @@ async function start() {
     state.weather.step(now, dt);
   };
   requestAnimationFrame(tick);
-  locateIfAllowed();
+  if (!mini) locateIfAllowed();
   setInterval(() => updateSky(state.stop), FEED_TTL * 2);
   document.addEventListener("visibilitychange", () => {
     running = !document.hidden;

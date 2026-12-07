@@ -27,7 +27,7 @@
 <meta name="twitter:site" content="@nsjunxiu">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-<link rel="preload" as="image" href="/images/site/phone-route.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="/images/site/demo-loop-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 <style>
 .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-block: 56px 32px; }
@@ -40,6 +40,9 @@
 .hero-phones .front { width: min(300px, 62vw); position: relative; z-index: 1; }
 .hero-phones .back { width: min(250px, 52vw); margin-left: -110px; margin-top: 70px; }
 .phone img, .phone { display: block; }
+.live { position: relative; aspect-ratio: 720 / 1469; }
+.live .screen { position: absolute; left: 5.1%; top: 2.2%; width: 89.8%; height: 95.6%; object-fit: cover; border-radius: 13.6% / 6.3%; background: #ecebe6; }
+.live picture { position: relative; }
 .phone img { width: 100%; height: auto; filter: drop-shadow(0 28px 36px rgb(0 0 0 / 22%)); }
 @media (prefers-color-scheme: dark) { .phone img { filter: drop-shadow(0 28px 40px rgb(255 122 82 / 16%)); } }
 
@@ -164,11 +167,15 @@
       <p class="fine">Free to download. Live data from LTA DataMall.</p>
     </div>
     <div class="hero-phones">
-      <picture class="phone front">
-        <source type="image/avif" srcset="/images/site/phone-route.avif">
-        <source type="image/webp" srcset="/images/site/phone-route.webp">
-        <img src="/images/site/phone-route.png" width="720" height="1469" fetchpriority="high" alt="Next Stop on iPhone: bus 14 on its route on a 3D map, with arrival times in 2, 9 and 15 minutes and whether seats are available">
-      </picture>
+      <div class="phone front live">
+        <video class="screen" muted loop playsinline preload="none" poster="/images/site/demo-loop-poster.jpg" width="540" height="1170" aria-label="Buses driving along Nicoll Highway to a bus stop on Next Stop's 3D map, with the stop's next buses below">
+          <source data-src="/images/site/demo-loop.mp4" type="video/mp4">
+        </video>
+        <picture>
+          <source type="image/webp" srcset="/images/site/iphone-frame.webp">
+          <img src="/images/site/iphone-frame.png" width="720" height="1469" alt="">
+        </picture>
+      </div>
       <picture class="phone back">
         <source type="image/avif" srcset="/images/site/phone-tidy.avif">
         <source type="image/webp" srcset="/images/site/phone-tidy.webp">
@@ -444,6 +451,18 @@
     </section>
   </div>
 </main>
+<script>
+(() => {
+  const video = document.querySelector(".live video");
+  if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const start = () => {
+    video.querySelectorAll("source[data-src]").forEach((source) => { source.src = source.dataset.src; });
+    video.load();
+    new IntersectionObserver(([entry]) => { if (entry.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(video);
+  };
+  if (document.readyState === "complete") setTimeout(start, 300); else addEventListener("load", () => setTimeout(start, 300), { once: true });
+})();
+</script>
 
 <footer class="site-footer">
   <div class="shell">
