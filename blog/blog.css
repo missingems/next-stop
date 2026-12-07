@@ -8,16 +8,6 @@
 }
 body.blog { margin: 0; background: var(--blog-paper); color: var(--blog-ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
 .blog img { max-width: 100%; height: auto; }
-.blog-header, .blog-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; width: min(100% - 36px, 1100px); margin-inline: auto; }
-.blog-header { min-height: 68px; border-bottom: 1px solid var(--blog-rule); }
-.blog-header .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 760; line-height: 1.1; color: inherit; }
-.blog-header .brand img { border-radius: 10px; }
-.blog-header .brand-city { display: block; font-size: .7rem; font-weight: 600; color: var(--blog-muted); margin-top: 3px; }
-.blog-header nav, .blog-footer nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.blog-header nav a, .blog-footer a { font-size: .9rem; font-weight: 650; text-decoration: none; color: inherit; }
-.blog-header .header-download { border: 1px solid #aab4a8; border-radius: 30px; padding: 7px 12px; }
-.blog-footer { padding-block: 22px; margin-top: 40px; border-top: 1px solid var(--blog-rule); font-size: .85rem; color: var(--blog-muted); }
-.blog-footer p { margin: 0; }
 .blog-main { width: min(100% - 36px, 720px); margin-inline: auto; padding-block: 30px 10px; }
 .crumbs { margin: 0 0 14px; font-size: .85rem; color: var(--blog-muted); }
 .crumbs a { color: var(--blog-green); text-underline-offset: 3px; }
@@ -51,3 +41,4 @@ body.blog { margin: 0; background: var(--blog-paper); color: var(--blog-ink); fo
   .blog-main { padding-top: 48px; }
   .shot img { width: 300px; }
 }
+.blog-main .lede { color: var(--blog-muted); }
