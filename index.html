@@ -1,62 +1,457 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-SG">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Next Stop shows every bus arriving near you on a calm 3D map of Singapore. This demo drives simulated buses on real routes.">
-<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11161d" media="(prefers-color-scheme: dark)">
-<title>Next Stop – Singapore bus arrivals</title>
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="demo.css">
+<script>if (/[?&](stop|area|style)=/.test(location.search)) location.replace("demo.html" + location.search + location.hash);</script>
+<title>Next Stop – Singapore bus arrival times, MRT &amp; LRT on a 3D map</title>
+<meta name="description" content="Live Singapore bus arrival times with seats and bus type, MRT and LRT timings, and every bus on a 3D map. Free on iPhone, iPad and Apple Watch.">
+<link rel="canonical" href="https://nextstopsg.app/">
+<meta name="apple-itunes-app" content="app-id=1487419506">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Stop">
+<meta property="og:locale" content="en_SG">
+<meta property="og:title" content="Next Stop – Singapore bus arrival times on a live 3D map">
+<meta property="og:description" content="SG bus timing with seats and bus type, MRT and LRT timings, and your bus driving on a 3D map. Free on iPhone, iPad and Apple Watch.">
+<meta property="og:url" content="https://nextstopsg.app/">
+<meta property="og:image" content="https://nextstopsg.app/images/site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Next Stop on iPhone: a bus route on a 3D map of Singapore with live arrival times">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Next Stop – Singapore bus arrival times on a live 3D map">
+<meta name="twitter:description" content="SG bus timing with seats and bus type, MRT and LRT timings, and your bus driving on a 3D map.">
+<meta name="twitter:image" content="https://nextstopsg.app/images/site/share.jpg">
+<meta name="twitter:site" content="@nsjunxiu">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" as="image" href="/images/site/phone-route.avif" type="image/avif" fetchpriority="high">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-block: 56px 32px; }
+.hero h1 { font-family: var(--display); font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; margin: 12px 0 18px; text-wrap: balance; }
+.hero h1 span { color: var(--accent-text); }
+.hero .sub { font-size: clamp(1.08rem, 1.7vw, 1.3rem); color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.fine { margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
+.hero-phones { position: relative; display: flex; justify-content: center; min-height: 0; }
+.hero-phones .front { width: min(300px, 62vw); position: relative; z-index: 1; }
+.hero-phones .back { width: min(250px, 52vw); margin-left: -110px; margin-top: 70px; }
+.phone img, .phone { display: block; }
+.phone img { width: 100%; height: auto; filter: drop-shadow(0 28px 36px rgb(0 0 0 / 22%)); }
+@media (prefers-color-scheme: dark) { .phone img { filter: drop-shadow(0 28px 40px rgb(255 122 82 / 16%)); } }
+
+.trust { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: center; padding: 22px 0; margin-top: 24px; margin-bottom: 0; list-style: none; border-block: 1px solid var(--rule); color: var(--muted); font-size: .95rem; }
+.trust strong { color: var(--ink); font-weight: 600; }
+
+.section-head { text-align: center; max-width: 720px; margin: 88px auto 8px; }
+.section-head h2 { font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -.025em; margin: 6px 0 12px; text-wrap: balance; }
+.section-head p { color: var(--muted); font-size: 1.15rem; margin: 0; }
+
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-block: 56px; border-bottom: 1px solid var(--rule); }
+.feature:last-of-type { border-bottom: 0; }
+.feature.flip .copy { order: 2; }
+.feature h3 { font-family: var(--display); font-size: clamp(1.6rem, 3.2vw, 2.25rem); line-height: 1.12; letter-spacing: -.02em; margin: 6px 0 14px; text-wrap: balance; }
+.feature p { color: var(--muted); font-size: 1.08rem; margin: 0 0 12px; max-width: 46ch; }
+.feature ul { margin: 6px 0 0; padding-left: 1.1em; color: var(--muted); }
+.feature li { margin: 4px 0; }
+.pro { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-family: var(--font); font-size: .75rem; font-weight: 600; letter-spacing: .02em; vertical-align: middle; }
+.media { display: flex; justify-content: center; align-items: flex-start; gap: 18px; }
+.media .phone { width: min(270px, 64vw); }
+.media.pair .phone { width: min(230px, 42vw); }
+.media.pair .phone + .phone { margin-top: 48px; }
+.media.trio { gap: 12px; }
+.media.trio .phone { width: min(190px, calc((100vw - 32px - 24px) / 3)); }
+.media.trio .phone:nth-child(2) { margin-top: 36px; }
+.card-shot { margin: 0; border-radius: 26px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.card-shot img { display: block; width: 100%; height: auto; }
+.media .card-shot.import { width: min(230px, 42vw); margin-top: 48px; }
+.media .card-shot.widget { width: min(420px, 100%); }
+.watch-row { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); gap: 16px; justify-content: center; }
+.watch-row .card-shot { border-radius: 34px; background: #000; }
+
+.demo { margin-top: 88px; padding: 48px 32px; border-radius: 32px; background: var(--surface); display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.demo h2 { font-family: var(--display); font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; margin: 6px 0 12px; }
+.demo p { color: var(--muted); margin: 0 0 22px; font-size: 1.08rem; max-width: 44ch; }
+.demo .themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.demo .themes img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.demo .themes span { display: block; margin-top: 4px; font-size: .82rem; color: var(--muted); }
+
+.faq { max-width: 760px; margin: 0 auto; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative; font-size: 1.1rem; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq details p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+
+.guides { margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.closing { text-align: center; margin-top: 96px; }
+.closing h2 { font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -.025em; line-height: 1.08; margin: 0 0 12px; }
+.closing p { color: var(--muted); margin: 0 0 24px; font-size: 1.12rem; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 8px; text-align: left; }
+  .hero-phones .front { width: min(250px, 58vw); }
+  .hero-phones .back { width: min(205px, 46vw); margin-left: -84px; margin-top: 56px; }
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; padding-block: 44px; }
+  .feature.flip .copy { order: 0; }
+  .section-head { margin-top: 64px; }
+  .demo { grid-template-columns: 1fr; padding: 32px 20px; border-radius: 24px; margin-top: 64px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://nextstopsg.app/#app",
+  "name": "Next Stop",
+  "alternateName": "Next Stop: Singapore bus and MRT arrivals",
+  "description": "Live Singapore bus arrival times with seats and bus type, MRT and LRT timings, and every bus on a 3D map, for iPhone, iPad and Apple Watch.",
+  "url": "https://nextstopsg.app/",
+  "image": "https://nextstopsg.app/images/site/share.jpg",
+  "screenshot": "https://nextstopsg.app/images/site/phone-route.png",
+  "installUrl": "https://apps.apple.com/sg/app/id1487419506",
+  "downloadUrl": "https://apps.apple.com/sg/app/id1487419506",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "iOS, iPadOS, watchOS",
+  "inLanguage": ["en", "zh-Hans", "zh-Hant", "ms", "ta", "ja", "ko"],
+  "areaServed": { "@type": "Country", "name": "Singapore" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Next Stop free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Next Stop is free to download, and live bus arrivals, MRT and LRT timings, the 3D map, favourites, widgets and the Apple Watch app are free. Next Stop Pro is an optional subscription that adds Live Activities, arrival and drop-off alerts, train service alerts, Siri shortcuts, extra map styles, app icons and live weather on the map." } },
+    { "@type": "Question", "name": "Where do the bus arrival times come from?", "acceptedAnswer": { "@type": "Answer", "text": "Bus arrival times, seat availability and bus type come from LTA DataMall, the Land Transport Authority's official open data service. They are the same live estimates used across Singapore, refreshed while you watch." } },
+    { "@type": "Question", "name": "Does Next Stop cover MRT and LRT?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every MRT and LRT line is drawn on the map. Pick a station to see the next trains in each direction, how often they run, the service status and how crowded the line is." } },
+    { "@type": "Question", "name": "Does it show NUS and NTU campus shuttles?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On iPhone and iPad, NUS and NTU campus shuttle stops appear alongside public bus stops, with live arrivals and the shuttle routes on the map, using the universities' public shuttle feeds." } },
+    { "@type": "Question", "name": "Does Next Stop work on Apple Watch?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Apple Watch app shows the bus stops and MRT stations near you with arrival times, complications for your watch face, and can start a Live Activity for your bus." } },
+    { "@type": "Question", "name": "Which languages does Next Stop support?", "acceptedAnswer": { "@type": "Answer", "text": "English, Simplified Chinese, Traditional Chinese, Malay, Tamil, Japanese and Korean. The app follows your iPhone's language." } }
+  ]
+}
+</script>
 </head>
 <body>
-<div id="map"></div>
-<div id="shade" aria-hidden="true"></div>
-<div id="haze" aria-hidden="true"></div>
-<canvas id="weather" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell">
+    <a class="brand" href="/" aria-current="page"><img src="/icon.png" alt="" width="30" height="30">Next Stop</a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-optional" href="#features">Features</a>
+      <a class="nav-optional" href="/demo.html">Live demo</a>
+      <a href="/blog/">Guides</a>
+      <a class="header-download" href="https://apps.apple.com/sg/app/id1487419506">Get the app</a>
+    </nav>
+  </div>
+</header>
 
-<aside class="tray" aria-label="A bus stop in Singapore">
-  <div class="grabber" aria-hidden="true"></div>
-  <div class="tray-head">
-    <div id="stop" class="stop"><b></b><span><code></code> <i></i></span></div>
-    <button id="find" type="button" aria-label="Search for a bus stop" title="Search bus stops" aria-expanded="false" aria-controls="search">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-    </button>
-    <button id="locate" type="button" aria-label="Show the bus stop nearest to me" title="Nearest bus stop">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.6 1.4 1.4 6.6c.2.8 1.4.9 1.7.1z" fill="currentColor"/></svg>
-    </button>
-    <button id="shuffle" type="button" aria-label="Show another bus stop" title="Another bus stop">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2.9 4.3 2.6l2.4 4.8c1.1 1.7 2.3 2.6 4.3 2.6H21M3 17h3.5c2 0 3.2-.9 4.3-2.6M13.2 9.6c1.1-1.7 2.3-2.6 4.3-2.6H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+<main id="main">
+  <section class="shell hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">For iPhone, iPad and Apple Watch</p>
+      <h1 id="title">Singapore bus arrival times, <span>live on a 3D map</span></h1>
+      <p class="sub">SG bus timing for every stop, with seats and bus type, MRT and LRT timing for every line, and your bus driving towards you on a 3D map of Singapore.</p>
+      <div class="actions">
+        <a class="badge-link" href="https://apps.apple.com/sg/app/id1487419506"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
+        <a class="button button-quiet" href="/demo.html">Try the live demo&nbsp;›</a>
+      </div>
+      <p class="fine">Free to download. Live data from LTA DataMall.</p>
+    </div>
+    <div class="hero-phones">
+      <picture class="phone front">
+        <source type="image/avif" srcset="/images/site/phone-route.avif">
+        <source type="image/webp" srcset="/images/site/phone-route.webp">
+        <img src="/images/site/phone-route.png" width="720" height="1469" fetchpriority="high" alt="Next Stop on iPhone: bus 14 on its route on a 3D map, with arrival times in 2, 9 and 15 minutes and whether seats are available">
+      </picture>
+      <picture class="phone back">
+        <source type="image/avif" srcset="/images/site/phone-tidy.avif">
+        <source type="image/webp" srcset="/images/site/phone-tidy.webp">
+        <img src="/images/site/phone-tidy.png" width="600" height="1224" alt="The MRT and LRT map in Next Stop with next train times at a nearby station">
+      </picture>
+    </div>
+  </section>
+
+  <ul class="shell trust" aria-label="At a glance">
+    <li><strong>Every bus stop</strong> in Singapore</li>
+    <li><strong>Every MRT and LRT</strong> line</li>
+    <li><strong>Live data</strong> from LTA DataMall</li>
+    <li><strong>No account</strong>, no ads, no tracking</li>
+  </ul>
+
+  <div class="section-head shell" id="features">
+    <p class="eyebrow">Features</p>
+    <h2>Know when your bus comes, and where it is now</h2>
+    <p>Everything you need to catch the next bus or train, in one calm map.</p>
   </div>
-  <div id="search" class="search" hidden>
-    <input id="search-input" type="search" placeholder="Stop name, code or road" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search bus stops" aria-controls="search-results">
-    <ul id="search-results" aria-label="Matching bus stops"></ul>
-  </div>
-  <div class="timeline">
-    <div class="track"><span class="now"></span><div id="plates"></div></div>
-    <div class="ticks" aria-hidden="true"><span>Now</span><span style="--at: 0.5">5</span><span style="--at: 0.7071">10</span><span style="--at: 0.866">15</span><span>20m</span></div>
-  </div>
-  <div class="cta">
-    <ul class="themes" aria-label="Map styles in the app">
-      <li><button type="button" data-style="classic" aria-pressed="true"><img src="images/themes/classic.jpg" alt="" width="144" height="81"><span>Classic</span></button></li>
-      <li><button type="button" data-style="monochrome" aria-pressed="false"><img src="images/themes/monochrome.jpg" alt="" width="144" height="81"><span>Monochrome</span></button></li>
-      <li><button type="button" data-style="dithered" aria-pressed="false"><img src="images/themes/dithered.jpg" alt="" width="144" height="81"><span>Dithered</span></button></li>
-      <li><button type="button" data-style="muffin" aria-pressed="false"><img src="images/themes/muffin.jpg" alt="" width="144" height="81"><span>Muffin</span></button></li>
+
+  <div class="shell">
+    <section class="feature" aria-labelledby="f-arrivals">
+      <div class="copy">
+        <p class="eyebrow">Live bus arrivals</p>
+        <h3 id="f-arrivals">The next three buses at every stop near you</h3>
+        <p>Open the app and the stops around you are already there, each with live arrival times for every service. Pull up a bus to see whether it has seats, standing room or is full, and whether it is a single deck, double deck or bendy bus.</p>
+        <p>Search by stop code, road or stop name, or just look at the map.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-stoplist.avif">
+          <source type="image/webp" srcset="/images/site/phone-stoplist.webp">
+          <img src="/images/site/phone-stoplist.png" width="600" height="1224" loading="lazy" decoding="async" alt="A list of buses at a stop, each with its next three arrival times in minutes">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f-trains">
+      <div class="copy">
+        <p class="eyebrow">MRT and LRT timing</p>
+        <h3 id="f-trains">Every MRT and LRT line on the map</h3>
+        <p>Every MRT and LRT line is drawn on the map, labelled with the stations you know. Pick a station for the next trains in each direction, how often they run, whether service is normal and how crowded the line is right now.</p>
+        <p>Follow a line to see the whole route and the minutes between stations.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-trainline.avif">
+          <source type="image/webp" srcset="/images/site/phone-trainline.webp">
+          <img src="/images/site/phone-trainline.png" width="600" height="1224" loading="lazy" decoding="async" alt="An MRT line highlighted on the map, with a station's next trains, crowd level and operating hours">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="f-map">
+      <div class="copy">
+        <p class="eyebrow">Live bus on a 3D map</p>
+        <h3 id="f-map">Watch your bus drive to you</h3>
+        <p>Buses glide along their real routes on a 3D map of Singapore, with buildings and trees, so you can see how close your bus really is and whether you have time to grab a coffee.</p>
+        <p>Pick any bus to see its route, every stop it calls at and when it will reach each one.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-follow.avif">
+          <source type="image/webp" srcset="/images/site/phone-follow.webp">
+          <img src="/images/site/phone-follow.png" width="600" height="1224" loading="lazy" decoding="async" alt="A bus driving along its route between buildings and trees on a 3D map">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f-live">
+      <div class="copy">
+        <p class="eyebrow">Live Activities</p>
+        <h3 id="f-live">Your bus on the Lock Screen <span class="pro">Pro</span></h3>
+        <p>Start a Live Activity from any bus and it stays on your Lock Screen and in the Dynamic Island. Watch the minutes count down and the stops tick by without unlocking your phone.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-lock.avif">
+          <source type="image/webp" srcset="/images/site/phone-lock.webp">
+          <img src="/images/site/phone-lock.png" width="600" height="1224" loading="lazy" decoding="async" alt="The Lock Screen with a Live Activity showing bus 14 arriving in 3 minutes, 4 stops away">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="f-alerts">
+      <div class="copy">
+        <p class="eyebrow">Arrival and drop-off alerts</p>
+        <h3 id="f-alerts">A nudge before your bus comes, and before you get off <span class="pro">Pro</span></h3>
+        <p>While you follow a bus, Next Stop reminds you before it arrives and again as it pulls in, with a map of where it is. Choose up to three reminders.</p>
+        <p>On board, tell it where you are getting off and you get a heads-up as the bus nears your stop, even if you are reading or dozing.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-alert.avif">
+          <source type="image/webp" srcset="/images/site/phone-alert.webp">
+          <img src="/images/site/phone-alert.png" width="600" height="1224" loading="lazy" decoding="async" alt="A notification saying bus 190 is arriving, with a map of the bus approaching the stop">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f-siri">
+      <div class="copy">
+        <p class="eyebrow">Siri</p>
+        <h3 id="f-siri">Just ask Siri when the bus is coming <span class="pro">Pro</span></h3>
+        <p>Ask Siri for the buses at a stop and the arrival times show right in Siri, without opening the app. Add your everyday stops as shortcuts and ask hands-free.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-siri.avif">
+          <source type="image/webp" srcset="/images/site/phone-siri.webp">
+          <img src="/images/site/phone-siri.png" width="600" height="1224" loading="lazy" decoding="async" alt="Siri answering with the bus services and arrival times at a stop">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="f-favs">
+      <div class="copy">
+        <p class="eyebrow">Favourites</p>
+        <h3 id="f-favs">Folders for the buses you take most</h3>
+        <p>Save the stops and services you use every day and sort them into folders like Home, Work or Weekend. Your favourites sync between your devices through iCloud.</p>
+        <p>Moving from another bus app? Take screenshots of your old favourites list and Next Stop reads them on your iPhone, so you can check every match before anything is added. Screenshots are never uploaded.</p>
+      </div>
+      <div class="media pair">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-fav.avif">
+          <source type="image/webp" srcset="/images/site/phone-fav.webp">
+          <img src="/images/site/phone-fav.png" width="600" height="1224" loading="lazy" decoding="async" alt="Favourites with Home and Work folders and the next buses at each saved stop">
+        </picture>
+        <picture class="card-shot import">
+          <source type="image/avif" srcset="/images/site/card-import.avif">
+          <source type="image/webp" srcset="/images/site/card-import.webp">
+          <img src="/images/site/card-import.jpg" width="600" height="1222" loading="lazy" decoding="async" alt="Importing favourites: stops and services found in screenshots, ready to add">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f-widgets">
+      <div class="copy">
+        <p class="eyebrow">Widgets</p>
+        <h3 id="f-widgets">Your stops at a glance on the Home Screen</h3>
+        <p>Add a widget to see the next buses at your favourite stops without opening the app.</p>
+      </div>
+      <div class="media">
+        <picture class="card-shot widget">
+          <source type="image/avif" srcset="/images/site/card-widget.avif">
+          <source type="image/webp" srcset="/images/site/card-widget.webp">
+          <img src="/images/site/card-widget.jpg" width="720" height="751" loading="lazy" decoding="async" alt="A large Home Screen widget with arrival times for four bus stops">
+        </picture>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="f-watch">
+      <div class="copy">
+        <p class="eyebrow">Apple Watch</p>
+        <h3 id="f-watch">Bus and train times on your wrist</h3>
+        <p>Raise your wrist for the stops and stations nearest you, with the next buses and trains. Add a complication to your watch face and start a Live Activity for your bus right from the watch.</p>
+      </div>
+      <div class="media">
+        <div class="watch-row">
+          <picture class="card-shot">
+            <source type="image/avif" srcset="/images/site/watch-nearby.avif">
+            <source type="image/webp" srcset="/images/site/watch-nearby.webp">
+            <img src="/images/site/watch-nearby.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing the nearest bus stop and its next buses">
+          </picture>
+          <picture class="card-shot">
+            <source type="image/avif" srcset="/images/site/watch-bus.avif">
+            <source type="image/webp" srcset="/images/site/watch-bus.webp">
+            <img src="/images/site/watch-bus.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing a bus arriving in 1 minute with seats available">
+          </picture>
+          <picture class="card-shot">
+            <source type="image/avif" srcset="/images/site/watch-train.avif">
+            <source type="image/webp" srcset="/images/site/watch-train.webp">
+            <img src="/images/site/watch-train.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing the next MRT trains at a station">
+          </picture>
+          <picture class="card-shot">
+            <source type="image/avif" srcset="/images/site/watch-line.avif">
+            <source type="image/webp" srcset="/images/site/watch-line.webp">
+            <img src="/images/site/watch-line.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing the stations along an MRT line">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f-looks">
+      <div class="copy">
+        <p class="eyebrow">Map looks</p>
+        <h3 id="f-looks">One city, your style</h3>
+        <p>Switch between the Classic map and satellite imagery, or repaint the whole city in Monochrome, Pixel Art or the playful Kids style, buses and trees included.</p>
+        <p>With live weather, rain clouds and thunderstorms roll across the map as they happen, so you know whether to bring an umbrella. <span class="pro">Pro</span></p>
+      </div>
+      <div class="media trio">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-satellite.avif">
+          <source type="image/webp" srcset="/images/site/phone-satellite.webp">
+          <img src="/images/site/phone-satellite.png" width="600" height="1224" loading="lazy" decoding="async" alt="The map with satellite imagery">
+        </picture>
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-muffin.avif">
+          <source type="image/webp" srcset="/images/site/phone-muffin.webp">
+          <img src="/images/site/phone-muffin.png" width="600" height="1224" loading="lazy" decoding="async" alt="The Kids map style with a puppy riding the bus">
+        </picture>
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-storm.avif">
+          <source type="image/webp" srcset="/images/site/phone-storm.webp">
+          <img src="/images/site/phone-storm.png" width="600" height="1224" loading="lazy" decoding="async" alt="The map at night with rain falling over the city">
+        </picture>
+      </div>
+    </section>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <div>
+        <p class="eyebrow">Live demo</p>
+        <h2 id="demo-title">Try Next Stop in your browser</h2>
+        <p>Pick any bus stop in Singapore and watch buses drive their real routes on a 3D map. The demo uses simulated buses on real routes; the app uses live arrivals.</p>
+        <a class="button" href="/demo.html">Try the live demo</a>
+      </div>
+      <ul class="themes" aria-label="Map styles you can try in the demo">
+        <li><img src="/images/themes/classic.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>Classic</span></li>
+        <li><img src="/images/themes/monochrome.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>Monochrome</span></li>
+        <li><img src="/images/themes/dithered.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>Pixel Art</span></li>
+        <li><img src="/images/themes/muffin.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>Kids</span></li>
+      </ul>
+    </section>
+
+    <div class="section-head" id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is Next Stop free?</summary>
+        <p>Yes. Next Stop is free to download, and live bus arrivals, MRT and LRT timings, the 3D map, favourites, widgets and the Apple Watch app are free. Next Stop Pro is an optional subscription that adds Live Activities, arrival and drop-off alerts, train service alerts, Siri shortcuts, extra map styles, app icons and live weather on the map.</p>
+      </details>
+      <details>
+        <summary>Where do the bus arrival times come from?</summary>
+        <p>Bus arrival times, seat availability and bus type come from LTA DataMall, the Land Transport Authority's official open data service. They are the same live estimates used across Singapore, refreshed while you watch.</p>
+      </details>
+      <details>
+        <summary>Does Next Stop cover MRT and LRT?</summary>
+        <p>Yes. Every MRT and LRT line is drawn on the map. Pick a station to see the next trains in each direction, how often they run, the service status and how crowded the line is.</p>
+      </details>
+      <details>
+        <summary>Does it show NUS and NTU campus shuttles?</summary>
+        <p>Yes. On iPhone and iPad, NUS and NTU campus shuttle stops appear alongside public bus stops, with live arrivals and the shuttle routes on the map, using the universities' public shuttle feeds.</p>
+      </details>
+      <details>
+        <summary>Does Next Stop work on Apple Watch?</summary>
+        <p>Yes. The Apple Watch app shows the bus stops and MRT stations near you with arrival times, complications for your watch face, and can start a Live Activity for your bus.</p>
+      </details>
+      <details>
+        <summary>Which languages does Next Stop support?</summary>
+        <p>English, Simplified Chinese, Traditional Chinese, Malay, Tamil, Japanese and Korean. The app follows your iPhone's language.</p>
+      </details>
+    </div>
+
+    <div class="section-head" id="guides">
+      <p class="eyebrow">Guides</p>
+      <h2>Get more out of your commute</h2>
+    </div>
+    <ul class="card-list guides">
+      <li><a href="/blog/get-the-most-out-of-next-stop/"><strong>How to get the most out of Next Stop</strong><span>A tour of the map, favourites and the features most people miss.</span></a></li>
+      <li><a href="/blog/never-miss-your-bus-live-activities-and-alerts/"><strong>Never miss your bus</strong><span>Live Activities, arrival alerts and drop-off alerts, set up in a minute.</span></a></li>
+      <li><a href="/blog/singapore-bus-arrival-times-explained/"><strong>Singapore bus arrival times, explained</strong><span>Where the times come from, what the seat colours mean and why buses bunch.</span></a></li>
+      <li><a href="/blog/mrt-and-lrt-timings-in-next-stop/"><strong>MRT and LRT timings in Next Stop</strong><span>Train times, service status and crowd levels for every line.</span></a></li>
+      <li><a href="/blog/siri-widgets-and-apple-watch/"><strong>Siri, widgets and Apple Watch</strong><span>Check your bus without opening the app.</span></a></li>
     </ul>
-    <p id="style-note" class="style-note" hidden></p>
-    <a class="download" href="https://apps.apple.com/sg/app/nextstop-singapore/id1487419506" rel="noopener"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="150" height="50"></a>
-    <a class="how" href="interpolation.html">How bus interpolation works</a>
-  </div>
-  <p class="credit"><a href="https://x.com/nsjunxiu" rel="noopener">made by @nsjunxiu</a><span aria-hidden="true">·</span><a href="support/">Support</a><span aria-hidden="true">·</span><a href="privacy.html">Privacy</a></p>
-</aside>
 
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-<script src="muffin.js"></script>
-<script src="demo.js"></script>
-<script src="map-styles.js"></script>
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">Catch the next one.</h2>
+      <p>Next Stop is free on iPhone, iPad and Apple Watch.</p>
+      <a class="badge-link" href="https://apps.apple.com/sg/app/id1487419506"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy"></a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/demo.html">Live demo</a><a href="/blog/">Guides</a><a href="/support/">Support</a><a href="/privacy.html">Privacy</a><a href="/interpolation.html">How bus interpolation works</a><a href="https://apps.apple.com/sg/app/id1487419506">App Store</a>
+    </nav>
+    <p>Next Stop is an independent app made in Singapore. Bus arrival data from LTA DataMall, Land Transport Authority. Map data © OpenStreetMap contributors. Apple, the Apple logo, iPhone, Apple Watch and Siri are trademarks of Apple Inc.</p>
+  </div>
+</footer>
 </body>
 </html>
