@@ -35,7 +35,23 @@
 .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-block: 56px 32px; }
 .hero h1 { font-family: var(--display); font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; margin: 12px 0 18px; text-wrap: balance; }
 .hero h1 span { color: var(--accent-text); }
-.hero .sub { font-size: clamp(1.08rem, 1.7vw, 1.3rem); color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
+.hero .sub { font-size: clamp(1.08rem, 1.7vw, 1.3rem); color: var(--muted); max-width: 34ch; margin: 0 0 24px; }
+.finder { position: relative; max-width: 440px; margin: 0 0 26px; }
+.finder label { display: block; font-family: var(--display); font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: 10px; }
+.finder .field { display: flex; align-items: center; gap: 10px; padding: 0 18px; height: 54px; border-radius: 999px; background: var(--bg); border: 2px solid var(--accent); color: var(--muted); box-shadow: 0 8px 24px -12px rgb(239 82 43 / 55%); }
+.finder .field:focus-within { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 2px; }
+.finder input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 1.05rem; -webkit-appearance: none; appearance: none; }
+.finder input::-webkit-search-cancel-button { -webkit-appearance: none; }
+#stop-results { position: absolute; z-index: 4; left: 0; right: 0; top: 100px; margin: 0; padding: 6px; list-style: none; border-radius: 20px; background: var(--bg); border: 1px solid var(--rule); box-shadow: var(--shadow); }
+#stop-results li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 14px; cursor: pointer; }
+#stop-results li[aria-selected="true"], #stop-results li:hover { background: var(--surface); }
+#stop-results b { font-weight: 600; }
+#stop-results span { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.finder-note { margin: 10px 4px 0; color: var(--muted); font-size: .92rem; min-height: 1.4em; }
+.finder-note strong { color: var(--ink); }
+.stage { overflow: hidden; }
+.stage iframe { display: block; width: 393px; height: 852px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.sample-note { margin: 0; color: var(--muted); font-size: .82rem; text-align: center; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .fine { margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
 .hero-phones { position: relative; display: flex; justify-content: center; min-height: 0; }
@@ -61,27 +77,34 @@
 .section-head h2 { font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -.025em; margin: 6px 0 12px; text-wrap: balance; }
 .section-head p { color: var(--muted); font-size: 1.15rem; margin: 0; }
 
-.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-block: 56px; border-bottom: 1px solid var(--rule); }
-.feature:last-of-type { border-bottom: 0; }
-.feature.flip .copy { order: 2; }
-.feature h3 { font-family: var(--display); font-size: clamp(1.6rem, 3.2vw, 2.25rem); line-height: 1.12; letter-spacing: -.02em; margin: 6px 0 14px; text-wrap: balance; }
-.feature p { color: var(--muted); font-size: 1.08rem; margin: 0 0 12px; max-width: 46ch; }
-.feature ul { margin: 6px 0 0; padding-left: 1.1em; color: var(--muted); }
-.feature li { margin: 4px 0; }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 40px; }
+.tile { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; padding: 28px 28px 0; border-radius: 28px; background: var(--surface); overflow: hidden; }
+.tile.s3 { grid-column: span 3; }
+.tile.s4 { grid-column: span 4; }
+.tile.s6 { grid-column: span 6; }
+.tile.full { padding-bottom: 28px; }
+.tile.dark { background: #111113; color: #f5f5f7; }
+.tile.dark p:not(.eyebrow) { color: #a1a1a6; }
+.tile.dark .eyebrow { color: #ff8a66; }
+.tile.dark .pro { background: #2c2c30; color: #f5f5f7; }
+.tile h3 { font-family: var(--display); font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.14; letter-spacing: -.02em; margin: 6px 0 10px; text-wrap: balance; }
+.tile p { color: var(--muted); font-size: 1rem; margin: 0 0 10px; }
 .pro { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-family: var(--font); font-size: .75rem; font-weight: 600; letter-spacing: .02em; vertical-align: middle; }
-.media { display: flex; justify-content: center; align-items: flex-start; gap: 18px; }
-.media .phone { width: min(270px, 64vw); }
-.media.pair .phone { width: min(230px, 42vw); }
-.media.pair .phone + .phone { margin-top: 48px; }
-.media.trio { gap: 12px; }
-.media.trio .phone { width: min(190px, calc((100vw - 32px - 24px) / 3)); }
-.media.trio .phone:nth-child(2) { margin-top: 36px; }
-.card-shot { margin: 0; border-radius: 26px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.tile .media { display: flex; justify-content: center; align-items: flex-start; gap: 14px; margin-top: auto; padding-top: 18px; max-height: 360px; overflow: hidden; }
+.tile .media .phone { width: min(220px, 70%); flex: none; }
+.tile .media.pair .phone, .tile .media.pair .card-shot { width: 47%; }
+.tile .media.pair .card-shot.import { margin-top: 28px; border-radius: 16px 16px 0 0; }
+.tile.full .media { max-height: none; overflow: visible; }
+.tile.row { flex-direction: row; align-items: stretch; gap: 28px; }
+.tile.row .copy { flex: 1 1 0; align-self: center; padding-bottom: 28px; }
+.tile.row .media { flex: 1 1 0; margin-top: 0; padding-top: 0; align-self: flex-end; max-height: 380px; }
+.tile.row .media.trio { flex: 1.5 1 0; gap: 12px; }
+.tile.row .media.trio .phone { width: 31%; }
+.card-shot { margin: 0; border-radius: 22px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
 .card-shot img { display: block; width: 100%; height: auto; }
-.media .card-shot.import { width: min(230px, 42vw); margin-top: 48px; }
-.media .card-shot.widget { width: min(420px, 100%); }
-.watch-row { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); gap: 16px; justify-content: center; }
-.watch-row .card-shot { border-radius: 34px; background: #000; }
+.tile .card-shot.widget { width: min(100%, 380px); }
+.watch-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+.watch-row .watch img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgb(0 0 0 / 20%)); }
 
 .demo { margin-top: 88px; padding: 48px 32px; border-radius: 32px; background: var(--surface); display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
 .demo h2 { font-family: var(--display); font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; margin: 6px 0 12px; }
@@ -107,8 +130,13 @@
   .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 8px; text-align: left; }
   .hero-phones .front { width: min(250px, 58vw); }
   .hero-phones .back { width: min(205px, 46vw); margin-left: -84px; margin-top: 56px; }
-  .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; padding-block: 44px; }
-  .feature.flip .copy { order: 0; }
+  .tiles { grid-template-columns: 1fr; }
+  .tile, .tile.s3, .tile.s4, .tile.s6 { grid-column: auto; padding: 24px 20px 0; border-radius: 24px; }
+  .tile.full { padding-bottom: 24px; }
+  .tile.row { flex-direction: column; gap: 0; }
+  .tile.row .copy { padding-bottom: 0; align-self: auto; }
+  .tile.row .media { align-self: center; padding-top: 18px; }
+  .watch-row { grid-template-columns: repeat(2, 1fr); width: 80%; }
   .section-head { margin-top: 64px; }
   .demo { grid-template-columns: 1fr; padding: 32px 20px; border-radius: 24px; margin-top: 64px; }
 }
@@ -128,6 +156,7 @@
   "downloadUrl": "https://apps.apple.com/sg/app/id1487419506",
   "applicationCategory": "TravelApplication",
   "operatingSystem": "iOS, iPadOS, watchOS",
+  "publisher": { "@type": "Organization", "name": "Next Stop", "url": "https://nextstopsg.app/", "sameAs": ["https://x.com/nsjunxiu"] },
   "inLanguage": ["en", "zh-Hans", "zh-Hant", "ms", "ta", "ja", "ko"],
   "areaServed": { "@type": "Country", "name": "Singapore" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" }
@@ -168,9 +197,18 @@
       <p class="eyebrow">For iPhone, iPad and Apple Watch</p>
       <h1 id="title">See your bus coming.<br> <span>Stop guessing.</span></h1>
       <p class="sub">Live arrival times for every stop in Singapore, seats included, with your bus on the map. Trains&nbsp;too.</p>
+      <form class="finder" role="search" autocomplete="off">
+        <label for="stop-input">What's your stop?</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input id="stop-input" type="search" placeholder="Stop name, road or 5-digit code" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="stop-results" aria-autocomplete="list">
+        </div>
+        <ul id="stop-results" role="listbox" aria-label="Matching bus stops" hidden></ul>
+        <p class="finder-note" id="finder-note" aria-live="polite">Type any of Singapore's bus stops to see it on the map in the phone.</p>
+      </form>
       <div class="actions">
         <a class="badge-link" href="https://apps.apple.com/sg/app/id1487419506"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
-        <a class="button button-quiet" href="/demo.html">Try the live demo&nbsp;›</a>
+        <a class="button button-quiet" id="demo-link" href="/demo.html">Try the live demo&nbsp;›</a>
       </div>
       <p class="fine">Free to download. Live data from LTA DataMall.</p>
     </div>
@@ -181,6 +219,7 @@
           <source type="video/mp4">
         </video>
         <script>if (matchMedia("(prefers-color-scheme: dark)").matches) { document.currentScript.parentNode.dataset.look = "dark"; document.currentScript.previousElementSibling.poster = "/images/site/demo-loop-poster-dark.jpg"; }</script>
+        <div class="screen stage" hidden></div>
         <picture>
           <source type="image/webp" srcset="/images/site/iphone-frame.webp">
           <img src="/images/site/iphone-frame.png" width="720" height="1469" alt="">
@@ -192,10 +231,11 @@
         <img src="/images/site/phone-tidy.png" width="600" height="1224" alt="The MRT and LRT map in Next Stop with next train times at a nearby station">
       </picture>
     </div>
-    <div class="look-switch" role="group" aria-label="Map look in the video">
+    <div class="look-switch" role="group" aria-label="Map look in the phone">
       <button type="button" data-look="light" aria-pressed="true">Day</button>
       <button type="button" data-look="dark" aria-pressed="false">Night</button>
     </div>
+    <p class="sample-note">Simulated buses on real routes. The app shows live times.</p>
     </div>
   </section>
 
@@ -213,12 +253,12 @@
   </div>
 
   <div class="shell">
-    <section class="feature" aria-labelledby="f-arrivals">
+    <div class="tiles">
+    <section class="tile s3" aria-labelledby="f-arrivals">
       <div class="copy">
         <p class="eyebrow">Live bus arrivals</p>
         <h3 id="f-arrivals">The next three buses at every stop near you</h3>
         <p>Open the app and the stops around you are already there, each with live arrival times for every service. Pull up a bus to see whether it has seats, standing room or is full, and whether it is a single deck, double deck or bendy bus.</p>
-        <p>Search by stop code, road or stop name, or just look at the map.</p>
       </div>
       <div class="media">
         <picture class="phone">
@@ -229,12 +269,11 @@
       </div>
     </section>
 
-    <section class="feature flip" aria-labelledby="f-trains">
+    <section class="tile s3" aria-labelledby="f-trains">
       <div class="copy">
         <p class="eyebrow">MRT and LRT timing</p>
         <h3 id="f-trains">Every MRT and LRT line on the map</h3>
         <p>Every MRT and LRT line is drawn on the map, labelled with the stations you know. Pick a station for the next trains in each direction, how often they run, whether service is normal and how crowded the line is right now.</p>
-        <p>Follow a line to see the whole route and the minutes between stations.</p>
       </div>
       <div class="media">
         <picture class="phone">
@@ -245,7 +284,7 @@
       </div>
     </section>
 
-    <section class="feature" aria-labelledby="f-map">
+    <section class="tile s4 row" aria-labelledby="f-map">
       <div class="copy">
         <p class="eyebrow">Live bus on a 3D map</p>
         <h3 id="f-map">Watch your bus drive to you</h3>
@@ -261,7 +300,7 @@
       </div>
     </section>
 
-    <section class="feature flip" aria-labelledby="f-live">
+    <section class="tile s2 dark" aria-labelledby="f-live">
       <div class="copy">
         <p class="eyebrow">Live Activities</p>
         <h3 id="f-live">Your bus on the Lock Screen <span class="pro">Pro</span></h3>
@@ -276,12 +315,11 @@
       </div>
     </section>
 
-    <section class="feature" aria-labelledby="f-alerts">
+    <section class="tile s2" aria-labelledby="f-alerts">
       <div class="copy">
         <p class="eyebrow">Arrival and drop-off alerts</p>
         <h3 id="f-alerts">A nudge before your bus comes, and before you get off <span class="pro">Pro</span></h3>
         <p>While you follow a bus, Next Stop reminds you before it arrives and again as it pulls in, with a map of where it is. Choose up to three reminders.</p>
-        <p>On board, tell it where you are getting off and you get a heads-up as the bus nears your stop, even if you are reading or dozing.</p>
       </div>
       <div class="media">
         <picture class="phone">
@@ -292,7 +330,7 @@
       </div>
     </section>
 
-    <section class="feature flip" aria-labelledby="f-siri">
+    <section class="tile s2" aria-labelledby="f-siri">
       <div class="copy">
         <p class="eyebrow">Siri</p>
         <h3 id="f-siri">Just ask Siri when the bus is coming <span class="pro">Pro</span></h3>
@@ -307,7 +345,7 @@
       </div>
     </section>
 
-    <section class="feature" aria-labelledby="f-favs">
+    <section class="tile s2" aria-labelledby="f-favs">
       <div class="copy">
         <p class="eyebrow">Favourites</p>
         <h3 id="f-favs">Folders for the buses you take most</h3>
@@ -328,7 +366,7 @@
       </div>
     </section>
 
-    <section class="feature flip" aria-labelledby="f-widgets">
+    <section class="tile s3 full" aria-labelledby="f-widgets">
       <div class="copy">
         <p class="eyebrow">Widgets</p>
         <h3 id="f-widgets">Your stops at a glance on the Home Screen</h3>
@@ -343,7 +381,7 @@
       </div>
     </section>
 
-    <section class="feature" aria-labelledby="f-watch">
+    <section class="tile s3 full" aria-labelledby="f-watch">
       <div class="copy">
         <p class="eyebrow">Apple Watch</p>
         <h3 id="f-watch">Bus and train times on your wrist</h3>
@@ -351,31 +389,31 @@
       </div>
       <div class="media">
         <div class="watch-row">
-          <picture class="card-shot">
+          <picture class="watch">
             <source type="image/avif" srcset="/images/site/watch-nearby.avif">
             <source type="image/webp" srcset="/images/site/watch-nearby.webp">
-            <img src="/images/site/watch-nearby.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing the nearest bus stop and its next buses">
+            <img src="/images/site/watch-nearby.png" width="380" height="597" loading="lazy" decoding="async" alt="Apple Watch showing the nearest bus stop and its next buses">
           </picture>
-          <picture class="card-shot">
+          <picture class="watch">
             <source type="image/avif" srcset="/images/site/watch-bus.avif">
             <source type="image/webp" srcset="/images/site/watch-bus.webp">
-            <img src="/images/site/watch-bus.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing a bus arriving in 1 minute with seats available">
+            <img src="/images/site/watch-bus.png" width="380" height="597" loading="lazy" decoding="async" alt="Apple Watch showing a bus arriving in 1 minute with seats available">
           </picture>
-          <picture class="card-shot">
+          <picture class="watch">
             <source type="image/avif" srcset="/images/site/watch-train.avif">
             <source type="image/webp" srcset="/images/site/watch-train.webp">
-            <img src="/images/site/watch-train.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing the next MRT trains at a station">
+            <img src="/images/site/watch-train.png" width="380" height="597" loading="lazy" decoding="async" alt="Apple Watch showing the next MRT trains at a station">
           </picture>
-          <picture class="card-shot">
+          <picture class="watch">
             <source type="image/avif" srcset="/images/site/watch-line.avif">
             <source type="image/webp" srcset="/images/site/watch-line.webp">
-            <img src="/images/site/watch-line.jpg" width="360" height="428" loading="lazy" decoding="async" alt="Apple Watch showing the stations along an MRT line">
+            <img src="/images/site/watch-line.png" width="380" height="597" loading="lazy" decoding="async" alt="Apple Watch showing the stations along an MRT line">
           </picture>
         </div>
       </div>
     </section>
 
-    <section class="feature flip" aria-labelledby="f-looks">
+    <section class="tile s6 row" aria-labelledby="f-looks">
       <div class="copy">
         <p class="eyebrow">Map looks</p>
         <h3 id="f-looks">One city, your style <span class="pro">Pro</span></h3>
@@ -400,6 +438,8 @@
         </picture>
       </div>
     </section>
+
+    </div>
 
     <section class="demo" aria-labelledby="demo-title">
       <div>
@@ -480,7 +520,7 @@
   const buttons = document.querySelectorAll(".look-switch button");
   let started = false, visible = false;
   const mark = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === live.dataset.look)));
-  const play = () => { if (visible && started) video.play().catch(() => {}); };
+  const play = () => { if (visible && started && !chosen) video.play().catch(() => {}); };
   const load = () => {
     source.src = files[live.dataset.look].video;
     video.load();
@@ -494,6 +534,89 @@
     if (started) load();
   }));
   mark();
+
+  const input = document.getElementById("stop-input");
+  const list = document.getElementById("stop-results");
+  const note = document.getElementById("finder-note");
+  const stage = live.querySelector(".stage");
+  const demoLink = document.getElementById("demo-link");
+  const WORDS = { station: "stn", block: "blk", opposite: "opp", after: "aft", before: "bef", interchange: "int", road: "rd", avenue: "ave", street: "st", terminal: "ter", primary: "pr", secondary: "sec", school: "sch", community: "c", centre: "ctr", center: "ctr" };
+  const normalise = (text) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+  let index = null, loading = null, matches = [], cursor = -1, chosen = null, frame = null;
+  const loadIndex = () => loading ??= fetch("/data/stops.json").then((r) => r.json()).then((data) => {
+    index = data.stops.map(([code, name, road]) => ({ code, name, road, name_: normalise(name), words: normalise(name + " " + road).split(" ") }));
+  }).catch(() => { loading = null; });
+  const match = (query) => {
+    const text = normalise(query);
+    if (!text || !index) return [];
+    const tokens = text.split(" ").map((token) => WORDS[token] ?? token);
+    const scored = [];
+    for (const stop of index) {
+      let score;
+      if (stop.code === text) score = 0;
+      else if (/^\d+$/.test(text) && stop.code.startsWith(text)) score = 1;
+      else if (tokens.every((token) => stop.words.some((word) => word.startsWith(token)))) score = stop.name_.startsWith(tokens[0]) ? 2 : 3;
+      else continue;
+      scored.push([score, stop]);
+    }
+    scored.sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length || a[1].code.localeCompare(b[1].code));
+    return scored.slice(0, 6).map(([, stop]) => stop);
+  };
+  const fit = () => { if (frame) frame.style.transform = "scale(" + stage.clientWidth / 393 + ")"; };
+  const show = () => {
+    if (!chosen) return;
+    frame ??= stage.appendChild(Object.assign(document.createElement("iframe"), { title: "", tabIndex: -1 }));
+    frame.setAttribute("aria-hidden", "true");
+    frame.src = "/demo.html?mini=1&weather=clear&stop=" + chosen.code + "&theme=" + live.dataset.look;
+    stage.hidden = false;
+    fit();
+    video.pause();
+  };
+  const render = () => {
+    list.replaceChildren(...matches.map((stop, i) => {
+      const item = document.createElement("li");
+      item.setAttribute("role", "option");
+      item.id = "stop-option-" + i;
+      item.setAttribute("aria-selected", String(i === cursor));
+      const name = document.createElement("b");
+      name.textContent = stop.name;
+      const detail = document.createElement("span");
+      detail.textContent = stop.code + " · " + stop.road;
+      item.append(name, detail);
+      item.addEventListener("mousedown", (event) => { event.preventDefault(); pickStop(stop); });
+      return item;
+    }));
+    list.hidden = !matches.length;
+    input.setAttribute("aria-expanded", String(!list.hidden));
+    if (cursor >= 0) input.setAttribute("aria-activedescendant", "stop-option-" + cursor); else input.removeAttribute("aria-activedescendant");
+  };
+  const pickStop = (stop) => {
+    chosen = stop;
+    input.value = stop.name;
+    matches = []; cursor = -1; render();
+    input.blur();
+    note.replaceChildren("Showing ", Object.assign(document.createElement("strong"), { textContent: stop.name }), " (" + stop.code + ", " + stop.road + ") in the phone.");
+    demoLink.href = "/demo.html?stop=" + stop.code;
+    const supported = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
+    if (!supported) { location.href = demoLink.href; return; }
+    show();
+    if (innerWidth <= 820) live.scrollIntoView({ block: "center" });
+  };
+  input.addEventListener("focus", loadIndex);
+  input.addEventListener("input", async () => { await loadIndex(); matches = match(input.value); cursor = matches.length ? 0 : -1; render(); });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!matches.length) return;
+      event.preventDefault();
+      cursor = (cursor + (event.key === "ArrowDown" ? 1 : matches.length - 1)) % matches.length;
+      render();
+    } else if (event.key === "Escape") { matches = []; cursor = -1; render(); }
+  });
+  input.addEventListener("blur", () => { matches = []; cursor = -1; render(); });
+  input.form.addEventListener("submit", (event) => { event.preventDefault(); if (matches[Math.max(cursor, 0)]) pickStop(matches[Math.max(cursor, 0)]); });
+  buttons.forEach((b) => b.addEventListener("click", show));
+  addEventListener("resize", fit);
+
   if (still) return;
   const start = () => {
     started = true;
@@ -507,7 +630,7 @@
 <footer class="site-footer">
   <div class="shell">
     <nav aria-label="Footer">
-      <a href="/">Home</a><a href="/demo.html">Live demo</a><a href="/blog/">Guides</a><a href="/support/">Support</a><a href="/privacy.html">Privacy</a><a href="/interpolation.html">How bus interpolation works</a><a href="https://apps.apple.com/sg/app/id1487419506">App Store</a>
+      <a href="/">Home</a><a href="/demo.html">Live demo</a><a href="/blog/">Guides</a><a href="/support/">Support</a><a href="/privacy.html">Privacy</a><a href="/interpolation.html">How bus interpolation works</a><a href="https://apps.apple.com/sg/app/id1487419506">App Store</a><a class="social-x" href="https://x.com/nsjunxiu" rel="me noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3Z"/></svg>@nsjunxiu</a>
     </nav>
     <p>Next Stop is an independent app made in Singapore. Bus arrival data from LTA DataMall, Land Transport Authority. Map data © OpenStreetMap contributors. Apple, the Apple logo, iPhone, Apple Watch and Siri are trademarks of Apple Inc.</p>
   </div>
