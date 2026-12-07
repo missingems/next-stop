@@ -6,7 +6,9 @@
 <meta name="description" content="How Next Stop moves each bus smoothly along its route between LTA updates.">
 <title>Next Stop – How bus interpolation works</title>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="/icon.png">
+<link rel="icon" href="/icon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   figure { margin: 24px 0; }
   figure svg { display: block; width: 100%; max-width: 560px; height: auto; color: var(--fg); }
@@ -31,7 +33,7 @@
 <body>
 <main>
 <a class="back" href="./">‹ Next Stop</a>
-<header><img src="icon.png" alt=""><div><h1>How bus interpolation works</h1><div class="muted">How Next Stop moves buses between LTA updates</div></div></header>
+<header><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/icon.png" alt=""></picture><div><h1>How bus interpolation works</h1><div class="muted">How Next Stop moves buses between LTA updates</div></div></header>
 
 <p>The Land Transport Authority tells the app two things about each bus: where its GPS last put it, and when it should reach your stop. New readings don't come often, so a bus that only moved when LTA spoke would jump around the map. Next Stop drives each bus smoothly along its route instead, paced so it reaches your stop when LTA says it will.</p>
 
