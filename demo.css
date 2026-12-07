@@ -275,3 +275,11 @@ button { font: inherit; color: inherit; }
 /* ?mini: the tray at its smallest, used for the landing page loop */
 .mini #find, .mini #locate, .mini #shuffle, .mini .search, .mini .cta, .mini .credit { display: none; }
 .mini .tray { padding-bottom: 14px; }
+
+/* ?ride: the landing page's full-screen background */
+.ride .tray, .ride .maplibregl-ctrl-attrib { display: none; }
+.ride .pin:not(.selected), .ride .you { display: none; }
+.ride-stop { display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 5px; border-radius: 999px; background: rgb(255 255 255 / 92%); color: #1d1d1f; font: 600 13px/1 -apple-system, "SF Pro Text", system-ui, sans-serif; box-shadow: 0 4px 14px rgb(0 0 0 / 22%); white-space: nowrap; transform: translateY(-14px); transition: opacity .4s; }
+.ride-stop i { font-style: normal; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ef522b; color: #fff; font-size: 12px; }
+.ride-stop.passed { opacity: .45; }
+[data-theme="dark"] .ride-stop { background: rgb(38 38 42 / 92%); color: #f5f5f7; }

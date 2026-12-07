@@ -7,7 +7,9 @@ const METERS_PER_DEGREE = 111_320;
 const FRAME_MS = 1000 / 30;
 
 const params = new URLSearchParams(location.search);
-const mini = params.has("mini");
+const ride = params.has("ride");
+const mini = params.has("mini") || ride;
+const rideState = { target: +(params.get("p") ?? 0), bus: null, padding: null, paused: false, bearing: null, stops: [], markers: [] };
 const PLAYBACK = mini ? +(params.get("playback") ?? 1) : 1;
 if (mini && params.has("seed")) {
   let seed = +params.get("seed") >>> 0;
@@ -19,6 +21,7 @@ if (mini && params.has("seed")) {
   };
 }
 if (mini) document.documentElement.classList.add("mini");
+if (ride) document.documentElement.classList.add("ride");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 
@@ -495,6 +498,17 @@ class Bus {
   }
 
   step(dt, others) {
+    if (this.hero) {
+      this.opacity = clamp(this.opacity + dt, 0, 1);
+      const goal = rideDistance(rideState.target);
+      const moved = (goal - this.distance) * (1 - Math.exp(-dt * 4));
+      this.distance += moved;
+      this.speed = Math.abs(moved) / Math.max(dt, 0.001);
+      this.state = this.stopPoint - this.distance < 1 ? "dwelling" : "driving";
+      this.updateChip();
+      this.bubbleMarker.setLngLat(toLngLat(this.position));
+      return;
+    }
     this.opacity = clamp(this.opacity + (this.state === "gone" ? -dt : dt), 0, 1);
     if (this.state === "gone") {
       this.wait -= dt;
@@ -518,7 +532,7 @@ class Bus {
       const heading = (this.route.heading(this.distance) * Math.PI) / 180;
       const forward = [Math.sin(heading), -Math.cos(heading)];
       for (const other of others) {
-        if (other === this || other.state === "gone") continue;
+        if (other === this || other.state === "gone" || other.hero) continue;
         const [ox, oy] = other.position;
         const ahead = (ox - x) * forward[0] + (oy - y) * forward[1];
         const aside = Math.abs((ox - x) * forward[1] - (oy - y) * forward[0]);
@@ -2561,6 +2575,21 @@ function showStop(area, stop, fly) {
     corridors.set(key, lane + 1);
     return new Bus(state.map, route, lane % 3, (index + 0.2 + Math.random() * 0.6) / simulated.length);
   });
+  if (ride) {
+    const wanted = params.get("service");
+    const hero = state.buses.find((bus) => bus.route.service === wanted) ?? [...state.buses].sort((a, b) => (b.stopPoint - b.entry) - (a.stopPoint - a.entry))[0];
+    if (hero) {
+      hero.hero = true;
+      hero.lane = 0;
+      hero.kind = "double";
+      rideState.bus = hero;
+      hero.distance = rideDistance(rideState.target);
+      hero.bubbleVisible = true;
+      hero.crowded = false;
+      hero.applyBubbleOpacity();
+      rideState.bearing = hero.route.heading(hero.distance);
+    }
+  }
   state.buses.forEach((bus) => bus.add());
   syncScenery();
   buildPanel(stop);
@@ -2733,11 +2762,97 @@ function applyTheme(dark) {
   state.weather.ready = false;
   state.map.setStyle(themedStyle(state.style, dark), { diff: false });
   state.map.once("style.load", () => {
+    addRideLine();
     addScenery();
     addWeather();
     state.weather.ready = true;
     state.weather.set(state.sky, dark);
   });
+}
+
+// ?ride: the landing page's background. The page's scroll position drives one bus along its route
+// to the stop, the camera follows it, and the page's sections are marked along the route.
+
+const RIDE_METERS = +(params.get("span") ?? 1100);
+
+function rideDistance(fraction) {
+  const bus = rideState.bus;
+  const from = Math.max(bus.entry, bus.stopPoint - RIDE_METERS);
+  return from + clamp(fraction, 0, 1) * (bus.stopPoint - from);
+}
+
+function addRideLine() {
+  const bus = rideState.bus;
+  if (!ride || !bus) return;
+  const points = [];
+  for (let d = rideDistance(0) - 60; d < bus.route.length; d += 6) points.push(toLngLat(bus.route.at(d)));
+  points.push(toLngLat(bus.route.at(bus.route.length)));
+  state.map.addSource("ride", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: points } } });
+  const layers = state.map.getStyle().layers;
+  const before = layers.find((layer) => layer.id === "building-3d" || layer.type === "fill-extrusion")?.id;
+  state.map.addLayer({
+    id: "ride",
+    type: "line",
+    source: "ride",
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": bus.route.operator, "line-opacity": 0.85, "line-width": ["interpolate", ["exponential", 2], ["zoom"], 14, 3, 18, 12, 20, 40] },
+  }, before);
+}
+
+function placeRideStops() {
+  const bus = rideState.bus;
+  rideState.markers.forEach((entry) => entry.marker.remove());
+  rideState.markers = [];
+  if (!bus) return;
+  rideState.markers = rideState.stops.map((stop, index) => {
+    const element = document.createElement("div");
+    element.className = "ride-stop";
+    const number = document.createElement("i");
+    number.textContent = String(index + 1);
+    const label = document.createElement("span");
+    label.textContent = stop.label;
+    element.append(number, label);
+    const marker = new maplibregl.Marker({ element, anchor: "bottom" }).setLngLat(toLngLat(bus.route.at(rideDistance(stop.at)))).addTo(state.map);
+    return { stop, element, marker };
+  });
+}
+
+function followRide(dt) {
+  const bus = rideState.bus;
+  if (!bus) return;
+  const heading = bus.route.heading(bus.distance);
+  const turn = ((heading - rideState.bearing + 540) % 360) - 180;
+  rideState.bearing += turn * (1 - Math.exp(-dt * 1.6));
+  const narrow = innerWidth < 768;
+  const wanted = rideState.padding ?? { top: 0, bottom: 0, left: 0, right: 0 };
+  rideState.eased ??= { ...wanted };
+  for (const side of ["top", "bottom", "left", "right"]) rideState.eased[side] += (wanted[side] - rideState.eased[side]) * (1 - Math.exp(-dt * 2.5));
+  state.map.jumpTo({
+    center: toLngLat(bus.position),
+    bearing: rideState.bearing + (narrow ? 0 : -18),
+    zoom: +(params.get("zoom") ?? (narrow ? 18 : 18.5)),
+    pitch: narrow ? 52 : 58,
+    padding: rideState.eased,
+  });
+  const fraction = (bus.distance - rideDistance(0)) / Math.max(1, bus.stopPoint - rideDistance(0));
+  for (const entry of rideState.markers) entry.element.classList.toggle("passed", fraction > entry.stop.at + 0.01);
+}
+
+function setupRide() {
+  addEventListener("message", (event) => {
+    if (event.origin !== location.origin || event.data?.type !== "ride") return;
+    const message = event.data;
+    if (typeof message.progress === "number") rideState.target = message.progress;
+    if (message.padding) rideState.padding = message.padding;
+    if (typeof message.paused === "boolean") rideState.paused = message.paused;
+    if (Array.isArray(message.stops)) {
+      rideState.stops = message.stops;
+      placeRideStops();
+    }
+    if (message.theme && (message.theme === "dark") !== state.dark) applyTheme(message.theme === "dark");
+  });
+  const ready = () => parent !== window && parent.postMessage({ type: "ride-ready" }, location.origin);
+  if (state.map.loaded()) ready(); else state.map.once("load", ready);
 }
 
 async function start() {
@@ -2796,6 +2911,7 @@ async function start() {
     updateScenery();
   });
   map.once("style.load", () => {
+    addRideLine();
     addScenery();
     addWeather();
     state.weather.ready = true;
@@ -2815,7 +2931,7 @@ async function start() {
   if (!theme) darkQuery.addEventListener("change", (event) => applyTheme(event.matches));
   addEventListener("resize", () => {
     state.weather.resize();
-    map.setPadding(trayInsets());
+    if (!ride) map.setPadding(trayInsets());
   });
 
   let last = performance.now(), frame = 0, running = true;
@@ -2826,13 +2942,16 @@ async function start() {
     const dt = Math.min((now - last) / 1000, 0.1) * PLAYBACK;
     last = now;
     if (mini) window.simTime = (window.simTime ?? 0) + dt;
+    if (rideState.paused) return;
     for (const bus of state.buses) bus.step(dt, state.buses);
+    if (ride) followRide(dt);
     state.map.triggerRepaint();
     if (++frame % 6 === 0) updateCrowding();
     if (frame % 30 === 0) updatePanel();
     state.weather.step(now, dt);
   };
   requestAnimationFrame(tick);
+  if (ride) setupRide();
   if (!mini) locateIfAllowed();
   setInterval(() => updateSky(state.stop), FEED_TTL * 2);
   document.addEventListener("visibilitychange", () => {
