@@ -28,7 +28,8 @@
 <link rel="icon" href="/icon.png">
 <link rel="icon" href="/icon-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/images/site/demo-loop-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/images/site/demo-loop-poster.jpg" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/site/demo-loop-poster-dark.jpg" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 <style>
 .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-block: 56px 32px; }
@@ -44,6 +45,12 @@
 .live { position: relative; aspect-ratio: 720 / 1469; }
 .live .screen { position: absolute; left: 5.1%; top: 2.2%; width: 89.8%; height: 95.6%; object-fit: cover; border-radius: 13.6% / 6.3%; background: #ecebe6; }
 .live picture { position: relative; }
+.live[data-look="dark"] .screen { background: #1c1d22; }
+.hero-visual { display: grid; justify-items: center; gap: 18px; }
+.look-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface-2); }
+.look-switch button { font: inherit; font-size: .88rem; font-weight: 600; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.look-switch button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 14%); }
+.look-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .phone img { width: 100%; height: auto; filter: drop-shadow(0 28px 36px rgb(0 0 0 / 22%)); }
 @media (prefers-color-scheme: dark) { .phone img { filter: drop-shadow(0 28px 40px rgb(255 122 82 / 16%)); } }
 
@@ -167,11 +174,13 @@
       </div>
       <p class="fine">Free to download. Live data from LTA DataMall.</p>
     </div>
+    <div class="hero-visual">
     <div class="hero-phones">
-      <div class="phone front live">
+      <div class="phone front live" data-look="light">
         <video class="screen" muted loop playsinline preload="none" poster="/images/site/demo-loop-poster.jpg" width="540" height="1170" aria-label="Buses driving along Nicoll Highway to a bus stop on Next Stop's 3D map, with the stop's next buses below">
-          <source data-src="/images/site/demo-loop.mp4" type="video/mp4">
+          <source type="video/mp4">
         </video>
+        <script>if (matchMedia("(prefers-color-scheme: dark)").matches) { document.currentScript.parentNode.dataset.look = "dark"; document.currentScript.previousElementSibling.poster = "/images/site/demo-loop-poster-dark.jpg"; }</script>
         <picture>
           <source type="image/webp" srcset="/images/site/iphone-frame.webp">
           <img src="/images/site/iphone-frame.png" width="720" height="1469" alt="">
@@ -182,6 +191,11 @@
         <source type="image/webp" srcset="/images/site/phone-tidy.webp">
         <img src="/images/site/phone-tidy.png" width="600" height="1224" alt="The MRT and LRT map in Next Stop with next train times at a nearby station">
       </picture>
+    </div>
+    <div class="look-switch" role="group" aria-label="Map look in the video">
+      <button type="button" data-look="light" aria-pressed="true">Day</button>
+      <button type="button" data-look="dark" aria-pressed="false">Night</button>
+    </div>
     </div>
   </section>
 
@@ -454,12 +468,37 @@
 </main>
 <script>
 (() => {
-  const video = document.querySelector(".live video");
-  if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const start = () => {
-    video.querySelectorAll("source[data-src]").forEach((source) => { source.src = source.dataset.src; });
+  const live = document.querySelector(".live");
+  const video = live && live.querySelector("video");
+  if (!video) return;
+  const source = video.querySelector("source");
+  const files = {
+    light: { video: "/images/site/demo-loop.mp4", poster: "/images/site/demo-loop-poster.jpg" },
+    dark: { video: "/images/site/demo-loop-dark.mp4", poster: "/images/site/demo-loop-poster-dark.jpg" },
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const buttons = document.querySelectorAll(".look-switch button");
+  let started = false, visible = false;
+  const mark = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === live.dataset.look)));
+  const play = () => { if (visible && started) video.play().catch(() => {}); };
+  const load = () => {
+    source.src = files[live.dataset.look].video;
     video.load();
-    new IntersectionObserver(([entry]) => { if (entry.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(video);
+    play();
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    if (live.dataset.look === b.dataset.look) return;
+    live.dataset.look = b.dataset.look;
+    video.poster = files[live.dataset.look].poster;
+    mark();
+    if (started) load();
+  }));
+  mark();
+  if (still) return;
+  const start = () => {
+    started = true;
+    load();
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) play(); else video.pause(); }).observe(video);
   };
   if (document.readyState === "complete") setTimeout(start, 300); else addEventListener("load", () => setTimeout(start, 300), { once: true });
 })();
