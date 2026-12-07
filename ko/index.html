@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if (/[?&](stop|area|style)=/.test(location.search)) location.replace("demo.html" + location.search + location.hash);</script>
+<title>Next Stop – 버스가 오는 게 보여요</title>
+<meta name="description" content="실시간 버스 도착 정보와 좌석 현황, 지도 위 내 버스까지. 정류장에서 더는 추측하지 마세요. iPhone에서 무료.">
+<link rel="canonical" href="https://nextstopsg.app/ko/">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://nextstopsg.app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nextstopsg.app/zh/">
+<link rel="alternate" hreflang="ms" href="https://nextstopsg.app/ms/">
+<link rel="alternate" hreflang="ta" href="https://nextstopsg.app/ta/">
+<link rel="alternate" hreflang="ja" href="https://nextstopsg.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://nextstopsg.app/ko/">
+<link rel="alternate" hreflang="x-default" href="https://nextstopsg.app/">
+<!--/hreflang-->
+<meta name="apple-itunes-app" content="app-id=1487419506">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Stop">
+<meta property="og:locale" content="en_SG">
+<meta property="og:title" content="Next Stop – 버스가 오는 게 보여요">
+<meta property="og:description" content="실시간 버스 도착 정보와 좌석 현황, 지도 위 내 버스까지. 정류장에서 더는 추측하지 마세요. iPhone에서 무료.">
+<meta property="og:url" content="https://nextstopsg.app/ko/">
+<meta property="og:image" content="https://nextstopsg.app/images/site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="iPhone의 Next Stop: 싱가포르 3D 지도 위의 버스 노선과 실시간 도착 시간">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Next Stop – 버스가 오는 게 보여요">
+<meta name="twitter:description" content="실시간 버스 도착 정보와 좌석 현황, 지도 위 내 버스까지. 정류장에서 더는 추측하지 마세요. iPhone에서 무료.">
+<meta name="twitter:image" content="https://nextstopsg.app/images/site/share.jpg">
+<meta name="twitter:site" content="@nsjunxiu">
+<link rel="icon" href="/icon.png">
+<link rel="icon" href="/icon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/images/site/demo-loop-poster.jpg" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/site/demo-loop-poster-dark.jpg" media="(prefers-color-scheme: dark)" fetchpriority="high">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-block: 56px 32px; }
+.hero h1 { font-family: var(--display); font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; margin: 12px 0 18px; text-wrap: balance; }
+.hero h1 span { color: var(--accent-text); }
+:lang(zh-Hans) .hero h1, :lang(ja) .hero h1, :lang(ko) .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); word-break: keep-all; }
+:lang(ko) { word-break: keep-all; }
+.site-header .brand, .site-nav a { white-space: nowrap; }
+.hero .sub { font-size: clamp(1.08rem, 1.7vw, 1.3rem); color: var(--muted); max-width: 34ch; margin: 0 0 24px; }
+.finder { position: relative; max-width: 440px; margin: 0 0 26px; }
+.finder label { display: block; font-family: var(--display); font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: 10px; }
+.finder .field { display: flex; align-items: center; gap: 10px; padding: 0 18px; height: 54px; border-radius: 999px; background: var(--bg); border: 2px solid var(--accent); color: var(--muted); box-shadow: 0 8px 24px -12px rgb(239 82 43 / 55%); }
+.finder .field:focus-within { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 2px; }
+.finder input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 1.05rem; -webkit-appearance: none; appearance: none; }
+.finder input::-webkit-search-cancel-button { -webkit-appearance: none; }
+#stop-results { position: absolute; z-index: 4; left: 0; right: 0; top: 100px; margin: 0; padding: 6px; list-style: none; border-radius: 20px; background: var(--bg); border: 1px solid var(--rule); box-shadow: var(--shadow); }
+#stop-results li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 14px; cursor: pointer; }
+#stop-results li[aria-selected="true"], #stop-results li:hover { background: var(--surface); }
+#stop-results b { font-weight: 600; }
+#stop-results span { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.finder-note { margin: 10px 4px 0; color: var(--muted); font-size: .92rem; min-height: 1.4em; }
+.finder-note strong { color: var(--ink); }
+.stage { overflow: hidden; }
+.stage iframe { display: block; width: 393px; height: 852px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.sample-note { margin: 0; color: var(--muted); font-size: .82rem; text-align: center; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.fine { margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
+.hero-phones { position: relative; display: flex; justify-content: center; min-height: 0; }
+.hero-phones .front { width: min(300px, 62vw); position: relative; z-index: 1; }
+.hero-phones .back { width: min(250px, 52vw); margin-left: -110px; margin-top: 70px; }
+.phone img, .phone { display: block; }
+.live { position: relative; aspect-ratio: 720 / 1469; }
+.live .screen { position: absolute; left: 5.1%; top: 2.2%; width: 89.8%; height: 95.6%; object-fit: cover; border-radius: 13.6% / 6.3%; background: #ecebe6; }
+.live picture { position: relative; }
+.live[data-look="dark"] .screen { background: #1c1d22; }
+.hero-visual { display: grid; justify-items: center; gap: 18px; }
+.look-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface-2); }
+.look-switch button { font: inherit; font-size: .88rem; font-weight: 600; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.look-switch button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 14%); }
+.look-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.phone img { width: 100%; height: auto; filter: drop-shadow(0 28px 36px rgb(0 0 0 / 22%)); }
+@media (prefers-color-scheme: dark) { .phone img { filter: drop-shadow(0 28px 40px rgb(255 122 82 / 16%)); } }
+
+.trust { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: center; padding: 22px 0; margin-top: 24px; margin-bottom: 0; list-style: none; border-block: 1px solid var(--rule); color: var(--muted); font-size: .95rem; }
+.trust strong { color: var(--ink); font-weight: 600; }
+
+.section-head { text-align: center; max-width: 720px; margin: 88px auto 8px; }
+.section-head h2 { font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -.025em; margin: 6px 0 12px; text-wrap: balance; }
+.section-head p { color: var(--muted); font-size: 1.15rem; margin: 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 40px; }
+.tile { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; padding: 28px 28px 0; border-radius: 28px; background: var(--surface); overflow: hidden; }
+.tile.s3 { grid-column: span 3; }
+.tile.s4 { grid-column: span 4; }
+.tile.s6 { grid-column: span 6; }
+.tile.full { padding-bottom: 28px; }
+.tile.dark { background: #111113; color: #f5f5f7; }
+.tile.dark p:not(.eyebrow) { color: #a1a1a6; }
+.tile.dark .eyebrow { color: #ff8a66; }
+.tile.dark .pro { background: #2c2c30; color: #f5f5f7; }
+.tile h3 { font-family: var(--display); font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.14; letter-spacing: -.02em; margin: 6px 0 10px; text-wrap: balance; }
+.tile p { color: var(--muted); font-size: 1rem; margin: 0 0 10px; }
+.pro { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-family: var(--font); font-size: .75rem; font-weight: 600; letter-spacing: .02em; vertical-align: middle; }
+.tile .media { display: flex; justify-content: center; align-items: flex-start; gap: 14px; margin-top: auto; padding-top: 18px; max-height: 360px; overflow: hidden; }
+.tile .media .phone { width: min(220px, 70%); flex: none; }
+.tile .media.pair .phone, .tile .media.pair .card-shot { width: 47%; }
+.tile .media.pair .card-shot.import { margin-top: 28px; border-radius: 16px 16px 0 0; }
+.tile.full .media { max-height: none; overflow: visible; margin-block: auto; align-items: center; }
+.tile.row { flex-direction: row; align-items: stretch; gap: 28px; }
+.tile.row .copy { flex: 1 1 0; align-self: center; padding-bottom: 28px; }
+.tile.row .media { flex: 1 1 0; margin-top: 0; padding-top: 0; align-self: flex-end; max-height: 380px; }
+.tile.row .media.trio { flex: 1.5 1 0; gap: 12px; }
+.tile.row .media.trio .phone { width: 31%; }
+.card-shot { margin: 0; border-radius: 22px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
+.card-shot img { display: block; width: 100%; height: auto; }
+.tile .card-shot.widget { width: min(100%, 420px); }
+.watch-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 20px; width: min(100%, 350px); }
+.watch-row .watch img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgb(0 0 0 / 20%)); }
+
+.demo { margin-top: 88px; padding: 48px 32px; border-radius: 32px; background: var(--surface); display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.demo h2 { font-family: var(--display); font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; margin: 6px 0 12px; }
+.demo p { color: var(--muted); margin: 0 0 22px; font-size: 1.08rem; max-width: 44ch; }
+.demo .themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.demo .themes img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.demo .themes span { display: block; margin-top: 4px; font-size: .82rem; color: var(--muted); }
+
+.faq { max-width: 760px; margin: 0 auto; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative; font-size: 1.1rem; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq details p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+
+.guides { margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.closing { text-align: center; margin-top: 96px; }
+.closing h2 { font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -.025em; line-height: 1.08; margin: 0 0 12px; }
+.closing p { color: var(--muted); margin: 0 0 24px; font-size: 1.12rem; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 8px; text-align: left; }
+  .hero-phones .front { width: min(250px, 58vw); }
+  .hero-phones .back { width: min(205px, 46vw); margin-left: -84px; margin-top: 56px; }
+  .tiles { grid-template-columns: 1fr; }
+  .tile, .tile.s3, .tile.s4, .tile.s6 { grid-column: auto; padding: 24px 20px 0; border-radius: 24px; }
+  .tile.full { padding-bottom: 24px; }
+  .tile.row { flex-direction: column; gap: 0; }
+  .tile.row .copy { padding-bottom: 0; align-self: auto; }
+  .tile.row .media { align-self: center; padding-top: 18px; }
+  .watch-row { width: min(100%, 300px); }
+  .section-head { margin-top: 64px; }
+  .demo { grid-template-columns: 1fr; padding: 32px 20px; border-radius: 24px; margin-top: 64px; }
+}
+.site-footer .languages a[aria-current] { font-weight: 600; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://nextstopsg.app/#app",
+  "name": "Next Stop",
+  "alternateName": "Next Stop: Singapore bus and MRT arrivals",
+  "description": "싱가포르 실시간 버스 도착 정보와 좌석 현황, 지도 위 내 버스, 그리고 MRT·LRT 열차 시간까지. iPhone, iPad, Apple Watch에서 사용하세요.",
+  "url": "https://nextstopsg.app/",
+  "image": "https://nextstopsg.app/images/site/share.jpg",
+  "screenshot": "https://nextstopsg.app/images/site/phone-route.png",
+  "installUrl": "https://apps.apple.com/sg/app/id1487419506",
+  "downloadUrl": "https://apps.apple.com/sg/app/id1487419506",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "iOS, iPadOS, watchOS",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Next Stop",
+    "url": "https://nextstopsg.app/",
+    "sameAs": [
+      "https://x.com/nsjunxiu"
+    ]
+  },
+  "inLanguage": [
+    "en",
+    "zh-Hans",
+    "zh-Hant",
+    "ms",
+    "ta",
+    "ja",
+    "ko"
+  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "싱가포르"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "SGD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Next Stop은 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Next Stop은 무료로 다운로드할 수 있고, 실시간 버스 도착 정보, MRT·LRT 시간표, 3D 지도, 즐겨찾기, 위젯, Apple Watch 앱도 모두 무료예요. Next Stop Pro는 선택 구독으로, 실시간 현황, 도착 및 하차 알림, 열차 운행 알림, Siri 단축어, 추가 지도 스타일, 앱 아이콘, 지도 위 실시간 날씨를 더해 줘요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "버스 도착 시간은 어디서 가져오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "버스 도착 시간, 좌석 여유, 버스 유형은 육상교통청(LTA)의 공식 공공 데이터 서비스인 LTA DataMall에서 가져와요. 싱가포르 전역에서 쓰는 것과 같은 실시간 예측값이며, 화면을 보는 동안에도 계속 갱신돼요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Next Stop은 MRT와 LRT도 지원하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 모든 MRT·LRT 노선이 지도에 표시돼요. 역을 선택하면 방향별 다음 열차, 배차 간격, 운행 상태, 지금 노선의 혼잡도를 볼 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "NUS와 NTU 캠퍼스 셔틀도 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. iPhone과 iPad에서는 NUS와 NTU 캠퍼스 셔틀 정류장이 일반 버스 정류장과 함께 표시되고, 각 대학의 공개 셔틀 데이터로 실시간 도착 정보와 셔틀 노선을 지도에서 볼 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Next Stop은 Apple Watch에서도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Apple Watch 앱에서 내 주변 정류장과 MRT역의 도착 시간을 볼 수 있고, 시계 페이스용 컴플리케이션도 있어요. Next Stop Pro를 쓰면 시계에서 바로 내 버스의 실시간 현황을 시작할 수도 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 언어를 지원하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영어, 중국어 간체, 중국어 번체, 말레이어, 타밀어, 일본어, 한국어를 지원해요. 앱은 iPhone의 언어 설정을 따라가요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="shell">
+    <a class="brand" href="/ko/" aria-current="page"><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/icon.png" alt="" width="30" height="30"></picture>Next Stop</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a class="nav-optional" href="#features">기능</a>
+      <a class="nav-optional" href="/demo.html">라이브 데모</a>
+      <a href="/blog/">가이드</a>
+      <a class="header-download" href="https://apps.apple.com/sg/app/id1487419506">앱 받기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="shell hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">iPhone, iPad, Apple Watch용</p>
+      <h1 id="title">버스가 오는 게 보여요.<br> <span>이제 추측은 그만.</span></h1>
+      <p class="sub">싱가포르 모든 정류장의 실시간 도착 정보를 좌석 현황과 함께, 지도 위 내 버스까지 보여 드려요. 열차도&nbsp;확인할 수 있어요.</p>
+      <form class="finder" role="search" autocomplete="off">
+        <label for="stop-input">어느 정류장이세요?</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input id="stop-input" type="search" placeholder="정류장 이름, 도로명 또는 5자리 코드" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="stop-results" aria-autocomplete="list">
+        </div>
+        <ul id="stop-results" role="listbox" aria-label="일치하는 정류장" hidden></ul>
+        <p class="finder-note" id="finder-note" aria-live="polite" data-showing="휴대폰 화면에 표시 중: {stop} ({detail})">싱가포르의 버스 정류장을 입력하면 iPhone 화면의 지도에서 바로 볼 수 있어요.</p>
+      </form>
+      <div class="actions">
+        <a class="badge-link" href="https://apps.apple.com/sg/app/id1487419506"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store에서 다운로드" width="156" height="52"></a>
+        <a class="button button-quiet" id="demo-link" href="/demo.html">라이브 데모 체험하기&nbsp;›</a>
+      </div>
+      <p class="fine">무료 다운로드. 실시간 데이터는 LTA DataMall 제공.</p>
+    </div>
+    <div class="hero-visual">
+    <div class="hero-phones">
+      <div class="phone front live" data-look="light">
+        <video class="screen" muted loop playsinline preload="none" poster="/images/site/demo-loop-poster.jpg" width="540" height="1170" aria-label="Next Stop의 3D 지도에서 Nicoll Highway를 달려 정류장에 다가오는 버스들, 아래에 정류장의 다음 버스 목록">
+          <source type="video/mp4">
+        </video>
+        <script>if (matchMedia("(prefers-color-scheme: dark)").matches) { document.currentScript.parentNode.dataset.look = "dark"; document.currentScript.previousElementSibling.poster = "/images/site/demo-loop-poster-dark.jpg"; }</script>
+        <div class="screen stage" hidden></div>
+        <picture>
+          <source type="image/webp" srcset="/images/site/iphone-frame.webp">
+          <img src="/images/site/iphone-frame.png" width="720" height="1469" alt="">
+        </picture>
+      </div>
+      <picture class="phone back">
+        <source type="image/avif" srcset="/images/site/phone-tidy.avif">
+        <source type="image/webp" srcset="/images/site/phone-tidy.webp">
+        <img src="/images/site/phone-tidy.png" width="600" height="1224" alt="Next Stop의 MRT·LRT 지도와 가까운 역의 다음 열차 시간">
+      </picture>
+    </div>
+    <div class="look-switch" role="group" aria-label="iPhone 화면의 지도 스타일">
+      <button type="button" data-look="light" aria-pressed="true">낮</button>
+      <button type="button" data-look="dark" aria-pressed="false">밤</button>
+    </div>
+    <p class="sample-note">실제 노선 위를 달리는 가상 버스예요. 앱에서는 실시간 도착 시간이 표시돼요.</p>
+    </div>
+  </section>
+
+  <ul class="shell trust" aria-label="한눈에 보기">
+    <li><strong>모든 버스 정류장</strong> 싱가포르 전역</li>
+    <li><strong>모든 MRT·LRT</strong> 노선</li>
+    <li><strong>실시간 데이터</strong> LTA DataMall 제공</li>
+    <li><strong>계정 없음</strong>, 광고 없음, 추적 없음</li>
+  </ul>
+
+  <div class="section-head shell" id="features">
+    <p class="eyebrow">기능</p>
+    <h2>내 버스가 언제, 어디쯤 오는지 알아보세요</h2>
+    <p>다음 버스나 열차를 타는 데 필요한 모든 것을, 하나의 깔끔한 지도에 담았어요.</p>
+  </div>
+
+  <div class="shell">
+    <div class="tiles">
+    <section class="tile s3" aria-labelledby="f-arrivals">
+      <div class="copy">
+        <p class="eyebrow">실시간 버스 도착 정보</p>
+        <h3 id="f-arrivals">내 주변 모든 정류장의 다음 버스 3대</h3>
+        <p>앱을 열면 주변 정류장이 이미 나와 있고, 노선마다 실시간 도착 시간이 표시돼요. 버스를 선택하면 좌석이 여유로운지, 서서 가야 하는지, 만차인지, 단층 버스인지 2층 버스인지 굴절 버스인지도 확인할 수 있어요.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-stoplist.avif">
+          <source type="image/webp" srcset="/images/site/phone-stoplist.webp">
+          <img src="/images/site/phone-stoplist.png" width="600" height="1224" loading="lazy" decoding="async" alt="정류장의 버스 목록, 각 버스의 다음 도착 시간 3개가 분 단위로 표시된 화면">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s3" aria-labelledby="f-trains">
+      <div class="copy">
+        <p class="eyebrow">MRT·LRT 시간표</p>
+        <h3 id="f-trains">지도 위의 모든 MRT·LRT 노선</h3>
+        <p>모든 MRT·LRT 노선이 익숙한 역 이름과 함께 지도에 그려져 있어요. 역을 선택하면 방향별 다음 열차, 배차 간격, 정상 운행 여부, 지금 노선의 혼잡도를 볼 수 있어요.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-trainline.avif">
+          <source type="image/webp" srcset="/images/site/phone-trainline.webp">
+          <img src="/images/site/phone-trainline.png" width="600" height="1224" loading="lazy" decoding="async" alt="지도에서 강조된 MRT 노선과 역의 다음 열차, 혼잡도, 운행 시간">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s4 row" aria-labelledby="f-map">
+      <div class="copy">
+        <p class="eyebrow">3D 지도 위의 실시간 버스</p>
+        <h3 id="f-map">내게 오는 버스를 지켜보세요</h3>
+        <p>버스가 싱가포르 3D 지도에서 건물과 나무 사이로 실제 노선을 따라 미끄러지듯 달려요. 내 버스가 얼마나 가까운지, 커피 한 잔 사 올 시간이 있는지 바로 알 수 있어요.</p>
+        <p>버스를 선택하면 노선과 정차하는 모든 정류장, 각 정류장 도착 예정 시간을 볼 수 있어요.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-follow.avif">
+          <source type="image/webp" srcset="/images/site/phone-follow.webp">
+          <img src="/images/site/phone-follow.png" width="600" height="1224" loading="lazy" decoding="async" alt="3D 지도에서 건물과 나무 사이로 노선을 따라 달리는 버스">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s2 dark" aria-labelledby="f-live">
+      <div class="copy">
+        <p class="eyebrow">실시간 현황</p>
+        <h3 id="f-live">잠금 화면에서 바로 내 버스를 <span class="pro">Pro</span></h3>
+        <p>아무 버스에서나 실시간 현황을 시작하면 잠금 화면과 Dynamic Island에 계속 표시돼요. iPhone을 잠금 해제하지 않아도 남은 시간과 남은 정류장 수를 볼 수 있어요.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-lock.avif">
+          <source type="image/webp" srcset="/images/site/phone-lock.webp">
+          <img src="/images/site/phone-lock.png" width="600" height="1224" loading="lazy" decoding="async" alt="버스 14번이 4정류장 앞에서 3분 후 도착한다고 보여 주는 실시간 현황이 표시된 잠금 화면">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s2" aria-labelledby="f-alerts">
+      <div class="copy">
+        <p class="eyebrow">도착 및 하차 알림</p>
+        <h3 id="f-alerts">버스가 오기 전, 내리기 전에 알려 드려요 <span class="pro">Pro</span></h3>
+        <p>버스를 따라가는 동안 Next Stop이 도착 전과 정류장에 들어올 때 다시 알려 주고, 버스 위치가 담긴 지도도 함께 보여 줘요. 알림은 최대 3개까지 고를 수 있어요.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-alert.avif">
+          <source type="image/webp" srcset="/images/site/phone-alert.webp">
+          <img src="/images/site/phone-alert.png" width="600" height="1224" loading="lazy" decoding="async" alt="190번 버스가 도착한다는 알림과 정류장에 다가오는 버스가 보이는 지도">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s2" aria-labelledby="f-siri">
+      <div class="copy">
+        <p class="eyebrow">Siri</p>
+        <h3 id="f-siri">Siri에게 버스 언제 오냐고 물어보세요 <span class="pro">Pro</span></h3>
+        <p>Siri에게 정류장의 버스를 물어보면 앱을 열지 않아도 Siri 화면에 도착 시간이 바로 나와요. 자주 가는 정류장을 단축어로 추가하면 손을 쓰지 않고도 물어볼 수 있어요.</p>
+      </div>
+      <div class="media">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-siri.avif">
+          <source type="image/webp" srcset="/images/site/phone-siri.webp">
+          <img src="/images/site/phone-siri.png" width="600" height="1224" loading="lazy" decoding="async" alt="Siri가 정류장의 버스 노선과 도착 시간을 알려 주는 화면">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s2" aria-labelledby="f-favs">
+      <div class="copy">
+        <p class="eyebrow">즐겨찾기</p>
+        <h3 id="f-favs">자주 타는 버스를 폴더로</h3>
+        <p>매일 이용하는 정류장과 노선을 저장하고 집, 회사, 주말 같은 폴더로 정리하세요. 즐겨찾기는 iCloud로 내 기기들 사이에 동기화돼요.</p>
+        <p>다른 버스 앱을 쓰고 계셨나요? 기존 즐겨찾기 목록을 스크린샷으로 찍으면 Next Stop이 iPhone에서 읽어 주고, 추가하기 전에 하나씩 확인할 수 있어요. 스크린샷은 업로드되지 않아요.</p>
+      </div>
+      <div class="media pair">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-fav.avif">
+          <source type="image/webp" srcset="/images/site/phone-fav.webp">
+          <img src="/images/site/phone-fav.png" width="600" height="1224" loading="lazy" decoding="async" alt="집, 회사 폴더로 나뉜 즐겨찾기와 저장한 정류장별 다음 버스">
+        </picture>
+        <picture class="card-shot import">
+          <source type="image/avif" srcset="/images/site/card-import.avif">
+          <source type="image/webp" srcset="/images/site/card-import.webp">
+          <img src="/images/site/card-import.jpg" width="600" height="1222" loading="lazy" decoding="async" alt="즐겨찾기 가져오기: 스크린샷에서 찾은 정류장과 노선을 바로 추가할 수 있어요">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s3 full" aria-labelledby="f-widgets">
+      <div class="copy">
+        <p class="eyebrow">위젯</p>
+        <h3 id="f-widgets">홈 화면에서 한눈에 보는 내 정류장</h3>
+        <p>위젯을 추가하면 앱을 열지 않아도 즐겨찾는 정류장의 다음 버스를 볼 수 있어요.</p>
+      </div>
+      <div class="media">
+        <picture class="card-shot widget">
+          <source type="image/avif" srcset="/images/site/card-widget.avif">
+          <source type="image/webp" srcset="/images/site/card-widget.webp">
+          <img src="/images/site/card-widget.jpg" width="720" height="751" loading="lazy" decoding="async" alt="버스 정류장 4곳의 도착 시간을 보여 주는 큰 크기의 홈 화면 위젯">
+        </picture>
+      </div>
+    </section>
+
+    <section class="tile s3 full" aria-labelledby="f-watch">
+      <div class="copy">
+        <p class="eyebrow">Apple Watch</p>
+        <h3 id="f-watch">손목 위의 버스와 열차 시간</h3>
+        <p>손목을 들면 가장 가까운 정류장과 역, 다음 버스와 열차가 바로 보여요. 시계 페이스에 컴플리케이션을 추가할 수 있고, Pro를 쓰면 시계에서 바로 내 버스의 실시간 현황을 시작할 수도 있어요.</p>
+      </div>
+      <div class="media">
+        <div class="watch-row">
+          <picture class="watch">
+            <source type="image/avif" srcset="/images/site/watch-nearby.avif">
+            <source type="image/webp" srcset="/images/site/watch-nearby.webp">
+            <img src="/images/site/watch-nearby.png" width="380" height="597" loading="lazy" decoding="async" alt="가장 가까운 정류장과 다음 버스를 보여 주는 Apple Watch">
+          </picture>
+          <picture class="watch">
+            <source type="image/avif" srcset="/images/site/watch-bus.avif">
+            <source type="image/webp" srcset="/images/site/watch-bus.webp">
+            <img src="/images/site/watch-bus.png" width="380" height="597" loading="lazy" decoding="async" alt="좌석 여유가 있는 버스가 1분 후 도착한다고 보여 주는 Apple Watch">
+          </picture>
+          <picture class="watch">
+            <source type="image/avif" srcset="/images/site/watch-train.avif">
+            <source type="image/webp" srcset="/images/site/watch-train.webp">
+            <img src="/images/site/watch-train.png" width="380" height="597" loading="lazy" decoding="async" alt="역의 다음 MRT 열차를 보여 주는 Apple Watch">
+          </picture>
+          <picture class="watch">
+            <source type="image/avif" srcset="/images/site/watch-line.avif">
+            <source type="image/webp" srcset="/images/site/watch-line.webp">
+            <img src="/images/site/watch-line.png" width="380" height="597" loading="lazy" decoding="async" alt="MRT 노선의 역들을 보여 주는 Apple Watch">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile s6 row" aria-labelledby="f-looks">
+      <div class="copy">
+        <p class="eyebrow">지도 스타일</p>
+        <h3 id="f-looks">하나의 도시, 나만의 스타일 <span class="pro">Pro</span></h3>
+        <p>Next Stop Pro는 버스와 나무까지 포함해 도시 전체를 모노크롬, 픽셀 아트, 또는 귀여운 키즈 스타일로 바꿔 줘요.</p>
+        <p>실시간 날씨를 켜면 먹구름과 뇌우가 지도 위로 실제처럼 지나가서, 우산을 챙길지 바로 알 수 있어요.</p>
+      </div>
+      <div class="media trio">
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-satellite.avif">
+          <source type="image/webp" srcset="/images/site/phone-satellite.webp">
+          <img src="/images/site/phone-satellite.png" width="600" height="1224" loading="lazy" decoding="async" alt="위성 사진 위의 지도">
+        </picture>
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-muffin.avif">
+          <source type="image/webp" srcset="/images/site/phone-muffin.webp">
+          <img src="/images/site/phone-muffin.png" width="600" height="1224" loading="lazy" decoding="async" alt="강아지가 버스를 타고 가는 키즈 지도 스타일">
+        </picture>
+        <picture class="phone">
+          <source type="image/avif" srcset="/images/site/phone-storm.avif">
+          <source type="image/webp" srcset="/images/site/phone-storm.webp">
+          <img src="/images/site/phone-storm.png" width="600" height="1224" loading="lazy" decoding="async" alt="비가 내리는 밤의 도시 지도">
+        </picture>
+      </div>
+    </section>
+
+    </div>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <div>
+        <p class="eyebrow">라이브 데모</p>
+        <h2 id="demo-title">브라우저에서 Next Stop 체험하기</h2>
+        <p>싱가포르의 아무 정류장이나 골라 3D 지도 위에서 버스가 실제 노선을 달리는 모습을 보세요. 데모는 실제 노선 위의 가상 버스를 사용하고, 앱에서는 실시간 도착 정보를 사용해요.</p>
+        <a class="button" href="/demo.html">라이브 데모 체험하기</a>
+      </div>
+      <ul class="themes" aria-label="데모에서 체험할 수 있는 지도 스타일">
+        <li><img src="/images/themes/classic.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>클래식</span></li>
+        <li><img src="/images/themes/monochrome.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>모노크롬</span></li>
+        <li><img src="/images/themes/dithered.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>픽셀 아트</span></li>
+        <li><img src="/images/themes/muffin.jpg" width="144" height="81" loading="lazy" decoding="async" alt=""><span>키즈</span></li>
+      </ul>
+    </section>
+
+    <div class="section-head" id="faq">
+      <p class="eyebrow">자주 묻는 질문</p>
+      <h2>궁금한 점, 바로 답해 드려요</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Next Stop은 무료인가요?</summary>
+        <p>네. Next Stop은 무료로 다운로드할 수 있고, 실시간 버스 도착 정보, MRT·LRT 시간표, 3D 지도, 즐겨찾기, 위젯, Apple Watch 앱도 모두 무료예요. Next Stop Pro는 선택 구독으로, 실시간 현황, 도착 및 하차 알림, 열차 운행 알림, Siri 단축어, 추가 지도 스타일, 앱 아이콘, 지도 위 실시간 날씨를 더해 줘요.</p>
+      </details>
+      <details>
+        <summary>버스 도착 시간은 어디서 가져오나요?</summary>
+        <p>버스 도착 시간, 좌석 여유, 버스 유형은 육상교통청(LTA)의 공식 공공 데이터 서비스인 LTA DataMall에서 가져와요. 싱가포르 전역에서 쓰는 것과 같은 실시간 예측값이며, 화면을 보는 동안에도 계속 갱신돼요.</p>
+      </details>
+      <details>
+        <summary>Next Stop은 MRT와 LRT도 지원하나요?</summary>
+        <p>네. 모든 MRT·LRT 노선이 지도에 표시돼요. 역을 선택하면 방향별 다음 열차, 배차 간격, 운행 상태, 지금 노선의 혼잡도를 볼 수 있어요.</p>
+      </details>
+      <details>
+        <summary>NUS와 NTU 캠퍼스 셔틀도 나오나요?</summary>
+        <p>네. iPhone과 iPad에서는 NUS와 NTU 캠퍼스 셔틀 정류장이 일반 버스 정류장과 함께 표시되고, 각 대학의 공개 셔틀 데이터로 실시간 도착 정보와 셔틀 노선을 지도에서 볼 수 있어요.</p>
+      </details>
+      <details>
+        <summary>Next Stop은 Apple Watch에서도 되나요?</summary>
+        <p>네. Apple Watch 앱에서 내 주변 정류장과 MRT역의 도착 시간을 볼 수 있고, 시계 페이스용 컴플리케이션도 있어요. Next Stop Pro를 쓰면 시계에서 바로 내 버스의 실시간 현황을 시작할 수도 있어요.</p>
+      </details>
+      <details>
+        <summary>어떤 언어를 지원하나요?</summary>
+        <p>영어, 중국어 간체, 중국어 번체, 말레이어, 타밀어, 일본어, 한국어를 지원해요. 앱은 iPhone의 언어 설정을 따라가요.</p>
+      </details>
+    </div>
+
+    <div class="section-head" id="guides">
+      <p class="eyebrow">가이드</p>
+      <h2>출퇴근길을 더 편하게</h2>
+    </div>
+    <ul class="card-list guides">
+      <li><a href="/blog/get-the-most-out-of-next-stop/"><strong>Next Stop을 200% 활용하는 방법</strong><span>지도, 즐겨찾기, 그리고 많은 분이 놓치는 기능을 둘러보세요.</span></a></li>
+      <li><a href="/blog/never-miss-your-bus-live-activities-and-alerts/"><strong>버스를 놓치지 마세요</strong><span>실시간 현황, 도착 알림, 하차 알림을 1분이면 설정할 수 있어요.</span></a></li>
+      <li><a href="/blog/singapore-bus-arrival-times-explained/"><strong>싱가포르 버스 도착 시간, 이렇게 보세요</strong><span>도착 시간이 어디서 오는지, 좌석 색이 무슨 뜻인지, 버스가 왜 몰려오는지 알려 드려요.</span></a></li>
+      <li><a href="/blog/mrt-and-lrt-timings-in-next-stop/"><strong>Next Stop의 MRT·LRT 시간표</strong><span>모든 노선의 열차 시간, 운행 상태, 혼잡도를 확인하세요.</span></a></li>
+      <li><a href="/blog/siri-widgets-and-apple-watch/"><strong>Siri, 위젯, Apple Watch</strong><span>앱을 열지 않고도 내 버스를 확인하세요.</span></a></li>
+    </ul>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">다음 버스, 놓치지 마세요.</h2>
+      <p>Next Stop은 iPhone, iPad, Apple Watch에서 무료예요.</p>
+      <a class="badge-link" href="https://apps.apple.com/sg/app/id1487419506"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store에서 다운로드" width="156" height="52" loading="lazy"></a>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const live = document.querySelector(".live");
+  const video = live && live.querySelector("video");
+  if (!video) return;
+  const source = video.querySelector("source");
+  const files = {
+    light: { video: "/images/site/demo-loop.mp4", poster: "/images/site/demo-loop-poster.jpg" },
+    dark: { video: "/images/site/demo-loop-dark.mp4", poster: "/images/site/demo-loop-poster-dark.jpg" },
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const buttons = document.querySelectorAll(".look-switch button");
+  let started = false, visible = false;
+  const mark = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === live.dataset.look)));
+  const play = () => { if (visible && started && !chosen) video.play().catch(() => {}); };
+  const load = () => {
+    source.src = files[live.dataset.look].video;
+    video.load();
+    play();
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    if (live.dataset.look === b.dataset.look) return;
+    live.dataset.look = b.dataset.look;
+    video.poster = files[live.dataset.look].poster;
+    mark();
+    if (started) load();
+  }));
+  mark();
+
+  const input = document.getElementById("stop-input");
+  const list = document.getElementById("stop-results");
+  const note = document.getElementById("finder-note");
+  const stage = live.querySelector(".stage");
+  const demoLink = document.getElementById("demo-link");
+  const WORDS = { station: "stn", block: "blk", opposite: "opp", after: "aft", before: "bef", interchange: "int", road: "rd", avenue: "ave", street: "st", terminal: "ter", primary: "pr", secondary: "sec", school: "sch", community: "c", centre: "ctr", center: "ctr" };
+  const normalise = (text) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+  let index = null, loading = null, matches = [], cursor = -1, chosen = null, frame = null;
+  const loadIndex = () => loading ??= fetch("/data/stops.json").then((r) => r.json()).then((data) => {
+    index = data.stops.map(([code, name, road]) => ({ code, name, road, name_: normalise(name), words: normalise(name + " " + road).split(" ") }));
+  }).catch(() => { loading = null; });
+  const match = (query) => {
+    const text = normalise(query);
+    if (!text || !index) return [];
+    const tokens = text.split(" ").map((token) => WORDS[token] ?? token);
+    const scored = [];
+    for (const stop of index) {
+      let score;
+      if (stop.code === text) score = 0;
+      else if (/^\d+$/.test(text) && stop.code.startsWith(text)) score = 1;
+      else if (tokens.every((token) => stop.words.some((word) => word.startsWith(token)))) score = stop.name_.startsWith(tokens[0]) ? 2 : 3;
+      else continue;
+      scored.push([score, stop]);
+    }
+    scored.sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length || a[1].code.localeCompare(b[1].code));
+    return scored.slice(0, 6).map(([, stop]) => stop);
+  };
+  const fit = () => { if (frame) frame.style.transform = "scale(" + stage.clientWidth / 393 + ")"; };
+  const show = () => {
+    if (!chosen) return;
+    frame ??= stage.appendChild(Object.assign(document.createElement("iframe"), { title: "", tabIndex: -1 }));
+    frame.setAttribute("aria-hidden", "true");
+    frame.src = "/demo.html?mini=1&weather=clear&stop=" + chosen.code + "&theme=" + live.dataset.look;
+    stage.hidden = false;
+    fit();
+    video.pause();
+  };
+  const render = () => {
+    list.replaceChildren(...matches.map((stop, i) => {
+      const item = document.createElement("li");
+      item.setAttribute("role", "option");
+      item.id = "stop-option-" + i;
+      item.setAttribute("aria-selected", String(i === cursor));
+      const name = document.createElement("b");
+      name.textContent = stop.name;
+      const detail = document.createElement("span");
+      detail.textContent = stop.code + " · " + stop.road;
+      item.append(name, detail);
+      item.addEventListener("mousedown", (event) => { event.preventDefault(); pickStop(stop); });
+      return item;
+    }));
+    list.hidden = !matches.length;
+    input.setAttribute("aria-expanded", String(!list.hidden));
+    if (cursor >= 0) input.setAttribute("aria-activedescendant", "stop-option-" + cursor); else input.removeAttribute("aria-activedescendant");
+  };
+  const pickStop = (stop) => {
+    chosen = stop;
+    input.value = stop.name;
+    matches = []; cursor = -1; render();
+    input.blur();
+    const [before, rest] = note.dataset.showing.split("{stop}");
+    note.replaceChildren(before, Object.assign(document.createElement("strong"), { textContent: stop.name }), rest.replace("{detail}", stop.code + ", " + stop.road));
+    demoLink.href = "/demo.html?stop=" + stop.code;
+    const supported = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
+    if (!supported) { location.href = demoLink.href; return; }
+    show();
+    if (innerWidth <= 820) live.scrollIntoView({ block: "center" });
+  };
+  input.addEventListener("focus", loadIndex);
+  input.addEventListener("input", async () => { await loadIndex(); matches = match(input.value); cursor = matches.length ? 0 : -1; render(); });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!matches.length) return;
+      event.preventDefault();
+      cursor = (cursor + (event.key === "ArrowDown" ? 1 : matches.length - 1)) % matches.length;
+      render();
+    } else if (event.key === "Escape") { matches = []; cursor = -1; render(); }
+  });
+  input.addEventListener("blur", () => { matches = []; cursor = -1; render(); });
+  input.form.addEventListener("submit", (event) => { event.preventDefault(); if (matches[Math.max(cursor, 0)]) pickStop(matches[Math.max(cursor, 0)]); });
+  buttons.forEach((b) => b.addEventListener("click", show));
+  addEventListener("resize", fit);
+
+  if (still) return;
+  const start = () => {
+    started = true;
+    load();
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) play(); else video.pause(); }).observe(video);
+  };
+  if (document.readyState === "complete") setTimeout(start, 300); else addEventListener("load", () => setTimeout(start, 300), { once: true });
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="shell">
+    <nav aria-label="하단">
+      <a href="/">홈</a><a href="/demo.html">라이브 데모</a><a href="/blog/">가이드</a><a href="/support/">지원</a><a href="/privacy.html">개인정보 처리방침</a><a href="/interpolation.html">버스 위치 보간 방식</a><a href="https://apps.apple.com/sg/app/id1487419506">App Store</a><a class="social-x" href="https://x.com/nsjunxiu" rel="me noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3Z"/></svg>@nsjunxiu</a>
+    </nav>
+    <nav class="languages" aria-label="언어"><a href="/" lang="en" hreflang="en">English</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ms/" lang="ms" hreflang="ms">Bahasa Melayu</a><a href="/ta/" lang="ta" hreflang="ta">தமிழ்</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/ko/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+    <p>Next Stop은 싱가포르에서 만든 독립 앱이에요. 버스 도착 데이터는 육상교통청(LTA)의 LTA DataMall에서 제공돼요. 지도 데이터 © OpenStreetMap contributors. Apple, Apple 로고, iPhone, Apple Watch, Siri는 Apple Inc.의 상표예요.</p>
+  </div>
+</footer>
+</body>
+</html>

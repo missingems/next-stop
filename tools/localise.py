@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the translated home pages (/zh/, /ms/, /ta/) from index.html.
+"""Builds the translated home pages (/zh/, /ms/, /ta/, /ja/, /ko/) from index.html.
 
   python3 tools/localise.py --extract   writes i18n/en.json, the list of strings to translate
   python3 tools/localise.py             writes <lang>/index.html for every i18n/<lang>.json
@@ -10,10 +10,10 @@ Text is matched as the whole text between two tags, or a whole attribute value.
 import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LANGS = {"zh": "zh-Hans", "ms": "ms", "ta": "ta"}
+LANGS = {"zh": "zh-Hans", "ms": "ms", "ta": "ta", "ja": "ja", "ko": "ko"}
 ATTRS = ("alt", "aria-label", "placeholder", "data-showing")
 META = ("description", "og:title", "og:description", "og:image:alt", "twitter:title", "twitter:description")
-KEEP = {"Next Stop", "Pro", "English", "中文", "Bahasa Melayu", "தமிழ்", "@nsjunxiu", "App Store", "↓", "›", "·"}
+KEEP = {"Next Stop", "Pro", "English", "中文", "Bahasa Melayu", "தமிழ்", "日本語", "한국어", "@nsjunxiu", "App Store", "↓", "›", "·"}
 
 BLOCK = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->)", re.S)
 TEXT = re.compile(r">([^<>]+)<")
