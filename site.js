@@ -10,13 +10,28 @@
   const data = JSON.parse(source.textContent);
   const rowsEl = wall.querySelector(".rows");
   const dark = matchMedia("(prefers-color-scheme: dark)");
-  const rowCount = { iphone: 3, ipad: 3, duo: 3, watch: 3 };
-  const gap = 18;
+  const target = { iphone: 290, ipad: 250, duo: 200, watch: 210 };
+  let device = "iphone";
+  let gap = 18;
+  let rowsShown = 0;
+
+  function fit() {
+    const set = data[device];
+    const space = rowsEl.clientHeight;
+    if (!set || !space) return 3;
+    gap = wall.clientWidth < 600 ? 12 : 18;
+    const rows = Math.max(2, Math.round(space / (target[device] + gap)));
+    const height = Math.floor((space - gap * (rows + 1)) / rows);
+    wall.style.setProperty("--gap", gap + "px");
+    wall.style.setProperty("--card-h", height + "px");
+    return rows;
+  }
 
   function center() {
-    const img = rowsEl.querySelector("img");
-    if (!img) return;
-    const width = img.getBoundingClientRect().width;
+    const set = data[device];
+    if (!set) return;
+    const height = parseFloat(getComputedStyle(wall).getPropertyValue("--card-h")) || set.h;
+    const width = height * set.w / set.h;
     const step = width + gap;
     const offset = ((wall.clientWidth / 2 - width / 2) % step + step) % step - step;
     wall.style.setProperty("--step", step + "px");
@@ -33,16 +48,19 @@
     return out;
   }
 
-  function render(device) {
+  function render(next) {
+    device = next;
     const set = data[device];
     const shots = set && set.shots;
     wall.dataset.device = device;
-    if (!shots) { rowsEl.replaceChildren(); return; }
-    const count = rowCount[device];
+    if (!shots) { rowsEl.replaceChildren(); rowsShown = 0; return; }
+    const count = fit();
+    rowsShown = count;
+    const middle = Math.floor(count / 2);
     const rows = [];
     for (let r = 0; r < count; r++) {
       const row = document.createElement("div");
-      row.className = "row";
+      row.className = (r - middle) % 2 ? "row half" : "row";
       row.style.setProperty("--t", Math.max(60, shots.length * 6) + "s");
       let order = shuffle(shots, r * 7 + 3);
       while (order.length < 8) order = order.concat(order);
@@ -73,7 +91,11 @@
     try { localStorage.setItem("device", button.dataset.device); } catch (_) {}
   }));
 
-  addEventListener("resize", center);
+  addEventListener("resize", () => {
+    if (!data[device]) return;
+    const rows = fit();
+    if (rows !== rowsShown) render(device); else center();
+  });
   dark.addEventListener("change", () => {
     wall.querySelectorAll("img[data-l]").forEach((img) => {
       img.src = dark.matches && img.dataset.d ? img.dataset.d : img.dataset.l;
