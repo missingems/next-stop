@@ -164,20 +164,11 @@ def top(current="", devices=False):
     def link(href, label, key, cls=""):
         cur = ' aria-current="page"' if key == current else ""
         return f'<a class="{cls}" href="{href}"{cur}>{label}</a>'
-    middle = ""
-    if devices:
-        middle = ('<div class="glass" role="group" aria-label="Device">'
-                  '<button type="button" data-device="iphone" aria-pressed="true">iPhone</button>'
-                  '<button type="button" data-device="ipad" aria-pressed="false">iPad</button>'
-                  '<button type="button" data-device="duo" aria-pressed="false">iPhone Duo</button>'
-                  '<button type="button" data-device="watch" aria-pressed="false">Watch</button>'
-                  '<button type="button" disabled>Android soon</button></div>')
-    else:
-        middle = '<span></span>'
+    middle = '<span></span>'
     return (f'<header class="top"><a class="brand" href="/"><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)">'
             f'<img src="/icon.png" alt="" width="30" height="30"></picture><span class="name">Next Stop</span></a>{middle}'
             f'<nav class="links" aria-label="Site">{how_menu(current)}{link("/plans/", "Plans", "plans")}'
-            f'{link("/support/", "Support", "support")}<a class="x" href="https://x.com/nsjunxiu" aria-label="Next Stop on X">{X_ICON}</a></nav></header>\n')
+            f'{link("/support/", "Support", "support")}<a class="x" href="https://x.com/nsjunxiu" aria-label="Next Stop on X">{X_ICON}</a><a class="dl" href="{STORE}">Download</a></nav></header>\n')
 
 
 def how_menu(current):
@@ -199,7 +190,7 @@ def foot(services):
         chips = f'<h3>Bus routes</h3><nav><a href="/bus/">All {len(services)} bus services</a></nav>'
     year = __import__("datetime").date.today().year
     return f"""<footer class="foot"><div class="shell">
-<div class="foot-brand"><a class="foot-logo" href="/"><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/icon.png" alt="" width="52" height="52" loading="lazy"></picture><span><b>Next Stop</b>Singapore bus and MRT arrival time</span></a><div class="foot-get">{badge()}<small>Android coming soon</small></div></div>
+<div class="foot-brand"><a class="foot-logo" href="/"><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/icon.png" alt="" width="52" height="52" loading="lazy"></picture><span><b>Next Stop</b>Singapore bus and MRT arrival time</span></a><small class="foot-soon">Android coming soon</small></div>
 <h3>How it works</h3><nav>{chapters}</nav>
 {chips}
 <h3>Next Stop</h3><nav><a href="{STORE}">App Store</a><a href="/plans/">Plans</a><a href="/support/">Support</a><a href="/blog/">Guides</a><a href="/privacy.html">Privacy</a><a href="https://x.com/nsjunxiu">X</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ms/" lang="ms">Melayu</a><a href="/ta/" lang="ta">தமிழ்</a></nav>
@@ -216,28 +207,68 @@ def write(path, text):
     target.write_text(text)
 
 
-def wall_data():
-    manifest = json.loads((ROOT / "images/screens/manifest.json").read_text())
-    data = {}
-    manual = sorted({p.stem.rsplit("-", 1)[0] for p in (ROOT / "images/manual/light").glob("*-240.webp")})
-    data["iphone"] = [{"l": f"/images/manual/light/{n}-240.webp", "d": f"/images/manual/dark/{n}-240.webp", "a": ""}
-                      for n in manual if (ROOT / f"images/manual/dark/{n}-240.webp").exists()]
-    for device, key, width in (("ipad", "ipad", 340), ("duo", "duo-inner", 480), ("watch", "watch", 200)):
-        data[device] = [{"l": f"/images/screens/{key}/{item['name']}-{width}.webp", "a": ""}
-                        for item in manifest.get(key, []) if "time-to-leave" not in item["name"] and "plans" not in item["name"]]
+HIGHLIGHTS = [
+    ("got-direct-bus-anot", "Got direct bus anot?", "Your saved places show up along every route, so you can see at a glance which bus takes you straight home."),
+    ("turn-by-turn-to-your-stop", "Turn-by-turn to your stop.", "Next Stop guides you to your stop, rides along, and alerts you before you get there."),
+    ("a-whole-new-search", "A whole new Search.", "Landmarks, addresses, stops, buses and trains, all in one place."),
+    ("a-clearer-map", "A clearer map.", "Stops, stations and your buses stand out, while the rest of the city stays calm."),
+    ("track-your-stop-not-just-your-bus", "Track your stop, not just your bus.", "See every bus coming to a stop, right on your Lock Screen."),
+    ("see-the-whole-ride", "See the whole ride.", "When your bus reaches every stop, and which other buses you can catch along the way."),
+    ("your-card-balance-in-a-tap", "Your card balance in a tap.", "Hold your transport card to your iPhone to see its balance and recent trips."),
+    ("favourites-everywhere", "Favourites everywhere.", "Favourites, folders and saved places stay in sync on your iPhone and iPad."),
+]
+
+STORIES = [
+    ("direct", "Saved places", "Got direct bus anot?",
+     "Save Home, Work and the places you go. Every route and every bus shows when it passes near them, so the one that takes you straight there stands out.",
+     "/how/search/", "How to save a place", False),
+    ("alerts", "Alerts", "Every bus to your stop, on your Lock Screen.",
+     "Track a whole stop, or one bus. Get a notification a few stops or a few minutes before it arrives. Set up to three, or change them for a single ride.",
+     "/how/bus-alerts/", "How alerts work", True),
+    ("ride", "En route", "From the bus stop to your stop.",
+     "Tap Alight Here and Next Stop takes it from there: your bus pulling in, the stops counting down, and an alert before you get off.",
+     "/how/alight-alert/", "How the ride works", True),
+]
+
+DEVICES = [
+    ("iphone", "iPhone", "Arrivals, the map and alerts, one tap from anywhere.",
+     [("iphone", "01-stops", 300, "Bus stops near you on iPhone"), ("iphone", "07-ride", 300, "Riding along to your stop on iPhone"), ("iphone", "04-train", 300, "MRT times on iPhone")]),
+    ("ipad", "iPad", "The map gets the whole screen, with arrivals beside it.",
+     [("ipad", "01-stops", 340, "Bus stops near you on iPad"), ("ipad", "02-route", 340, "A bus route on iPad")]),
+    ("duo", "iPhone Duo", "Closed for a quick look. Open for the map and your stop side by side.",
+     [("duo-cover", "01-stops", 300, "Next Stop on the iPhone Duo outer display"), ("duo-inner", "02-route", 480, "Next Stop on the open iPhone Duo")]),
+    ("watch", "Apple Watch", "Bus and MRT times on your wrist.",
+     [("watch", "01-nearby", 200, "Nearby stops on Apple Watch"), ("watch", "02-bus", 200, "Bus arrivals on Apple Watch"), ("watch", "04-train", 200, "MRT times on Apple Watch")]),
+]
+
+CARDS = [
+    ("mrt", "MRT and LRT times", "Every line, every station, with service status.", "iphone", "04-train"),
+    ("bus-arrival", "Stops away", "How many stops away each bus is, at a glance.", "iphone", "20-stops-away"),
+    ("card-balance", "Card balance", "EZ-Link and NETS FlashPay, with recent trips.", "iphone", "22-card-balance"),
+    ("map-styles", "Map styles", "Monochrome, Dithered or Muffin.", "iphone", "16-map-muffin"),
+    ("favourites", "Favourites", "Folders for stops and buses, synced everywhere.", "iphone", "05-favourites"),
+    ("apple-watch", "Apple Watch", "Nearby stops and arrivals on your wrist.", "watch", "02-bus"),
+]
+
+
+def picture(name, alt, widths, lazy=True, sizes="100vw", dark=True):
+    small, big = widths
+    loading = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    src = f"/images/home/{name}-light" if dark else f"/images/home/{name}"
+    dark_source = (f'<source media="(prefers-color-scheme: dark)" srcset="/images/home/{name}-dark-{small}.webp {small}w, /images/home/{name}-dark-{big}.webp {big}w" sizes="{sizes}">'
+                   if dark else "")
+    return (f'<picture>{dark_source}<img src="{src}-{small}.webp" srcset="{src}-{small}.webp {small}w, {src}-{big}.webp {big}w" '
+            f'sizes="{sizes}" alt="{esc(alt)}"{loading} decoding="async"></picture>')
+
+
+def screen(folder, name, width, alt):
     from PIL import Image
-    sized = {}
-    for device, shots in data.items():
-        if shots:
-            with Image.open(ROOT / shots[0]["l"].lstrip("/")) as im:
-                sized[device] = {"w": im.width, "h": im.height, "shots": shots}
-    return sized
+    w, h = Image.open(ROOT / f"images/screens/{folder}/{name}-{width * 2}.webp").size
+    return (f'<img src="/images/screens/{folder}/{name}-{width}.webp" srcset="/images/screens/{folder}/{name}-{width}.webp 1x, '
+            f'/images/screens/{folder}/{name}-{width * 2}.webp 2x" width="{w // 2}" height="{h // 2}" alt="{esc(alt)}" loading="lazy" decoding="async">')
 
 
 def home(services):
-    flows = "".join(
-        f'<li><a href="/how/{c["slug"]}/">{thumb(c)}{esc(c["title"])}</a></li>'
-        for c in CHAPTERS)
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in FAQ)
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}, ensure_ascii=False)
@@ -258,14 +289,50 @@ def home(services):
     page = head("Next Stop: Singapore Bus and MRT Arrival Time",
                 "Singapore bus arrival times, MRT and LRT timings and your bus live on the map. Alerts before your bus and your stop. Free on iPhone, iPad and Apple Watch.",
                 "/", extra)
-    page = page.replace('<link rel="canonical"', '<link rel="preconnect" href="https://developer.apple.com">\n<link rel="canonical"')
-    page += top(devices=True)
-    page += f"""<main id="main">
-<div class="wall" data-device="iphone" aria-label="Next Stop screens"><div class="rows"></div><p class="android">Android is coming.</p></div>
-<div class="hero"><h1>Singapore bus and MRT arrival time</h1>{badge(False)}<p class="soon">Android coming soon</p></div>
-<section id="faq" class="faq"><div class="shell"><h2>Questions</h2>{faq}<p style="margin-top:28px">{badge()}</p></div></section>
+    page = page.replace('<link rel="canonical"', '<link rel="preconnect" href="https://developer.apple.com">\n<link rel="preload" as="image" href="/images/home/hero-1300.webp" imagesrcset="/images/home/hero-1300.webp 1300w, /images/home/hero-2600.webp 2600w" imagesizes="(max-width: 1300px) 100vw, 1300px">\n<link rel="canonical"')
+    page += top()
+    highlights = "".join(
+        f'<li class="hl">{picture("hl-" + key, title, (480, 960), sizes="(max-width: 700px) 78vw, 360px", lazy=i > 2)}'
+        f'<p><b>{esc(title)}</b> {esc(text)}</p></li>' for i, (key, title, text) in enumerate(HIGHLIGHTS))
+    stories = "".join(
+        f'<section class="story" id="{key}"><div class="shell"><p class="eyebrow">{esc(eyebrow)}</p><h2>{esc(title)}</h2>'
+        f'<p class="lede">{esc(text)}</p><p class="more"><a href="{href}">{esc(link)} ›</a>'
+        + ('<a href="/plans/">Try Pro free for a month ›</a>' if pro else "") + '</p></div>'
+        f'<div class="story-art">{picture("story-" + key, title, (1100, 2200), sizes="(max-width: 1200px) 100vw, 1100px")}</div></section>'
+        for key, eyebrow, title, text, href, link, pro in STORIES)
+    tabs = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{str(i == 0).lower()}">{esc(n)}</button>'
+                   for i, (k, n, _, _) in enumerate(DEVICES))
+    tabs += '<button type="button" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false">Android</button>'
+    panels = "".join(
+        f'<div class="panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}>'
+        f'<div class="shots">{"".join(screen(f, n, w, alt) for f, n, w, alt in shots)}</div><p>{esc(line)}</p></div>'
+        for i, (k, _, line, shots) in enumerate(DEVICES))
+    panels += ('<div class="panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden><p class="soon-big">Android is on the way.</p>'
+               '<p>Next Stop for Android is in testing. Follow <a href="https://x.com/nsjunxiu">@nsjunxiu</a> to hear when it opens.</p></div>')
+    cards = "".join(
+        f'<li><a class="card" href="/how/{slug}/"><b>{esc(t)}</b><span>{esc(d)}</span>'
+        f'<span class="peek{" watch" if f == "watch" else ""}">{screen(f, n, 200 if f == "watch" else 300, t)}</span></a></li>'
+        for slug, t, d, f, n in CARDS)
+    tiles = "".join(
+        f'<li><b>{esc(p["name"])}</b><span class="price">{esc(p["price"])}{esc(p.get("per", ""))}</span><span>{esc(p["note"])}</span></li>'
+        for p in PLANS)
+    page += f"""<main id="main" class="product">
+<section class="intro"><div class="shell"><p class="eyebrow">Next Stop</p><h1>Singapore bus and MRT arrival time</h1>
+<p class="lede">Live arrivals, your bus on the map, and an alert before your stop.</p>
+<div class="get">{badge(False)}<span>Free on iPhone, iPad and Apple Watch · Android coming soon</span></div></div>
+<div class="hero-art">{picture("hero", "Next Stop on iPhone Duo and iPhone", (1300, 2600), lazy=False, sizes="(max-width: 1300px) 100vw, 1300px", dark=False)}</div></section>
+<section class="highlights alt" aria-labelledby="hl-title"><div class="shell"><h2 id="hl-title">New in 3.3.5</h2></div>
+<div class="gallery"><ul class="track" tabindex="0" aria-label="Highlights">{highlights}</ul>
+<div class="paddles"><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button></div></div></section>
+{stories}
+<section class="devices alt" aria-labelledby="dev-title"><div class="shell"><h2 id="dev-title">On every screen you carry.</h2>
+<div class="tabs" role="tablist" aria-label="Device">{tabs}</div>{panels}</div></section>
+<section class="cards-section" aria-labelledby="cards-title"><div class="shell"><h2 id="cards-title">Everything else for the ride.</h2><p class="more"><a href="/how/">See every guide ›</a></p></div>
+<ul class="cards">{cards}</ul></section>
+<section class="plans-strip alt" aria-labelledby="plans-title"><div class="shell"><h2 id="plans-title">Free to use. Extras when you want them.</h2>
+<ul>{tiles}</ul><p class="more"><a href="/plans/">Compare plans ›</a></p></div></section>
+<section id="faq" class="faq"><div class="shell"><h2>Questions</h2>{faq}</div></section>
 </main>
-<script type="application/json" id="wall-data">{json.dumps(wall_data(), separators=(",", ":"))}</script>
 """
     page += foot(services) + "</body>\n</html>\n"
     write("/", page)
@@ -303,7 +370,7 @@ def manual_pages():
         page = head(f"{c['seo']} – Next Stop", f"{c['title']}: " + " ".join(t for _, t in c["steps"]),
                     f"/how/{c['slug']}/", f'<script type="application/ld+json">{howto}</script>\n')
         current = "how"
-        page += top(current) + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1>{pro}<ol class="steps">{steps}</ol>{badge()}{nav}</article></main>\n'
+        page += top(current) + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1>{pro}<ol class="steps">{steps}</ol>{nav}</article></main>\n'
         page += foot([]) + "</body>\n</html>\n"
         write(f"/how/{c['slug']}/", page)
 
