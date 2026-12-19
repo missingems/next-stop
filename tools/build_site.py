@@ -98,16 +98,13 @@ CHAPTERS = [
      "steps": [("01-nearby", "Open Next Stop. Stops near you."),
                ("02-bus", "Tap a stop for its buses."),
                ("04-train", "Trains too.")]},
-    {"slug": "plans", "icon": "★", "title": "Plans",
-     "seo": "Next Stop plans and Pro",
-     "steps": [("18-plans", "Settings › Plans. New Pro subscribers get the first month free.")]},
 ]
 
 FAQ = [
     ("Is Next Stop free?",
      "Yes. Bus arrivals, MRT and LRT times, the map, search, favourites, widgets, card balance and the Apple Watch app are free. "
-     "Paid plans add alerts before your bus and before your stop, Live Activities, train service alerts, Siri shortcuts, map styles, "
-     "app icons and live weather. New Pro subscribers get the first month free."),
+     "Aura (S$9.98, one time) adds map styles, app icons, themes and live weather. Pro (S$2.98 a month or S$29.98 a year) adds all of that "
+     "plus alerts before your bus and your stop, Live Activities, train service alerts and Siri shortcuts. New Pro subscribers get the first month free."),
     ("Where do the bus arrival times come from?",
      "From LTA DataMall, the Land Transport Authority's open data. They are the same live estimates used across Singapore."),
     ("How do I get an alert before my bus comes?",
@@ -179,13 +176,13 @@ def top(current="", devices=False):
         middle = '<span></span>'
     return (f'<header class="top"><a class="brand" href="/"><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)">'
             f'<img src="/icon.png" alt="" width="30" height="30"></picture><span class="name">Next Stop</span></a>{middle}'
-            f'<nav class="links" aria-label="Site">{how_menu(current)}{link("/how/plans/", "Plans", "plans")}'
+            f'<nav class="links" aria-label="Site">{how_menu(current)}{link("/plans/", "Plans", "plans")}'
             f'{link("/support/", "Support", "support")}<a class="x" href="https://x.com/nsjunxiu" aria-label="Next Stop on X">{X_ICON}</a></nav></header>\n')
 
 
 def how_menu(current):
     cur = ' aria-current="page"' if current == "how" else ""
-    items = "".join(f'<li><a href="/how/{c["slug"]}/">{esc(c["title"])}</a></li>' for c in CHAPTERS if c["slug"] != "plans")
+    items = "".join(f'<li><a href="/how/{c["slug"]}/">{esc(c["title"])}</a></li>' for c in CHAPTERS)
     return (f'<details class="menu"><summary{cur}>How it works</summary>'
             f'<ul><li><a href="/how/"><b>All guides</b></a></li>{items}</ul></details>')
 
@@ -199,14 +196,13 @@ def foot(services):
     chapters = "".join(f'<a href="/how/{c["slug"]}/">{esc(c["title"])}</a>' for c in CHAPTERS)
     chips = ""
     if services:
-        chips = ('<h3>Bus services</h3><ul class="chips">' +
-                 "".join(f'<li><a href="/bus/{esc(s)}/">{esc(s)}</a></li>' for s in services) + "</ul>")
+        chips = f'<h3>Bus routes</h3><nav><a href="/bus/">All {len(services)} bus services</a></nav>'
     year = __import__("datetime").date.today().year
     return f"""<footer class="foot"><div class="shell">
 <div class="foot-brand"><a class="foot-logo" href="/"><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/icon.png" alt="" width="52" height="52" loading="lazy"></picture><span><b>Next Stop</b>Singapore bus and MRT arrival time</span></a><div class="foot-get">{badge()}<small>Android coming soon</small></div></div>
 <h3>How it works</h3><nav>{chapters}</nav>
 {chips}
-<h3>Next Stop</h3><nav><a href="{STORE}">App Store</a><a href="/how/plans/">Plans</a><a href="/support/">Support</a><a href="/blog/">Guides</a><a href="/privacy.html">Privacy</a><a href="https://x.com/nsjunxiu">X</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ms/" lang="ms">Melayu</a><a href="/ta/" lang="ta">தமிழ்</a></nav>
+<h3>Next Stop</h3><nav><a href="{STORE}">App Store</a><a href="/plans/">Plans</a><a href="/support/">Support</a><a href="/blog/">Guides</a><a href="/privacy.html">Privacy</a><a href="https://x.com/nsjunxiu">X</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ms/" lang="ms">Melayu</a><a href="/ta/" lang="ta">தமிழ்</a></nav>
 <p class="credit">© {year} Next Stop. Bus data from LTA DataMall, Land Transport Authority. Next Stop is not affiliated with LTA.</p>
 </div></footer>
 """
@@ -303,13 +299,57 @@ def manual_pages():
         howto = json.dumps({"@context": "https://schema.org", "@type": "HowTo", "name": c["seo"],
                             "step": [{"@type": "HowToStep", "position": k + 1, "text": t} for k, (_, t) in enumerate(c["steps"])]},
                            ensure_ascii=False)
-        pro = '<a class="pro" href="/how/plans/">Try it free for a month</a>' if c.get("pro") else ""
+        pro = '<a class="pro" href="/plans/">Try it free for a month</a>' if c.get("pro") else ""
         page = head(f"{c['seo']} – Next Stop", f"{c['title']}: " + " ".join(t for _, t in c["steps"]),
                     f"/how/{c['slug']}/", f'<script type="application/ld+json">{howto}</script>\n')
-        current = "plans" if c["slug"] == "plans" else "how"
+        current = "how"
         page += top(current) + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1>{pro}<ol class="steps">{steps}</ol>{badge()}{nav}</article></main>\n'
         page += foot([]) + "</body>\n</html>\n"
         write(f"/how/{c['slug']}/", page)
+
+
+PLANS = [
+    {"name": "Free", "price": "S$0", "note": "Always free", "items": [
+        "Live bus arrival times, seats and bus type", "Your bus live on the map", "MRT and LRT train times",
+        "Search places, stops and buses", "Favourites and folders", "EZ-Link and NETS FlashPay balance",
+        "Widgets", "Apple Watch app"]},
+    {"name": "Aura", "price": "S$9.98", "note": "One-time purchase", "lead": "Make it yours", "items": [
+        "Map styles: Monochrome, Dithered and Muffin", "App icons", "App themes", "Live weather on the map",
+        "Seasonal map decorations"]},
+    {"name": "Pro", "price": "S$2.98", "per": "/month", "note": "or S$29.98 a year · first month free for new subscribers",
+     "lead": "Everything in Aura, plus", "featured": True, "items": [
+        "Turn-by-turn to your stop, with an alert before you arrive", "Arrival alerts, a few stops or minutes before your bus",
+        "Track a whole stop on your Lock Screen", "Live Activity on the Lock Screen and in the Dynamic Island",
+        "Train service alerts", "Siri shortcuts"]},
+]
+
+
+def plans_page():
+    cards = []
+    for plan in PLANS:
+        lead = f'<p class="lead">{esc(plan["lead"])}</p>' if plan.get("lead") else ""
+        per = f'<span>{esc(plan["per"])}</span>' if plan.get("per") else ""
+        items = "".join(f"<li>{esc(i)}</li>" for i in plan["items"])
+        cta = "Try Pro free" if plan.get("featured") else ("Get Aura" if plan["name"] == "Aura" else "Download free")
+        cls = "plan featured" if plan.get("featured") else "plan"
+        cards.append(f'<article class="{cls}"><h2>{esc(plan["name"])}</h2><p class="price">{esc(plan["price"])}{per}</p>'
+                     f'<p class="note">{esc(plan["note"])}</p><a class="cta" href="{STORE}">{cta}</a>{lead}<ul>{items}</ul></article>')
+    offers = json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Next Stop",
+                         "applicationCategory": "TravelApplication", "operatingSystem": "iOS, iPadOS, watchOS",
+                         "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "SGD"},
+                                    {"@type": "Offer", "name": "Aura", "price": "9.98", "priceCurrency": "SGD"},
+                                    {"@type": "Offer", "name": "Pro monthly", "price": "2.98", "priceCurrency": "SGD"},
+                                    {"@type": "Offer", "name": "Pro yearly", "price": "29.98", "priceCurrency": "SGD"}]})
+    page = head("Plans and pricing – Next Stop", "Next Stop is free. Aura is S$9.98 once for map styles, icons and weather. "
+                "Pro is S$2.98 a month or S$29.98 a year for alerts, Live Activities and more, first month free.", "/plans/",
+                f'<script type="application/ld+json">{offers}</script>\n')
+    page += top("plans") + (f'<main id="main" class="shell plans-page"><h1>Plans</h1>'
+                            f'<p class="intro">Next Stop is free. Add the extras you want.</p>'
+                            f'<div class="plans">{"".join(cards)}</div>'
+                            f'<p class="fine">Prices are for the Singapore App Store and may differ in other countries. '
+                            f'Buy and manage plans in the app under Settings. Pro renews automatically; cancel anytime in your Apple Account settings.</p></main>\n')
+    page += foot([]) + "</body>\n</html>\n"
+    write("/plans/", page)
 
 
 def clock(value):
@@ -451,9 +491,9 @@ def sitemap(services, stop_codes):
     if path.exists():
         import re
         keep = [u for u in re.findall(r"<loc>([^<]+)</loc>", path.read_text())
-                if "/how/" not in u and "/bus/" not in u and "/stop/" not in u]
+                if "/how/" not in u and "/bus/" not in u and "/stop/" not in u and "/plans/" not in u]
     urls = keep or [f"{SITE}/"]
-    urls += [f"{SITE}/how/"] + [f"{SITE}/how/{c['slug']}/" for c in CHAPTERS]
+    urls += [f"{SITE}/plans/", f"{SITE}/how/"] + [f"{SITE}/how/{c['slug']}/" for c in CHAPTERS]
     if services:
         urls += [f"{SITE}/bus/"] + [f"{SITE}/bus/{s}/" for s in services] + [f"{SITE}/stop/{c}/" for c in stop_codes]
     body = "".join(f"<url><loc>{esc(u)}</loc></url>\n" for u in dict.fromkeys(urls))
@@ -470,6 +510,7 @@ def main(argv):
         stop_codes = sorted(p.name for p in (ROOT / "stop").iterdir() if p.is_dir())
     home(services)
     manual_pages()
+    plans_page()
     sitemap(services, stop_codes)
     print("pages", 2 + len(CHAPTERS), "services", len(services), "stops", len(stop_codes))
 
