@@ -1,0 +1,382 @@
+{
+ "iphone": [
+  {
+   "name": "01-stops",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "02-route",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "03-search",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "04-train",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "05-favourites",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "06-journey",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "07-ride",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "10-settings",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "11-plans",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "12-whats-new",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "13-welcome",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "14-map-monochrome",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "15-map-dithered",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "16-map-muffin",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "17-stop-alerts",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "18-bus-alerts",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "19-time-to-leave",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "20-stops-away",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "21-direct-bus",
+   "width": 300,
+   "height": 612
+  },
+  {
+   "name": "22-card-balance",
+   "width": 300,
+   "height": 612
+  }
+ ],
+ "ipad": [
+  {
+   "name": "01-stops",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "02-route",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "03-search",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "04-train",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "05-favourites",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "06-journey",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "07-ride",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "10-settings",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "11-plans",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "12-whats-new",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "13-welcome",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "14-map-monochrome",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "15-map-dithered",
+   "width": 340,
+   "height": 447
+  },
+  {
+   "name": "16-map-muffin",
+   "width": 340,
+   "height": 447
+  }
+ ],
+ "duo-inner": [
+  {
+   "name": "01-stops",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "02-route",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "03-search",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "04-train",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "05-favourites",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "06-journey",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "07-ride",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "10-settings",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "11-plans",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "12-whats-new",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "13-welcome",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "14-map-monochrome",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "15-map-dithered",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "16-map-muffin",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "17-stop-alerts",
+   "width": 480,
+   "height": 344
+  },
+  {
+   "name": "22-card-balance",
+   "width": 480,
+   "height": 344
+  }
+ ],
+ "duo-cover": [
+  {
+   "name": "01-stops",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "02-route",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "03-search",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "04-train",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "05-favourites",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "06-journey",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "07-ride",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "10-settings",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "11-plans",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "12-whats-new",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "13-welcome",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "14-map-monochrome",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "15-map-dithered",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "16-map-muffin",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "17-stop-alerts",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "18-bus-alerts",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "19-time-to-leave",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "20-stops-away",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "21-direct-bus",
+   "width": 300,
+   "height": 418
+  },
+  {
+   "name": "22-card-balance",
+   "width": 300,
+   "height": 418
+  }
+ ],
+ "watch": [
+  {
+   "name": "01-nearby",
+   "width": 200,
+   "height": 314
+  },
+  {
+   "name": "02-bus",
+   "width": 200,
+   "height": 314
+  },
+  {
+   "name": "03-menu",
+   "width": 200,
+   "height": 314
+  },
+  {
+   "name": "04-train",
+   "width": 200,
+   "height": 314
+  }
+ ]
+}
