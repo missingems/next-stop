@@ -232,21 +232,21 @@ STORIES = [
 
 DEVICES = [
     ("iphone", "iPhone", "Arrivals, the map and alerts, one tap from anywhere.",
-     [("iphone", "01-stops", 300, "Bus stops near you on iPhone"), ("iphone", "07-ride", 300, "Riding along to your stop on iPhone"), ("iphone", "04-train", 300, "MRT times on iPhone")]),
+     [("manual", "01-home", 240, "Bus stops near you on iPhone"), ("manual", "17-ride", 240, "Riding along to your stop on iPhone"), ("manual", "10-train", 240, "MRT times on iPhone")]),
     ("ipad", "iPad", "The map gets the whole screen, with arrivals beside it.",
      [("ipad", "01-stops", 340, "Bus stops near you on iPad"), ("ipad", "02-route", 340, "A bus route on iPad")]),
-    ("duo", "iPhone Duo", "Closed for a quick look. Open for the map and your stop side by side.",
-     [("duo-cover", "01-stops", 300, "Next Stop on the iPhone Duo outer display"), ("duo-inner", "02-route", 480, "Next Stop on the open iPhone Duo")]),
+    ("duo", "iPhone Duo", "Open it up for the map and your stop side by side.",
+     [("duo-inner", "01-stops", 480, "Bus stops near you on the open iPhone Duo"), ("duo-inner", "02-route", 480, "A bus route on the open iPhone Duo")]),
     ("watch", "Apple Watch", "Bus and MRT times on your wrist.",
      [("watch", "01-nearby", 200, "Nearby stops on Apple Watch"), ("watch", "02-bus", 200, "Bus arrivals on Apple Watch"), ("watch", "04-train", 200, "MRT times on Apple Watch")]),
 ]
 
 CARDS = [
-    ("mrt", "MRT and LRT times", "Every line, every station, with service status.", "iphone", "04-train"),
-    ("bus-arrival", "Stops away", "How many stops away each bus is, at a glance.", "iphone", "20-stops-away"),
-    ("card-balance", "Card balance", "EZ-Link and NETS FlashPay, with recent trips.", "iphone", "22-card-balance"),
-    ("map-styles", "Map styles", "Monochrome, Dithered or Muffin.", "iphone", "16-map-muffin"),
-    ("favourites", "Favourites", "Folders for stops and buses, synced everywhere.", "iphone", "05-favourites"),
+    ("mrt", "MRT and LRT times", "Every line, every station, with service status.", "manual", "10-train"),
+    ("bus-arrival", "Stops away", "How many stops away each bus is, at a glance.", "manual", "02-next-stop"),
+    ("card-balance", "Card balance", "EZ-Link and NETS FlashPay, with recent trips.", "manual", "19-card"),
+    ("map-styles", "Map styles", "Monochrome, Dithered or Muffin.", "manual", "22-map-muffin"),
+    ("favourites", "Favourites", "Folders for stops and buses, synced everywhere.", "manual", "12-favourites"),
     ("apple-watch", "Apple Watch", "Nearby stops and arrivals on your wrist.", "watch", "02-bus"),
 ]
 
@@ -263,6 +263,12 @@ def picture(name, alt, widths, lazy=True, sizes="100vw", dark=True):
 
 def screen(folder, name, width, alt):
     from PIL import Image
+    if folder == "manual":
+        w, h = Image.open(ROOT / f"images/manual/light/{name}-{width * 2}.webp").size
+        base = f"/images/manual/{{}}/{name}"
+        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base.format("dark")}-{width}.webp 1x, {base.format("dark")}-{width * 2}.webp 2x">'
+                f'<img src="{base.format("light")}-{width}.webp" srcset="{base.format("light")}-{width}.webp 1x, {base.format("light")}-{width * 2}.webp 2x" '
+                f'width="{w // 2}" height="{h // 2}" alt="{esc(alt)}" loading="lazy" decoding="async"></picture>')
     w, h = Image.open(ROOT / f"images/screens/{folder}/{name}-{width * 2}.webp").size
     return (f'<img src="/images/screens/{folder}/{name}-{width}.webp" srcset="/images/screens/{folder}/{name}-{width}.webp 1x, '
             f'/images/screens/{folder}/{name}-{width * 2}.webp 2x" width="{w // 2}" height="{h // 2}" alt="{esc(alt)}" loading="lazy" decoding="async">')
@@ -311,7 +317,7 @@ def home(services):
                '<p>Next Stop for Android is in testing. Follow <a href="https://x.com/nsjunxiu">@nsjunxiu</a> to hear when it opens.</p></div>')
     cards = "".join(
         f'<li><a class="card" href="/how/{slug}/"><b>{esc(t)}</b><span>{esc(d)}</span>'
-        f'<span class="peek{" watch" if f == "watch" else ""}">{screen(f, n, 200 if f == "watch" else 300, t)}</span></a></li>'
+        f'<span class="peek{" watch" if f == "watch" else ""}">{screen(f, n, 200 if f == "watch" else 240, t)}</span></a></li>'
         for slug, t, d, f, n in CARDS)
     tiles = "".join(
         f'<li><b>{esc(p["name"])}</b><span class="price">{esc(p["price"])}{esc(p.get("per", ""))}</span><span>{esc(p["note"])}</span></li>'
