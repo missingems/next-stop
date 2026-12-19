@@ -224,7 +224,7 @@ def wall_data():
                       for n in manual if (ROOT / f"images/manual/dark/{n}-240.webp").exists()]
     for device, key, width in (("ipad", "ipad", 340), ("duo", "duo-inner", 480), ("watch", "watch", 200)):
         data[device] = [{"l": f"/images/screens/{key}/{item['name']}-{width}.webp", "a": ""}
-                        for item in manifest.get(key, []) if "time-to-leave" not in item["name"]]
+                        for item in manifest.get(key, []) if "time-to-leave" not in item["name"] and "plans" not in item["name"]]
     from PIL import Image
     sized = {}
     for device, shots in data.items():
