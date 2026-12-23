@@ -137,7 +137,7 @@ def foot(lang="en"):
     chapters = "".join(f'<a href="/how/{c["slug"]}/">{esc(c["title"])}</a>' for c in CHAPTERS)
     return f"""<footer class="foot"><div class="shell">
 <a class="foot-logo" href="{base}/">{icon(52, True)}<span><b>Next Stop</b>{t("foot_tag")}</span></a>
-<div class="foot-cols"><div><h2>{t("foot_look")}</h2><nav aria-label="{t("foot_look")}"><a href="/stop/">Bus stops</a><a href="/bus/">{t("find_all")}</a><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a><a href="/trip-planner/">{t("foot_planner")}</a></nav></div>
+<div class="foot-cols"><div><h2>{t("foot_look")}</h2><nav aria-label="{t("foot_look")}"><a href="/stop/">{t("foot_stops")}</a><a href="/bus/">{t("find_all")}</a><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a><a href="/trip-planner/">{t("foot_planner")}</a></nav></div>
 <div class="wide"><h2>{t("how")}</h2><nav aria-label="{t("how")}">{chapters}</nav></div>
 <div><h2>Next Stop</h2><nav aria-label="Next Stop"><a href="{STORE}">App Store</a><a href="{base}/plans/">{t("plans")}</a><a href="/support/">{t("support")}</a><a href="/blog/">{t("foot_guides")}</a><a href="/privacy.html">{t("foot_privacy")}</a><a href="https://x.com/nsjunxiu">X</a></nav></div></div>
 <p class="langs"><a href="/" lang="en" hreflang="en">English</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ms/" lang="ms" hreflang="ms">Melayu</a><a href="/ta/" lang="ta" hreflang="ta">தமிழ்</a></p>

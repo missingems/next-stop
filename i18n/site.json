@@ -18,7 +18,7 @@
  "download": {"en": "Download", "zh": "下载", "ms": "Muat turun", "ta": "பதிவிறக்கு"},
  "badge": {"en": "Download on the App Store", "zh": "在 App Store 下载", "ms": "Muat turun di App Store", "ta": "App Store-இல் பதிவிறக்குங்கள்"},
  "kicker": {"en": "Singapore bus and MRT times", "zh": "新加坡巴士与地铁时间", "ms": "Waktu bas dan MRT Singapura", "ta": "சிங்கப்பூர் பேருந்து, MRT நேரங்கள்"},
- "h1": {"en": "The whole way there.", "zh": "一路带你到。", "ms": "Sampai ke destinasi.", "ta": "சேரும் இடம் வரை."},
+ "h1": {"en": "The whole way there.", "zh": "一路陪你到站。", "ms": "Sampai ke destinasi.", "ta": "சேரும் இடம் வரை."},
  "lede": {
   "en": "See when your bus comes. Plan the trip by bus, MRT and LRT. Then let Next Stop ride along until you arrive.",
   "zh": "看巴士几时到，规划巴士、地铁和轻轨行程，然后让 Next Stop 一路陪你到目的地。",
@@ -50,7 +50,7 @@
  "find_bus": {"en": "Bus", "zh": "巴士", "ms": "Bas", "ta": "பேருந்து"},
 
  "plan_k": {"en": "Trip planner", "zh": "行程规划", "ms": "Perancang perjalanan", "ta": "பயணத் திட்டம்"},
- "plan_h": {"en": "Say where. Tap Go.", "zh": "输入目的地，点一下就出发。", "ms": "Taip destinasi. Ketik Go.", "ta": "இடத்தைச் சொல்லுங்கள். Go தட்டுங்கள்."},
+ "plan_h": {"en": "Say where. Tap Go.", "zh": "输入目的地，轻点就出发。", "ms": "Taip destinasi. Ketik Go.", "ta": "இடத்தைச் சொல்லுங்கள். Go தட்டுங்கள்."},
  "plan_p": {
   "en": "Next Stop compares buses, MRT and LRT door to door, with the walk, the fare and when you arrive. Then it takes you through every step. Free for everyone.",
   "zh": "Next Stop 从门口到目的地比较巴士、地铁和轻轨，连步行、车资和到达时间都算好，再带你走完每一步。人人免费。",
@@ -68,7 +68,7 @@
  "last_alt": {"en": "Trip from City Hall to Jurong East with the note: last train leaves 2:15 AM", "zh": "从政府大厦到裕廊东的行程，提示末班车凌晨 2:15 开出", "ms": "Perjalanan dari City Hall ke Jurong East dengan nota: tren terakhir bertolak 2:15 pagi", "ta": "சிட்டி ஹாலிலிருந்து ஜூரோங் ஈஸ்ட் வரை, கடைசி ரயில் அதிகாலை 2:15 என்ற குறிப்புடன்"},
 
  "live_k": {"en": "Live Activities and alight alerts", "zh": "实时活动与下车提醒", "ms": "Aktiviti Langsung dan amaran turun", "ta": "நேரலைச் செயல்பாடு, இறங்கும் அறிவிப்பு"},
- "live_h": {"en": "Lock your phone. It still knows your stop.", "zh": "锁上手机，它仍记得你在哪里下车。", "ms": "Kunci telefon. Ia masih tahu hentian anda.", "ta": "போனைப் பூட்டுங்கள். உங்கள் நிறுத்தம் அதற்குத் தெரியும்."},
+ "live_h": {"en": "Lock your phone. It still knows your stop.", "zh": "锁上手机，也不怕坐过站。", "ms": "Kunci telefon. Ia masih tahu hentian anda.", "ta": "போனைப் பூட்டுங்கள். உங்கள் நிறுத்தம் அதற்குத் தெரியும்."},
  "live_p": {
   "en": "Your whole trip stays on the Lock Screen and in the Dynamic Island. When it turns yellow, your stop is close, and a notification tells you to alight.",
   "zh": "整趟行程都在锁定屏幕和灵动岛上。变成黄色，就是快到站了，也会有通知提醒你下车。",
@@ -209,6 +209,7 @@
 
  "foot_tag": {"en": "Singapore bus and MRT times", "zh": "新加坡巴士与地铁时间", "ms": "Waktu bas dan MRT Singapura", "ta": "சிங்கப்பூர் பேருந்து, MRT நேரங்கள்"},
  "foot_look": {"en": "Look up", "zh": "查询", "ms": "Semak", "ta": "தேடுங்கள்"},
+ "foot_stops": {"en": "Bus stops", "zh": "巴士站", "ms": "Hentian bas", "ta": "பேருந்து நிறுத்தங்கள்"},
  "foot_guides": {"en": "Guides", "zh": "指南文章", "ms": "Panduan", "ta": "வழிகாட்டிகள்"},
  "foot_privacy": {"en": "Privacy", "zh": "隐私", "ms": "Privasi", "ta": "தனியுரிமை"},
  "foot_planner": {"en": "Trip planner", "zh": "行程规划", "ms": "Perancang perjalanan", "ta": "பயணத் திட்டம்"},

@@ -74,9 +74,10 @@ small { font-size: .85em; }
 .more a { display: inline-block; padding: 6px 0; color: var(--accent); font-weight: 600; text-decoration: none; }
 .more a::after { content: " ›"; }
 .more a:hover { text-decoration: underline; text-underline-offset: 4px; }
-:lang(ta) .home h1, .home:lang(ta) h1, html:lang(ta) .home h1, html:lang(ta) .home h2 { letter-spacing: -.01em; line-height: 1.2; }
+html:lang(ta) .home h1, html:lang(ta) .home h2 { letter-spacing: -.01em; line-height: 1.2; }
 html:lang(ta) .home h2 { font-size: clamp(1.8rem, 4.2vw, 3.1rem); max-width: 20ch; }
-html:lang(zh) .home h1, html:lang(zh) .home h2 { letter-spacing: 0; line-height: 1.15; }
+html:lang(zh) .home h1, html:lang(zh) .home h2 { letter-spacing: 0; line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(zh) .home h1 { font-size: clamp(2.8rem, 8vw, 6rem); }
 
 /* hero */
 .home .hero { padding: clamp(48px, 7vw, 92px) 0 0; text-align: center; overflow: hidden; }
@@ -411,6 +412,8 @@ th a:hover, td a:hover, .stoplist a:hover { text-decoration: underline; text-und
   .bento { grid-template-columns: minmax(0, 1fr); }
   .bento > li { height: 420px; }
   .bento .big { grid-column: auto; }
+  .peek.watch { top: 128px; }
+  .peek.watch img { width: 174px; }
   .finder input { padding: 0 12px 0 48px; font-size: 1rem; background-position: 15px 50%; }
   .bento .text { height: auto; }
   .bento .text div { padding: 26px; }
