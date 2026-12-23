@@ -122,13 +122,13 @@ def badge(lang="en"):
     return f'<a class="badge" href="{STORE}"><img src="{BADGE}" alt="{esc(T("badge", lang))}" width="162" height="54"></a>'
 
 
-def find_box(lang="en"):
+def find_box(lang="en", quick=True):
     t = lambda key: esc(T(key, lang))
     links = (f'<a href="/stop/09023/">09023</a><a href="/bus/167/">{t("find_bus")} 167</a><a href="/bus/">{t("find_all")}</a>'
              f'<a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a>')
     return (f'<search class="finder"><form action="/stop/" role="search"><label class="sr" for="find">{t("find_label")}</label>'
             f'<input id="find" name="q" type="search" placeholder="{t("find_ph")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="found" data-none="{t("find_none")}" data-bus="{t("find_bus")}"></form>'
-            f'<ul id="found" aria-live="polite" hidden></ul><p class="quick">{links}</p></search>')
+            f'<ul id="found" aria-live="polite" hidden></ul>' + (f'<p class="quick">{links}</p>' if quick else "") + "</search>")
 
 
 def foot(lang="en"):

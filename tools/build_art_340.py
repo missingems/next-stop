@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pictures for the 3.4.0 pages, cut from real app captures. Nothing is retouched: crops and sizes only.
 
-    python3 tools/build_art_340.py <folder with the release captures> <iphone bezel png>
+    python3 tools/build_art_340.py <folder with the release captures> <iphone bezel png> <iPad day capture of a street>
 
 Needs avifenc and ffmpeg on the PATH. Every picture is written as AVIF with a WebP fallback.
 """
@@ -17,6 +17,7 @@ OUT = ROOT / "images/v340"
 SRC = pathlib.Path(sys.argv[1])
 BEZEL = Image.open(sys.argv[2]).convert("RGBA").resize((1470, 3000), Image.LANCZOS)
 SCREEN = (75, 66, 1320, 2868)
+DAY = pathlib.Path(sys.argv[3])
 
 
 def save(im, name, widths, quality=56):
@@ -52,9 +53,19 @@ def framed(im):
 
 def phones():
     for theme in ("light", "dark"):
-        for key, name in (("nearby", "01-nearby"), ("ride", "04-bus-close-up"), ("plan", "05-plan-a-trip"), ("walk", "06-en-route"),
-                          ("steps", "07-en-route-all"), ("trains", "08-train-diagram"), ("station", "09-station")):
+        for key, name in (("ride", "04-bus-close-up"), ("walk", "06-en-route"), ("trains", "08-train-diagram"), ("station", "09-station")):
             save(framed(shot(f"gallery/classic-{theme}-{name}.png")), f"phone-{key}-{theme}", (360, 720))
+    save(framed(shot("gallery/final/planner-08-train-then-bus.png")), "phone-plan", (360, 720))
+
+
+def scene():
+    """The street behind the first section. Day and night are cut to the same shape, 1.6 to 1 and upright for phones."""
+    day = Image.open(DAY).convert("RGB")
+    night = shot("shopping-streets/morning-23-dec/classic-orchard.png")
+    save(part(day, (0, .235, 1, .7037)), "scene-light", (1440, 2064), 60)
+    save(part(day, (.44, .245, 1, .755)), "scene-phone-light", (780, 1156), 62)
+    save(part(night, (0, .376, 1, .8447)), "scene-dark", (1440, 2064), 46)
+    save(part(night, (.45, .34, .99, .832)), "scene-phone-dark", (780, 1114), 48)
 
 
 def styles():
@@ -65,14 +76,6 @@ def styles():
         sheet = shot(f"princess/27-iphone-{theme}.jpg")
         cell = sheet.crop((round(sheet.width * 4 / 6), 0, round(sheet.width * 5 / 6), sheet.height // 2))
         save(part(cell, box), f"style-dreamland-{theme}", (304,))
-
-
-def cards():
-    sheet = shot("activity/1-trip-lock-english-dark.jpg")
-    for key, col, row in (("walk", 0, 0), ("wait", 2, 0), ("ride", 0, 1), ("soon", 1, 1), ("change", 2, 4)):
-        x = (28, 579, 1129)[col]
-        y = (62, 329, 596, 863, 1133)[row]
-        save(sheet.crop((x, y, x + 519, y + 208)), f"card-{key}", (518,), 60)
 
 
 def wide():
@@ -97,6 +100,6 @@ def show():
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for step in (phones, styles, cards, wide, show):
+for step in (phones, scene, styles, wide, show):
     step()
     print(step.__name__)

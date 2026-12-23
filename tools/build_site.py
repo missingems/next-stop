@@ -3,6 +3,7 @@
 
     python3 tools/build_site.py                                        everything but the lookup pages
     python3 tools/build_site.py --lta <snapshot> --trains <trains.json>  everything
+    python3 tools/build_site.py --first route                          home with the other first section
 
 <snapshot> is a folder with LTA DataMall's BusStops.json, BusServices.json and BusRoutes.json (SGBusTime's
 Tools/TransitData/snapshot), <trains.json> is SGBusTime's SGBusTime/Train/trains.json. Nothing is fetched.
@@ -15,7 +16,7 @@ import sys
 import directory
 import mrt
 from chapters import CHAPTERS
-from shell import LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, head, ld, pic, prefix, top, write
+from shell import ART, LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, have, head, ld, pic, prefix, top, write
 
 DEVICE_NOTE = "iOS, iPadOS, watchOS"
 PRICES = [("Free", "0"), ("Aura", "9.98"), ("Pro monthly", "2.98"), ("Pro yearly", "29.98")]
@@ -37,22 +38,47 @@ def alternates(path):
     return "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}{path}">\n' for h, p in pairs)
 
 
-def home(lang):
+def words(lang):
+    t = lambda key: esc(T(key, lang))
+    return (f'<h1><span class="kicker">{t("kicker")}</span> {t("h1")}</h1><p class="lede">{t("lede")}</p>{find_box(lang, quick=False)}'
+            f'<div class="get">{badge(lang)}<span>{t("free_on")}</span></div>')
+
+
+def first_app(lang):
+    """The page opens like the app: the street edge to edge, the words and the stop search in the tray."""
+    sets = lambda name, theme, ext: ", ".join(f"{ART}/{name}-{theme}-{w}.{ext} {w}w" for w in have(f"{name}-{theme}", (780, 1114, 1156, 1440, 2064)))
+    dark, upright = "(prefers-color-scheme: dark)", "(max-width: 860px)"
+    sources = "".join(f'<source type="image/avif" media="{m}" srcset="{sets(name, theme, "avif")}" sizes="100vw">' for m, name, theme in (
+        (f"{upright} and {dark}", "scene-phone", "dark"), (upright, "scene-phone", "light"), (dark, "scene", "dark"), ("all", "scene", "light")))
+    scene = (f'<picture class="scene">{sources}<img src="{ART}/scene-light-1440.webp" width="1440" height="900" alt="{esc(T("alt_scene", lang))}" fetchpriority="high" decoding="async"></picture>')
+    return f'<section class="hero app">{scene}<div class="tray">{words(lang)}</div></section>'
+
+
+def first_route(lang):
+    """Second choice: one very large phone, and its route runs on across the page."""
+    phone = pic("phone-ride", T("alt_ride", lang), (360, 720), "(max-width: 860px) 84vw, 560px", theme=True, eager=True)
+    ribbon = ('<svg class="ribbon" viewBox="0 0 1440 260" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><path id="way" d="M1500 150C1240 60 1010 40 760 90S260 250-60 120"/>'
+              '<use href="#way" class="edge"/><use href="#way" class="road"/><use href="#way" class="marks"/></svg>')
+    return f'<section class="hero route">{ribbon}<div class="shell"><div>{words(lang)}</div>{phone}</div></section>'
+
+
+FIRST = {"app": first_app, "route": first_route}
+
+
+def home(lang, first="app"):
     t = lambda key: esc(T(key, lang))
     base = prefix(lang)
 
     def phone(key, alt="", lazy=True, sizes="(max-width: 700px) 62vw, 320px", cls="", eager=False):
         return pic(f"phone-{key}", alt, (360, 720), sizes, lazy=lazy, theme=True, cls=cls, eager=eager)
 
-    hero = "".join(
-        f'<li class="p{i + 1}">{phone(key, T("alt_" + key, lang), lazy=key != "plan", eager=key == "plan")}</li>'
-        for i, key in enumerate(("trains", "nearby", "plan", "ride", "steps")))
     ways = "".join(
-        f'<li><div class="crop">{phone(key, T("alt_steps" if key == "walk" else "alt_" + key, lang), sizes="(max-width: 700px) 80vw, 330px")}</div><h3>{t(f"plan_{n}h")}</h3><p>{t(f"plan_{n}p")}</p></li>'
+        f'<li><div class="crop">{(pic("phone-plan", T("alt_plan", lang), (360, 720), "(max-width: 700px) 80vw, 330px") if key == "plan" else phone(key, T("alt_" + key, lang), sizes="(max-width: 700px) 80vw, 330px"))}</div><h3>{t(f"plan_{n}h")}</h3><p>{t(f"plan_{n}p")}</p></li>'
         for n, key in ((1, "plan"), (2, "walk"), (3, "ride")))
-    cards = "".join(
-        f'<li><b>{t(f"live_{n}")}</b>{pic("card-" + key, "", (518,), "360px", theme=False)}</li>'
-        for n, key in enumerate(("walk", "wait", "ride", "soon", "change"), 1))
+    moments = "".join(
+        f'<li><h3>{t(f"now_{n}")}</h3><div class="lock"><span class="time" aria-hidden="true">{clock}</span>'
+        f'{pic("live-" + key, T(f"now_{n}p", lang), (360, 720), "(max-width: 860px) 84vw, 320px")}</div><p>{t(f"now_{n}p")}</p></li>'
+        for n, key, clock in ((1, "far", "8:15"), (2, "near", "8:20"), (3, "here", "8:23")))
     slices = "".join(
         f'<li>{pic("style-" + s, "", (304, 303, 206, 205, 200), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
         for s in ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin"))
@@ -66,12 +92,7 @@ def home(lang):
                 '<link rel="preconnect" href="https://developer.apple.com">\n' + old + alternates("/") + app_ld() + faq_ld + (site_ld if lang == "en" else ""), lang=lang)
     page += top(lang=lang)
     page += f"""<main id="main" class="home">
-<section class="hero"><div class="shell"><h1><span class="kicker">{t("kicker")}</span> {t("h1")}</h1>
-<p class="lede">{t("lede")}</p>
-<div class="get">{badge(lang)}<span>{t("free_on")}</span></div></div>
-<ul class="fan">{hero}</ul></section>
-
-<section class="find"><div class="shell"><div><h2>{t("find_h")}</h2><p>{t("find_p")}</p></div>{find_box(lang)}</div></section>
+{FIRST[first](lang)}
 
 <section class="ways" id="planner"><div class="shell"><p class="kicker">{t("plan_k")}</p><h2>{t("plan_h")}</h2><p class="lede">{t("plan_p")}</p>
 <ul>{ways}</ul></div></section>
@@ -80,7 +101,7 @@ def home(lang):
 {pic("last-train", T("last_alt", lang), (718,), "(max-width: 700px) 92vw, 480px", theme=False)}</div></section>
 
 <section class="live night" id="live"><div class="shell"><p class="kicker">{t("live_k")}</p><h2>{t("live_h")}</h2><p class="lede">{t("live_p")}</p></div>
-<ol class="cards" tabindex="0" aria-label="{t("live_k")}">{cards}</ol>
+<ol class="moments shell">{moments}</ol>
 <div class="shell"><p class="more"><a href="/how/alight-alert/">{t("live_a")}</a><a href="{base}/plans/">{t("try_pro")}</a></p></div></section>
 
 <section class="styles" id="styles"><div class="shell"><p class="kicker">{t("style_k")}</p><h2>{t("style_h")}</h2><p class="lede">{t("style_p")}</p>
@@ -272,7 +293,7 @@ def main(argv):
         stops = directory.build(option("--lta"), stations)
         mrt.build(stations, stops)
     for lang in LANGS:
-        home(lang)
+        home(lang, option("--first") or "app")
         plans_page(lang)
     manual_pages()
     planner_page()
