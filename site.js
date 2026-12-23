@@ -3,37 +3,75 @@
     document.addEventListener("click", (event) => { if (!menu.contains(event.target)) menu.open = false; });
     document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
   });
-  const track = document.querySelector(".track");
-  if (track) {
-    const prev = document.querySelector(".paddles .prev");
-    const next = document.querySelector(".paddles .next");
-    const step = () => (track.querySelector("li")?.getBoundingClientRect().width || 300) + 20;
-    const sync = () => {
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-    };
-    prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
-    next.addEventListener("click", () => track.scrollBy({ left: step() }));
-    track.addEventListener("scroll", sync, { passive: true });
-    addEventListener("resize", sync);
-    sync();
+
+  const video = document.querySelector(".show video");
+  if (video) {
+    const button = document.querySelector(".play");
+    let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = () => { if (!video.src) video.src = video.dataset.src; video.play().catch(() => {}); };
+    const label = () => { button.textContent = video.paused ? button.dataset.play : button.dataset.pause; };
+    video.addEventListener("play", label);
+    video.addEventListener("pause", label);
+    button.addEventListener("click", () => { stopped = !video.paused; if (stopped) video.pause(); else play(); });
+    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); else if (!stopped) play(); }, { threshold: 0.35 }).observe(video);
   }
-  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
-  const choose = (tab, focus) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+
+  const box = document.querySelector(".map-box");
+  if (box) {
+    const map = box.querySelector(".mrt-map"), button = box.querySelector(".zoom");
+    const look = (x, y) => { map.scrollLeft = map.scrollWidth * x - map.clientWidth / 2; map.scrollTop = map.scrollHeight * y - map.clientHeight / 2; };
+    look(0.58, 0.8);
+    button.addEventListener("click", () => {
+      const zoomed = box.classList.toggle("zoomed");
+      button.textContent = zoomed ? button.dataset.out : button.dataset.in;
+      look(0.58, 0.8);
     });
-    if (focus) tab.focus();
+  }
+
+  const input = document.getElementById("find");
+  if (!input) return;
+  const list = document.getElementById("found");
+  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N} ]/gu, "");
+  let data;
+  const load = () => data ??= fetch("/data/find.json").then((r) => r.json()).then(({ m, b, s }) => [
+    ...b.map(([no, ends]) => ({ url: `/bus/${no}/`, tag: no, name: `${input.dataset.bus} ${no}`, more: ends, key: no.toLowerCase(), text: no.toLowerCase() })),
+    ...m.map(([slug, name, codes]) => ({ url: `/mrt/${slug}/`, tag: codes.split(" ")[0], name, more: `MRT ${codes}`, key: plain(name), text: plain(`${name} ${codes} mrt lrt`) })),
+    ...s.map(([code, name, road]) => ({ url: `/stop/${code}/`, tag: code, name, more: road, key: plain(name), text: plain(`${code} ${name} ${road}`) })),
+  ]);
+  const rank = (item, query, words) => {
+    if (item.tag.toLowerCase() === query) return 0;
+    if (item.key === query) return 1;
+    if (item.key.startsWith(query) || item.tag.toLowerCase().startsWith(query)) return 2;
+    return words.every((w) => item.text.includes(w)) ? 3 : 9;
   };
-  tabs.forEach((tab, i) => {
-    tab.tabIndex = i === 0 ? 0 : -1;
-    tab.addEventListener("click", () => choose(tab));
-    tab.addEventListener("keydown", (event) => {
-      const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (move) { event.preventDefault(); choose(tabs[(i + move + tabs.length) % tabs.length], true); }
-    });
+  let turn = 0;
+  const search = async () => {
+    const mine = ++turn;
+    const query = plain(input.value).replace(/^bus (?=\d)/, "").trim();
+    if (!query) { list.hidden = true; return []; }
+    const words = query.split(/\s+/);
+    const hits = (await load()).map((item) => [rank(item, query, words), item]).filter(([r]) => r < 9).sort((a, b) => a[0] - b[0]).slice(0, 8).map(([, item]) => item);
+    if (mine !== turn) return hits;
+    list.replaceChildren(...(hits.length ? hits.map((item) => {
+      const row = document.createElement("li"), link = document.createElement("a"), tag = document.createElement("b"), name = document.createElement("span"), more = document.createElement("small");
+      link.href = item.url; tag.textContent = item.tag; name.textContent = item.name; more.textContent = item.more;
+      name.append(more); link.append(tag, name); row.append(link);
+      return row;
+    }) : [Object.assign(document.createElement("li"), { innerHTML: "<p></p>" })]));
+    if (!hits.length) list.querySelector("p").textContent = input.dataset.none;
+    list.hidden = false;
+    return hits;
+  };
+  input.addEventListener("focus", load, { once: true });
+  input.addEventListener("input", search);
+  input.form.addEventListener("submit", async (event) => { event.preventDefault(); const [first] = await search(); if (first) location.href = first.url; });
+  input.closest(".finder").addEventListener("keydown", (event) => {
+    const links = [...list.querySelectorAll("a")], at = links.indexOf(document.activeElement);
+    if (event.key === "Escape") { list.hidden = true; input.focus(); }
+    if (event.key === "ArrowDown" && links.length) { event.preventDefault(); links[Math.min(at + 1, links.length - 1)].focus(); }
+    if (event.key === "ArrowUp" && at >= 0) { event.preventDefault(); (links[at - 1] || input).focus(); }
   });
+  document.addEventListener("click", (event) => { if (!event.target.closest(".finder")) list.hidden = true; });
+  const asked = new URLSearchParams(location.search).get("q");
+  if (asked) { input.value = asked; search(); }
 })();

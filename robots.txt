@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /tools/
+Disallow: /i18n/
 
 Sitemap: https://nextstopsg.app/sitemap.xml

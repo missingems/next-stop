@@ -1,0 +1,41 @@
+<p class="lede">Checking the app every thirty seconds at the bus stop gets old. Next Stop can keep the next bus on your Lock Screen and nudge you when it is close. Here is how to set it up.</p>
+
+<h2>What a Live Activity does</h2>
+<p>A Live Activity keeps the arrival times of a bus stop on your Lock Screen and in the Dynamic Island. You see the minutes count down, how many stops are left and where the bus is, without unlocking your iPhone.</p>
+<h2>Start one at a bus stop</h2>
+<ol>
+<li>Open the <strong>Bus</strong> tab and choose your bus stop.</li>
+<li>Tap <strong>Track Live Activity</strong>, the button just under the list of buses. It changes to <strong>Tracking</strong>.</li>
+<li>Lock your iPhone. The arrivals for that stop are on the Lock Screen.</li>
+</ol>
+<p>To stop it, tap the <strong>Tracking</strong> button again.</p>
+<p>Double-tap the button and it becomes <strong>Auto-Tracking</strong>, which tells Next Stop to start the activity for that stop by itself.</p>
+<h2>Start them automatically</h2>
+<p>Open <strong>Settings</strong>, then <strong>Notifications</strong>, and look under <strong>Start Automatically</strong>. Two switches are there:</p>
+<ul>
+<li><strong>At Bus Stops</strong> starts a Live Activity when you reach a bus stop.</li>
+<li><strong>On Buses</strong> starts one when you board a bus.</li>
+</ul>
+<figure class="shot"><img src="/blog/images/notifications.webp" width="800" height="1738" alt="The Notifications screen in Next Stop with switches for Live Activity, Alight, Arrival Alerts, Alert For and Reminders, and Start Automatically at bus stops and on buses" loading="lazy"></figure>
+<h2>Arrival alerts</h2>
+<p>While a Live Activity follows a bus service, Next Stop can remind you before the bus arrives. In <strong>Settings</strong>, <strong>Notifications</strong>:</p>
+<ol>
+<li>Switch on <strong>Arrival Alerts</strong>.</li>
+<li>Under <strong>Alert For</strong>, choose the next bus, the next two buses or the next three buses.</li>
+<li>Tap <strong>Reminders</strong> and set how early you want to hear about it, by minutes or by stops away.</li>
+<li>Tap <strong>Add Reminder</strong> if you want more. You can have up to three. Swipe a reminder to delete it.</li>
+</ol>
+<p>A bus that is already arriving when you start is skipped, so you are not buzzed for a bus you cannot catch.</p>
+<h2>When the alert arrives</h2>
+<p>Tap the notification to open the route of that bus service and follow the bus on the map. Touch and hold the notification to see the bus on a small map with its route and your stop.</p>
+<h2>Alight alerts for your ride</h2>
+<p>Alerts are not only for waiting. Once you are on the bus, touch and hold the bus row and choose <strong>Alight Here</strong>, or tap the bell on your bus in the route view. Next Stop then pings you before your stop, which is handy on a long ride or a late bus. Alight alerts follow your ride while the app is closed, so set Location to <strong>Always</strong> for Next Stop in iPhone Settings. The first tap asks for that permission.</p>
+<h2>Service alerts</h2>
+<p>For MRT and LRT delays, open <strong>Settings</strong> and tap <strong>Service Alerts</strong>. The alerts come from LTA. During quiet hours they wait until the end, and they are skipped if service is back to normal by then.</p>
+<h2>If nothing shows up</h2>
+<ul>
+<li>Check that Live Activity is on in <strong>Settings</strong>, <strong>Notifications</strong>.</li>
+<li>Allow notifications for Next Stop in iPhone Settings. The app tells you when they are off.</li>
+<li>A service that has ended for the night has no arrival to track, so Live Activities respect operating hours.</li>
+</ul>
+<p>Live Activities, arrival alerts, alight alerts and service alerts are part of Next Stop Pro. The arrival times in a Live Activity are the same ones you see in the app, which are explained in <a href="/blog/singapore-bus-arrival-times-explained/">Singapore bus arrival times explained</a>. For more on the rest of the app, read <a href="/blog/get-the-most-out-of-next-stop/">how to get the most out of Next Stop</a>.</p>
