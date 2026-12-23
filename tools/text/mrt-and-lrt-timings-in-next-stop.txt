@@ -2,7 +2,7 @@
 
 <h2>Open the Train tab</h2>
 <p>Tap <strong>Train</strong> in the bottom bar. The map switches to the rail network and the sheet lists the stations near you, each with its walking distance. Tap a station to open its card. To go further afield, type a station or line name into <strong>Station or line</strong>.</p>
-<p>The menu next to the search field switches between <strong>Nearby</strong> and all lines. The line list starts with the North South, East West, North East, Circle, Downtown and Thomson East Coast lines.</p>
+<p>The menu next to the search field switches between <strong>Nearby</strong> and all lines. The line list starts with the North-South, East-West, North East, Circle, Downtown and Thomson-East Coast lines.</p>
 <figure class="shot"><img src="/blog/images/train-lines.webp" width="800" height="1738" alt="The Train tab in Next Stop listing MRT lines including North South Line, East West Line, North East Line, Circle Line, Downtown Line and Thomson East Coast Line" loading="lazy"></figure>
 <h2>Next trains at a station</h2>
 <p>A station card lists each direction of travel. For every direction you see:</p>
@@ -12,7 +12,7 @@
 <li>the <strong>Service Status</strong> of the line, such as Normal</li>
 <li><strong>Crowd Level</strong> and <strong>Operating Hours</strong> on rows of their own</li>
 </ul>
-<p>Times use the 24-hour clock. A station on more than one line, such as an interchange, shows a row for each line.</p>
+<p>Times follow your iPhone's 12 or 24-hour setting. A station on more than one line, such as an interchange, shows a row for each line.</p>
 <figure class="shot"><img src="/blog/images/train-station.webp" width="800" height="1738" alt="The station card for Raffles Place in Next Stop with the crowd level chart, scheduled train times and operating hours" loading="lazy"></figure>
 <h2>Live, scheduled and estimated train times</h2>
 <p>Train times can carry a small label. <strong>Scheduled</strong> means the time comes from the timetable. <strong>Live</strong> means Next Stop has a live update from LTA for that train and has adjusted the time for any delay. Cancelled trains and skipped stations are left out when LTA reports them.</p>

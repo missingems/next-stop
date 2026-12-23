@@ -238,7 +238,7 @@ PLANNER_FAQ = [
     ("Does it tell me which MRT entrance and exit to use?",
      "Yes. Each train leg names the entrance to walk to and the exit to leave by, with the direction of the train and how often it runs."),
     ("What happens if I miss the bus or go the wrong way?",
-     "The trip carries on from where you are. Next Stop looks for the next way there and keeps guiding you."),
+     "Next Stop notices, finds a new way from where you are and carries on. It does this again whenever you need it, until you arrive. Free for everyone."),
     ("Does it know about the last bus and the last train?",
      "Yes. Late at night the trip card shows when the last bus or train leaves. First and last trains for every station are also on this site."),
     ("Is the trip planner free?",

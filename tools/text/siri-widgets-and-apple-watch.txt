@@ -5,7 +5,7 @@
 <h3>Add a stop to Siri</h3>
 <ol>
 <li>Open the <strong>Bus</strong> tab and pick your bus stop.</li>
-<li>On the stop's sheet, below the buttons for Add to Favorites and Track Live Activity, find the <strong>Add to Siri</strong> button for that stop and tap it.</li>
+<li>On the stop's sheet, below the buttons for Add to Favorites and Track, find the <strong>Add to Siri</strong> button for that stop and tap it.</li>
 <li>Follow the prompt to record the phrase you want to say, such as the name of the stop.</li>
 </ol>
 <p>Now say the phrase to Siri. A card appears with the bus services at that stop and their next arrivals.</p>
@@ -19,9 +19,9 @@
 <li><strong>Favorite Bus</strong> shows your favourite bus and the other buses at its stop, with their next arrivals.</li>
 <li><strong>Favorite Folder</strong> shows the next buses at the stops in a favourites folder.</li>
 </ul>
-<p>Touch and hold the widget and tap Edit Widget to choose the stop, bus or folder. Widgets come in Default, Clear or Tinted looks, in light or dark, and they follow your map theme. A Home folder on the Home Screen and a Work folder in your pocket is a sensible pair.</p>
+<p>Touch and hold the widget and tap Edit Widget to choose the stop, bus or folder. Widgets come in Default, Clear or Tinted looks, in light or dark, and they follow your map theme.</p>
 <h2>Bus and MRT times on Apple Watch</h2>
-<p>The Apple Watch app was redesigned for version 3.3. What you can do on it:</p>
+<p>On the watch you can:</p>
 <ul>
 <li>Swipe between nearby stops and your favourites.</li>
 <li>Touch and hold to switch between <strong>Bus</strong> and <strong>Train</strong>.</li>
@@ -29,7 +29,7 @@
 <li>Follow the radar, which shows the direction and distance to each stop.</li>
 <li>Read arrival times coloured by how crowded each bus is.</li>
 </ul>
-<p>When a Live Activity is running on your iPhone, the Smart Stack on your watch shows a card for it. The watch app and complications are available in the same languages as the iPhone app, which are English, Japanese, Korean, Malay, Tamil, Simplified Chinese and Traditional Chinese.</p>
+<p>When a Live Activity is running on your iPhone, the Smart Stack on your watch shows a card for it. The watch app speaks the same eleven languages as the iPhone app.</p>
 <h3>Watch face complications</h3>
 <p>Touch and hold your watch face, tap Edit and add a Next Stop complication. There are two:</p>
 <ul>

@@ -180,10 +180,10 @@
   "ta": "மீதமுள்ள நிறுத்தங்களைப் பாருங்கள்"
  },
  "plan_3p": {
-  "en": "The map follows your bus and counts the stops. If you miss it, Next Stop finds another way.",
-  "zh": "地图跟着你的巴士走，倒数还剩几站。错过了，Next Stop 会找别的走法。",
-  "ms": "Peta mengikuti bas anda dan mengira perhentian. Jika terlepas, Next Stop mencari jalan lain.",
-  "ta": "வரைபடம் உங்கள் பேருந்தைப் பின்தொடர்ந்து நிறுத்தங்களை எண்ணும். தவறவிட்டால், Next Stop வேறு வழியைக் காட்டும்."
+  "en": "The map follows your bus and counts the stops. If you miss it or take a wrong turn, Next Stop finds a new way by itself, as often as needed, until you arrive.",
+  "zh": "地图跟着你的巴士走，倒数还剩几站。错过巴士或走错路，Next Stop 会自动找新的走法，需要几次就找几次，直到你到达。",
+  "ms": "Peta mengikuti bas anda dan mengira perhentian. Jika anda terlepas bas atau tersalah jalan, Next Stop mencari jalan baharu dengan sendirinya, seberapa kerap yang perlu, sehingga anda tiba.",
+  "ta": "வரைபடம் உங்கள் பேருந்தைப் பின்தொடர்ந்து நிறுத்தங்களை எண்ணும். பேருந்தைத் தவறவிட்டாலோ வழி மாறினாலோ, நீங்கள் சேரும் வரை Next Stop தானாகவே புதிய வழியைக் கண்டுபிடிக்கும்."
  },
  "last_h": {
   "en": "Last bus and last MRT train",
