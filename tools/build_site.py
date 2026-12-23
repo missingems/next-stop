@@ -193,9 +193,9 @@ def manual_pages():
         return f'<nav class="toc" aria-label="Chapters"><ol>{items}</ol></nav>'
 
     index = "".join(f'<li><a href="/how/{c["slug"]}/">{manual_picture(c["steps"][-1][0], "", c.get("watch"), 44)}{esc(c["title"])}</a></li>' for c in CHAPTERS)
-    page = head("How to use Next Stop: Singapore bus and MRT app guide",
-                "Step by step: plan a trip, find stops near you, check bus arrival times, know when to alight, MRT times and more.", "/how/")
-    page += top("how") + f'<main id="main" class="shell manual">{toc("")}<div class="chapter"><h1>How it works</h1><ul class="flows">{index}</ul></div></main>\n'
+    page = head("How to Use Next Stop, the Singapore Bus and MRT App",
+                "Short guides with pictures: check bus arrival times, plan a trip by bus and MRT, set an alight alert, see MRT times and check your card balance.", "/how/")
+    page += top("how") + f'<main id="main" class="shell manual">{toc("")}<div class="chapter"><h1>How to use Next Stop</h1><p class="intro">Short guides for bus times, trips, alerts, MRT times and the map, with a picture for every step.</p><ul class="flows">{index}</ul></div></main>\n'
     write("/how/", page + foot())
     for i, c in enumerate(CHAPTERS):
         steps = "".join(f"<li>{manual_picture(n, text, c.get('watch'), 240)}<p>{esc(text)}</p></li>" for n, text in c["steps"])
@@ -205,9 +205,9 @@ def manual_pages():
             f'<a href="/how/{prev["slug"]}/">Previous<b>{esc(prev["title"])}</b></a>' if prev else "<span></span>") + (
             f'<a class="end" href="/how/{nxt["slug"]}/">Next<b>{esc(nxt["title"])}</b></a>' if nxt else "<span></span>") + "</nav>"
         pro = '<a class="pro" href="/plans/">Try it free for a month</a>' if c.get("pro") else ""
-        page = head(f"{c['seo']} – Next Stop", f"{c['title']}: " + " ".join(text for _, text in c["steps"]), f"/how/{c['slug']}/",
-                    breadcrumb(("How it works", "/how/"), (c["title"], f"/how/{c['slug']}/")))
-        page += top("how") + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1>{pro}<ol class="steps">{steps}</ol>{nav}</article></main>\n'
+        page = head(f"{c['seo']} – Next Stop", c["intro"] + " " + " ".join(text for _, text in c["steps"]), f"/how/{c['slug']}/",
+                    breadcrumb(("Guides", "/how/"), (c["title"], f"/how/{c['slug']}/")))
+        page += top("how") + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1><p class="intro">{esc(c["intro"])}</p>{pro}<ol class="steps">{steps}</ol>{nav}</article></main>\n'
         write(f"/how/{c['slug']}/", page + foot())
 
 
@@ -233,15 +233,15 @@ def planner_page():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PLANNER_FAQ]})
     steps = "".join(f"<li>{manual_picture(n, text, False, 240)}<p>{esc(text)}</p></li>"
                     for n, text in next(c for c in CHAPTERS if c["slug"] == "plan-a-trip")["steps"])
-    page = head("Singapore Trip Planner: Bus, MRT and LRT – Next Stop",
-                "Plan a trip in Singapore door to door by bus, MRT and LRT: the walk, the right entrance, the fare, the arrival time and the last train. Free on iPhone.",
+    page = head("Singapore Trip Planner by Bus, MRT and LRT – Next Stop",
+                "Plan a trip in Singapore by bus, MRT and LRT from door to door, with the walk, the MRT entrance, the fare, the arrival time and the last train. Free.",
                 "/trip-planner/", faq_ld + breadcrumb(("Trip planner", "/trip-planner/")))
-    page += top() + f"""<main id="main" class="shell planner-page"><h1>Singapore trip planner</h1>
-<p class="intro">Bus, MRT and LRT, door to door. Next Stop shows every way there, then takes you through each step until you arrive.</p>
+    page += top() + f"""<main id="main" class="shell planner-page"><h1>Singapore trip planner for bus and MRT</h1>
+<p class="intro">Next Stop plans a trip in Singapore by bus, MRT and LRT from door to door. It shows the walk, the fare and the arrival time, then guides you step by step. It is free.</p>
 <a class="cta" href="{STORE}">Get Next Stop free</a>
-<ol class="steps">{steps}</ol>
-<section class="faq"><h2>Questions</h2><div>{faq}</div></section>
-<h2>Planning by hand?</h2><p class="intro">Look up <a href="/bus/">any bus route</a>, find a <a href="/stop/">bus stop</a>, see the <a href="/mrt/">MRT map</a> or check the <a href="/mrt/last-train/">last train</a> from your station.</p></main>
+<h2>How to plan a trip</h2><ol class="steps">{steps}</ol>
+<section class="faq"><h2>Common questions</h2><div>{faq}</div></section>
+<h2>Bus routes, stops and MRT stations</h2><p class="intro">See all <a href="/bus/">Singapore bus routes</a>, find a <a href="/stop/">bus stop</a>, open the <a href="/mrt/">Singapore MRT map</a> or check the <a href="/mrt/last-train/">last MRT train times</a>.</p></main>
 """
     write("/trip-planner/", page + foot())
 
@@ -257,11 +257,11 @@ SUPPORT = [
 
 def support_page():
     rows = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in SUPPORT)
-    page = head("Support – Next Stop", "Help with Next Stop, the Singapore bus and MRT app: missing buses, alerts, Aura and Pro, restoring a purchase, and how to report a problem.", "/support/")
-    page += top("support") + f"""<main id="main" class="shell planner-page"><h1>Support</h1>
-<p class="intro">Found a problem or have an idea? <a href="https://github.com/missingems/next-stop/issues/new">Open an issue</a>. If it is about one bus, include the bus stop number and the service.</p>
+    page = head("Next Stop Support: Missing Buses, Alerts, Aura and Pro", "Help with Next Stop, the Singapore bus and MRT app: missing buses, alerts, Aura and Pro, restoring a purchase, and how to report a problem.", "/support/")
+    page += top("support") + f"""<main id="main" class="shell planner-page"><h1>Next Stop support</h1>
+<p class="intro">Answers to common questions are below. To report a problem, <a href="https://github.com/missingems/next-stop/issues/new">open an issue</a> with the bus stop number and the bus.</p>
 <section class="faq"><h2>Common questions</h2><div>{rows}</div></section>
-<p class="intro">New here? <a href="/how/">See how it works</a>. <a href="/privacy.html">Privacy policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></p></main>
+<p class="intro"><a href="/how/">How to use Next Stop</a> · <a href="/privacy.html">Privacy policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></p></main>
 """
     write("/support/", page + foot())
 
@@ -278,11 +278,11 @@ def blog_pages():
         page = head(post["title"], post["description"], path, article + breadcrumb(("Guides", "/blog/"), (post["h1"], path)))
         page += top() + (f'<main id="main" class="shell post"><nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Guides</a></nav><h1>{esc(post["h1"])}</h1>'
                          f'<p class="fine"><time datetime="{post.get("updated", post["date"])}">Updated {day(post.get("updated", post["date"]))}</time></p>'
-                         f'{(ROOT / "tools/text" / (post["slug"] + ".txt")).read_text()}<h2>Keep reading</h2><ul>{more}</ul></main>\n')
+                         f'{(ROOT / "tools/text" / (post["slug"] + ".txt")).read_text()}<h2>More guides</h2><ul>{more}</ul></main>\n')
         write(path, page + foot())
     items = "".join(f'<li><a href="/blog/{p["slug"]}/"><b>{esc(p["h1"])}</b><span>{esc(p["description"])}</span></a></li>' for p in posts)
-    page = head("Guides to Singapore Bus and MRT Times – Next Stop", "Practical guides to Singapore bus arrival times, MRT and LRT timings, alerts, widgets and getting the most out of Next Stop.", "/blog/", breadcrumb(("Guides", "/blog/")))
-    page += top() + f'<main id="main" class="shell post"><h1>Guides</h1><ul class="nearby posts">{items}</ul></main>\n'
+    page = head("Guides to Singapore Bus and MRT Times – Next Stop", "How Singapore bus arrival times work, MRT and LRT times, bus alerts, Siri, widgets and Apple Watch.", "/blog/", breadcrumb(("Guides", "/blog/")))
+    page += top() + f'<main id="main" class="shell post"><h1>Guides to Singapore bus and MRT times</h1><ul class="nearby posts">{items}</ul></main>\n'
     write("/blog/", page + foot())
 
 
@@ -295,7 +295,7 @@ def privacy_page():
 def missing_page():
     page = head("Page not found – Next Stop", "This page does not exist. Look up a bus stop, a bus service or an MRT station instead.", "/404.html",
                 '<meta name="robots" content="noindex">\n')
-    page += top() + f'<main id="main" class="shell planner-page missing"><h1>Wrong stop.</h1><p class="intro">There is nothing at this address. Try a stop, a bus or a station.</p>{find_box("en")}</main>\n'
+    page += top() + f'<main id="main" class="shell planner-page missing"><h1>Page not found</h1><p class="intro">Search for a bus stop, a bus or an MRT station instead.</p>{find_box("en")}</main>\n'
     write("/404.html", page + foot())
 
 

@@ -1,4 +1,4 @@
-<p class="lede">Checking the app every thirty seconds at the bus stop gets old. Next Stop can keep the next bus on your Lock Screen and nudge you when it is close. Here is how to set it up.</p>
+<p class="lede">Next Stop can notify you before your bus arrives and keep the next bus on your Lock Screen. This guide shows how to set up both.</p>
 
 <h2>What a Live Activity does</h2>
 <p>A Live Activity keeps the arrival times of a bus stop on your Lock Screen and in the Dynamic Island. You see the minutes count down, how many stops are left and where the bus is, without unlocking your iPhone.</p>
