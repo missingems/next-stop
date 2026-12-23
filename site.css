@@ -503,6 +503,7 @@ a.plate:hover { filter: brightness(1.15); text-decoration: none; }
   .days .end td, .lasts .none { display: none; }
   .lasts td:nth-of-type(3n + 1) { grid-column: 1 / -1; margin-top: 6px; font-size: .92rem; color: var(--muted); }
   .lasts td:nth-of-type(3n + 1)::before { display: inline; margin-right: 6px; font-size: .92rem; color: var(--ink); content: attr(data-day) ", first"; }
+  html:lang(zh) .lasts td:nth-of-type(3n + 1)::before { content: attr(data-day) "，首班车"; }
   .eve tr { grid-template-columns: 1.1fr 1fr; }
   .eve td:nth-of-type(n) { grid-column: auto; margin: 4px 0 0; font-size: 1.02rem; color: var(--ink); }
   .eve td:nth-of-type(n)::before { content: attr(data-day); display: block; margin: 0; font-size: .82rem; color: var(--muted); }

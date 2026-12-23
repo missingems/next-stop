@@ -10,13 +10,15 @@ Tools/TransitData/snapshot), <trains.json> is SGBusTime's SGBusTime/Train/trains
 Texts for the translated pages are in i18n/site.json.
 """
 import datetime
+import hashlib
 import json
+import re
 import sys
 
 import directory
 import mrt
 from chapters import CHAPTERS
-from shell import ART, CUT,  LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, fresh, have, head, ld, pic, prefix, shorter, top, write
+from shell import ART, CUT,  LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, fresh, have, head, pair, ld, pic, prefix, shorter, top, write
 
 DEVICE_NOTE = "iOS, iPadOS, watchOS"
 PRICES = [("Free", "0"), ("Aura", "9.98"), ("Pro monthly", "2.98"), ("Pro yearly", "29.98")]
@@ -83,7 +85,7 @@ def look_up(lang):
     stop = "".join(f'<li><a href="/stop/{c}/"><small>{c}</small>{esc(stops[c])}</a></li>' for c in LOOK_STOPS if c in stops)
     return (f'<section class="look" id="look-up"><div class="shell"><h2>{t("look_h")}</h2><div class="look-cols">'
             + column(t("look_bus"), bus, f'<a href="/bus/">{t("find_all")}</a>')
-            + column(t("look_mrt"), rail, f'<a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a>')
+            + column(t("look_mrt"), rail, f'<a href="/mrt/">{t("find_map")}</a><a href="{"/zh" if lang == "zh" else ""}/mrt/last-train/">{t("find_last")}</a>')
             + column(t("foot_stops"), stop, f'<a href="/stop/">{t("look_stops")}</a>') + "</div></div></section>")
 
 
@@ -142,7 +144,7 @@ def home(lang, first="app"):
 <section class="ways" id="planner"><div class="shell"><h2>{t("plan_h")}</h2><p class="lede">{t("plan_p")}</p>
 <ul>{ways}</ul></div></section>
 
-<section class="last{'' if last else ' plain-last'}"><div class="shell"><div><h2>{t("last_h")}</h2><p class="lede">{t("last_p")}</p><p class="more"><a href="/mrt/last-train/">{t("last_a")}</a></p></div>
+<section class="last{'' if last else ' plain-last'}"><div class="shell"><div><h2>{t("last_h")}</h2><p class="lede">{t("last_p")}</p><p class="more"><a href="{"/zh" if lang == "zh" else ""}/mrt/last-train/">{t("last_a")}</a></p></div>
 {last}</div></section>
 
 <section class="live night" id="live"><div class="shell"><h2>{t("live_h")}</h2><p class="lede">{t("live_p")}</p></div>
@@ -264,7 +266,7 @@ def planner_page():
     pad = ('<h2>Trip planner on iPad</h2><p class="intro">On iPad, the card stands beside the map.</p>' + pic("ipad-ride", "On bus 7 to Bugis on iPad, with the card beside the map", (740, 1480), "(max-width: 1160px) 92vw, 1120px", cls="pad")) if fresh("ipad-ride") else ""
     page = head("Singapore Trip Planner by Bus, MRT and LRT – Next Stop",
                 "Plan a trip in Singapore by bus, MRT and LRT from door to door, with the walk, the MRT entrance, the fare, the arrival time and the last train. Free.",
-                "/trip-planner/", faq_ld + breadcrumb(("Trip planner", "/trip-planner/")))
+                "/trip-planner/", pair("/trip-planner/") + faq_ld + breadcrumb(("Trip planner", "/trip-planner/")))
     page += top() + f"""<main id="main" class="shell planner-page"><h1>Singapore trip planner for bus and MRT</h1>
 <p class="intro">Next Stop plans a trip in Singapore by bus, MRT and LRT from door to door. It shows the walk, the fare and the arrival time, then guides you step by step. It is free.</p>
 <a class="cta" href="{STORE}">Get Next Stop free</a>
@@ -273,6 +275,33 @@ def planner_page():
 <h2>Bus routes, stops and MRT stations</h2><p class="intro">See all <a href="/bus/">Singapore bus routes</a>, find a <a href="/stop/">bus stop</a>, open the <a href="/mrt/">Singapore MRT map</a> or check the <a href="/mrt/last-train/">last MRT train times</a>.</p></main>
 """
     write("/trip-planner/", page + foot())
+
+
+PLANNER_ZH = [
+    ("怎么搭巴士和地铁去一个地方？", "在 Next Stop 里轻点“规划行程”，输入地点、地址、车站或地铁站。每种走法都从门口列到目的地：步行、搭哪辆巴士或列车、在哪里换乘和下车、车资和到达时间。"),
+    ("可以选择少换乘或少步行吗？", "可以。按最快、少换乘、少步行或直达排列。可以现在出发、指定出发时间或指定到达时间，也可以在途中加站点。"),
+    ("会告诉我走哪个地铁出入口吗？", "会。每一段地铁都写明从哪个出入口进站、从哪个出口出站、列车方向和班次间隔。"),
+    ("错过巴士或走错方向怎么办？", "Next Stop 会发现，并从你所在的位置找出新的走法继续带你走，需要几次就找几次，直到你到达。人人免费。"),
+    ("会提醒末班巴士和末班车吗？", "会。夜深时，行程卡片会显示末班巴士或列车几点开出。"),
+    ("行程规划免费吗？", "免费，人人可用，不限次数，包括逐步指引。Pro 另加下车提醒和锁定屏幕上的行程。"),
+]
+STEPS_ZH = {"30-search": "轻点“规划行程”，输入目的地。", "31-plan": "比较各种走法，点“出发”。", "32-walk": "步行到卡片上的出入口。", "33-ride": "乘车，倒数还剩几站。", "34-steps": "向上滑，查看每一步。"}
+
+
+def planner_page_zh():
+    faq = "".join(f"<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in PLANNER_ZH)
+    faq_ld = ld({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PLANNER_ZH]})
+    steps = "".join(f"<li>{manual_picture(n, text, False, 240)}<p>{esc(text)}</p></li>" for n, text in STEPS_ZH.items())
+    page = head("新加坡行程规划：巴士、地铁和轻轨 – Next Stop", "免费规划新加坡巴士、地铁和轻轨行程，从门口到目的地：步行、出入口、车资、到达时间和末班车，并一步一步带你走。", "/zh/trip-planner/", pair("/trip-planner/") + faq_ld, lang="zh")
+    page += top(lang="zh") + f"""<main id="main" class="shell planner-page"><h1>新加坡巴士和地铁行程规划</h1>
+<p class="intro">Next Stop 规划从门口到目的地的巴士、地铁和轻轨行程，显示步行、车资和到达时间，再一步一步带你走。免费使用。</p>
+<a class="cta" href="{STORE}">免费下载 Next Stop</a>
+<h2>怎么规划行程</h2><ol class="steps">{steps}</ol>
+<section class="faq"><h2>常见问题</h2><div>{faq}</div></section>
+<h2>巴士路线、车站和地铁</h2><p class="intro">查看<a href="/zh/mrt/last-train/">地铁末班车时间</a>、<a href="/bus/" hreflang="en">所有巴士路线（英文）</a>、<a href="/stop/" hreflang="en">巴士站（英文）</a>和<a href="/mrt/" hreflang="en">新加坡地铁图（英文）</a>。</p></main>
+"""
+    write("/zh/trip-planner/", page + foot("zh"))
 
 
 SUPPORT = [
@@ -329,11 +358,19 @@ def missing_page():
 
 
 def sitemaps(groups):
-    def urlset(name, urls):
-        body = "".join(f"<url><loc>{esc(SITE + u)}</loc></url>\n" for u in urls)
-        (ROOT / name).write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
+    """lastmod is the day the text of a page changed, kept in tools/pages.json, not the day of the build."""
+    kept = ROOT / "tools/pages.json"
+    seen, today, now = json.loads(kept.read_text()) if kept.exists() else {}, datetime.date.today().isoformat(), {}
+    for urls in groups.values():
+        for u in urls:
+            file = ROOT / u.lstrip("/") / "index.html" if u.endswith("/") else ROOT / u.lstrip("/")
+            text = re.search(r"<main.*?</main>", file.read_text(), re.S)[0]
+            mark = hashlib.sha1(re.sub(r"<[^>]+>", " ", text).encode()).hexdigest()[:10]
+            now[u] = seen[u] if u in seen and seen[u][0] == mark else [mark, today]
+    kept.write_text("{\n" + ",\n".join(f"{json.dumps(u)}:{json.dumps(v)}" for u, v in sorted(now.items())) + "\n}\n")
     for name, urls in groups.items():
-        urlset(f"sitemap-{name}.xml", urls)
+        body = "".join(f"<url><loc>{esc(SITE + u)}</loc><lastmod>{now[u][1]}</lastmod></url>\n" for u in urls)
+        (ROOT / f"sitemap-{name}.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
     body = "".join(f"<sitemap><loc>{SITE}/sitemap-{n}.xml</loc></sitemap>\n" for n in groups)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</sitemapindex>\n')
 
@@ -349,6 +386,7 @@ def main(argv):
         plans_page(lang)
     manual_pages()
     planner_page()
+    planner_page_zh()
     support_page()
     blog_pages()
     privacy_page()
@@ -356,8 +394,8 @@ def main(argv):
     inside = lambda folder: sorted(f"/{folder}/{p.parent.name}/" for p in (ROOT / folder).glob("*/index.html"))
     blog = ["/blog/"] + inside("blog")
     pages = [f"{prefix(lang)}{path}" for path in ("/", "/plans/") for lang in LANGS]
-    pages += ["/trip-planner/", "/how/"] + [f"/how/{c['slug']}/" for c in CHAPTERS] + blog + ["/support/", "/privacy.html"]
-    sitemaps({"pages": pages, "mrt": ["/mrt/"] + inside("mrt") + ["/mrt/last-train/new-years-eve/"], "bus": ["/bus/"] + inside("bus"), "stops": ["/stop/"] + inside("stop")})
+    pages += ["/trip-planner/", "/zh/trip-planner/", "/how/"] + [f"/how/{c['slug']}/" for c in CHAPTERS] + blog + ["/support/", "/privacy.html"]
+    sitemaps({"pages": pages, "mrt": ["/mrt/"] + inside("mrt") + ["/mrt/last-train/new-years-eve/", "/zh/mrt/last-train/"], "bus": ["/bus/"] + inside("bus"), "stops": ["/stop/"] + inside("stop")})
     print("descriptions cut:", len(CUT), CUT[:5])
     print({"pages": len(pages), "bus": len(inside("bus")), "stops": len(inside("stop")), "mrt": len(inside("mrt"))})
 

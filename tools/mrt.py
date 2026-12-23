@@ -8,7 +8,7 @@ import math
 import pathlib
 import re
 
-from shell import ROOT, SITE, STORE, app_card, breadcrumb, esc, find_box, foot, head, ld, shorter, top, write
+from shell import ROOT, SITE, STORE, app_card, breadcrumb, esc, pair, find_box, foot, head, ld, shorter, top, write
 
 LINE_OF = {"NS": "NSL", "EW": "EWL", "CG": "EWL", "NE": "NEL", "CC": "CCL", "CE": "CCL", "DT": "DTL", "TE": "TEL",
            "BP": "BPL", "SW": "SKL", "SE": "SKL", "STC": "SKL", "PW": "PGL", "PE": "PGL", "PTC": "PGL"}
@@ -410,13 +410,14 @@ def build(world, stops):
                  + ", ".join(f"{t} to {spoken(names)}" for t, names in groups.items()) + ". Every other station is in the table.")
     first_line = "Most lines start between 5am and 6am from the end stations on weekdays, and a little later on Sundays and public holidays."
     page = head("Last MRT Train Times in Singapore, Every Station", shorter(f"{last_line} First trains too.", last_line, "Last MRT and LRT trains at every Singapore station on weekdays and Sundays, line by line, with the first trains."), "/mrt/last-train/",
-                breadcrumb(("MRT map", "/mrt/"), ("Last MRT train times", "/mrt/last-train/")))
+                pair("/mrt/last-train/") + breadcrumb(("MRT map", "/mrt/"), ("Last MRT train times", "/mrt/last-train/")))
     page += top("mrt") + (f'<main id="main" class="shell dir wide"><nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/">MRT map</a></nav><h1>Last MRT train times</h1><p class="lead">{esc(last_line)} Saturday times are on each station\'s page.</p>'
                           f'<h2 class="q">First MRT trains</h2><p class="lead">{esc(first_line)}</p><a class="cta" href="{STORE}">Get the trip planner with last train times</a>{note()}'
                           f'<ul class="chips jump">{"".join(jumps)}</ul>{"".join(parts)}<p class="fine">The times are for the last train that runs all the way. A few later trains may end earlier: see the station\'s page.</p></main>\n')
     write("/mrt/last-train/", page + foot())
 
     eve_page(world, on)
+    chinese_last_trains(world, on)
 
 
 def eve_page(world, on):
@@ -465,3 +466,60 @@ def eve_page(world, on):
                           f'<p class="fine">Planned times from LTA\'s train timetable, compared on 24 December 2026 with the notices of {notices}. Check the platform screens on the night.</p>'
                           f'<p class="fine">The app also shows New Year fireworks over Marina Bay on the map, from 10:30pm to midnight.</p><ul class="chips jump">{"".join(jumps)}</ul>{"".join(parts)}</main>\n')
     write("/mrt/last-train/new-years-eve/", page + foot())
+
+
+LINES_ZH = {"NSL": "南北线", "EWL": "东西线", "NEL": "东北线", "CCL": "环线", "DTL": "滨海市区线", "TEL": "汤申-东海岸线", "BPL": "武吉班让轻轨", "SKL": "盛港轻轨", "PGL": "榜鹅轻轨"}
+
+
+def chinese_last_trains(world, on):
+    """The last train page in Chinese. Station names come from LTA's own list; the station pages behind the links are in English."""
+    S, L = world["stations"], world["lines"]
+
+    def say(t):
+        return f"{int(t) // 3600 % 24:02d}:{int(t) // 60 % 60:02d}"
+
+    def way(sign):
+        for en, zh in (("Clockwise loop", "顺时针环行"), ("Anticlockwise loop", "逆时针环行")):
+            if sign == en:
+                return zh
+        name = re.sub(r" (East|West) Loop \((Inner|Outer)\)| \(Service [AB]\)", "", sign)
+        tail = sign[len(name):]
+        for en, zh in ((" East Loop (Inner)", "东环（内圈）"), (" East Loop (Outer)", "东环（外圈）"), (" West Loop (Inner)", "西环（内圈）"), (" West Loop (Outer)", "西环（外圈）"),
+                       (" (Service A)", "（A 路线）"), (" (Service B)", "（B 路线）")):
+            tail = tail.replace(en, zh)
+        return ("" if "环" in tail else "往") + S[name]["zh"] + tail
+
+    city = S["City Hall"]
+    found = sorted((days["wd"][1], sign) for l in ("NSL", "EWL") for sign, days in main_signs(city, l).values())
+    groups = {}
+    for t, sign in found:
+        groups.setdefault(say(t), []).append(S[sign]["zh"])
+    lead = f"平日，从政府大厦开往终点站的末班车在 {say(found[0][0])} 到 {say(found[-1][0])} 之间：" + "，".join(f"{t} 往{'和'.join(n)}" for t, n in groups.items()) + "。其他车站见下表。"
+    parts, jumps = [], []
+    for l in L:
+        heads = collections.Counter((d, sign) for s in on[l] for d, (sign, _) in main_signs(s, l).items())
+        main = {d: max((n, sign) for (d2, sign), n in heads.items() if d2 == d)[1] for d in sorted({d for d, _ in heads})}
+        rows = []
+        for s in on[l]:
+            signs, cells = main_signs(s, l), ""
+            for d, name in main.items():
+                if d not in signs:
+                    cells += '<td role="cell" class="none">–</td>' * 3
+                    continue
+                sign, days = signs[d]
+                other = f"<small>{esc(way(sign))}</small>" if sign != name else ""
+                cells += (f'<td role="cell" data-day="{esc(way(name))}">{say(days["wd"][0])}</td><td role="cell" data-day="末班车，平日"><b>{say(days["wd"][1])}</b>{other}</td>'
+                          f'<td role="cell" data-day="末班车，周日">{say(days["sun"][1]) if "sun" in days else "–"}</td>')
+            rows.append(f'<tr role="row"><th role="rowheader"><a href="/mrt/{s["slug"]}/" hreflang="en">{esc(s["zh"])}</a> <small lang="en">{esc(s["name"])}</small></th>{cells}</tr>')
+        jumps.append(f'<li><a href="#{l.lower()}"><span class="dot" style="--line:#{L[l]["color"]}"></span>{LINES_ZH[l]}</a></li>')
+        note_zh = '<p class="fine">武吉班让轻轨可能因更新工程提早收车。深夜出行前请向陆交局（LTA）查询。</p>' if l == "BPL" else ""
+        parts.append(f'<section id="{l.lower()}"><h2><span class="dot" style="--line:#{L[l]["color"]}"></span>{LINES_ZH[l]}首班车和末班车</h2><table class="lasts" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" rowspan="2">车站</th>'
+                     + "".join(f'<th role="columnheader" colspan="3">{esc(way(m))}</th>' for m in main.values()) + '</tr><tr role="row">'
+                     + '<th role="columnheader">首班车</th><th role="columnheader">末班车，周一至周五</th><th role="columnheader">末班车，周日</th>' * len(main) + f'</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table>{note_zh}</section>')
+    page = head("新加坡地铁末班车时间：每个车站的首班车和末班车 – Next Stop", lead, "/zh/mrt/last-train/", pair("/mrt/last-train/") + ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Next Stop", "item": SITE + "/zh/"}, {"@type": "ListItem", "position": 2, "name": "新加坡地铁末班车时间", "item": SITE + "/zh/mrt/last-train/"}]}), lang="zh")
+    page += top("mrt", "zh") + (f'<main id="main" class="shell dir wide"><h1>新加坡地铁末班车时间</h1><p class="lead">{esc(lead)}</p><p class="lead">车站链接打开英文页面。</p><a class="cta" href="{STORE}">在应用里查看你这趟行程的末班车</a>'
+                          f'<p class="late" data-until="2027-01-02">2026 年 12 月 31 日跨年夜，除樟宜机场支线和武吉班让轻轨外，列车比平时晚约两小时收车。<a href="/mrt/last-train/new-years-eve/" hreflang="en">跨年夜末班车（英文）</a></p>'
+                          f'<p class="fine">计划时间来自陆路交通管理局公布的时刻表，适用于 2026 年 12 月 26 日起的普通一周。部分公共假期前夕列车会延长服务，请以车站屏幕为准。</p>'
+                          f'<ul class="chips jump">{"".join(jumps)}</ul>{"".join(parts)}<p class="fine">表中是开往终点站的末班车，之后可能还有只开到中途的列车。</p></main>\n')
+    write("/zh/mrt/last-train/", page + foot("zh"))

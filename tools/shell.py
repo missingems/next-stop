@@ -4,6 +4,7 @@ import functools
 import html
 import json
 import pathlib
+import re
 
 from PIL import Image
 
@@ -43,8 +44,10 @@ def dims(path):
 
 
 @functools.lru_cache(None)
-def have(name, widths):
-    return tuple(w for w in widths if (ROOT / f"{ART.lstrip('/')}/{name}-{w}.webp").exists())
+def have(name, widths=None):
+    """The widths that exist as files, whatever size the capture had."""
+    sizes = (re.fullmatch(re.escape(name) + r"-(\d+)", p.stem) for p in (ROOT / ART.lstrip("/")).glob(f"{name}-*.webp"))
+    return tuple(sorted(int(m[1]) for m in sizes if m))
 
 
 def fresh(name):
@@ -165,6 +168,11 @@ def find_box(lang="en", quick=True):
             f'<ul id="found" aria-live="polite" hidden></ul>' + (f'<p class="quick">{links}</p>' if quick else "") + "</search>")
 
 
+def pair(path):
+    """Two versions of one page, English and Chinese."""
+    return "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}{path}">\n' for h, p in (("en", ""), ("zh-Hans", "/zh"), ("x-default", "")))
+
+
 def app_card():
     """The same small card at the end of every lookup page."""
     return (f'<aside class="app-card"><div><p class="h">Live times, seats and your bus on the map. Free.</p><a class="cta" href="{STORE}">Get Next Stop</a></div>'
@@ -174,9 +182,10 @@ def app_card():
 def foot(lang="en"):
     t = lambda key: esc(T(key, lang))
     base = prefix(lang)
+    own = "/zh" if lang == "zh" else ""
     return f"""<footer class="foot"><div class="shell">
 <a class="foot-logo" href="{base}/">{icon(52, True)}<span><b>Next Stop</b>{t("h1")}</span></a>
-<div class="foot-cols"><div><p class="h">{t("foot_look")}</p><nav aria-label="{t("foot_look")}"><a href="/stop/">{t("foot_stops")}</a><a href="/bus/">{t("find_all")}</a><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a><a href="/trip-planner/">{t("foot_planner")}</a></nav></div>
+<div class="foot-cols"><div><p class="h">{t("foot_look")}</p><nav aria-label="{t("foot_look")}"><a href="/stop/">{t("foot_stops")}</a><a href="/bus/">{t("find_all")}</a><a href="/mrt/">{t("find_map")}</a><a href="{own}/mrt/last-train/">{t("find_last")}</a><a href="{own}/trip-planner/">{t("foot_planner")}</a></nav></div>
 <div class="wide"><p class="h">{t("how")}{t("in_english")}</p><nav aria-label="{t("how")}">{guide_links(lang)}</nav></div>
 <div><p class="h">Next Stop</p><nav aria-label="Next Stop"><a href="{STORE}">App Store</a><a href="{base}/plans/">{t("plans")}</a><a href="/support/">{t("support")}</a><a href="/blog/">{t("foot_guides")}</a><a href="/privacy.html">{t("foot_privacy")}</a><a href="https://x.com/nsjunxiu">X</a></nav></div></div>
 <p class="langs"><a href="/" lang="en" hreflang="en">English</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ms/" lang="ms" hreflang="ms">Melayu</a><a href="/ta/" lang="ta" hreflang="ta">தமிழ்</a></p>
