@@ -6,16 +6,16 @@
   "ta": "ta"
  },
  "title": {
-  "en": "Next Stop: Singapore Bus Arrival, MRT Times & Trip Planner",
-  "zh": "Next Stop：新加坡巴士到站时间、地铁时间与行程规划",
-  "ms": "Next Stop: Waktu Bas Singapura, MRT dan Perancang Perjalanan",
-  "ta": "Next Stop: சிங்கப்பூர் பேருந்து, MRT நேரம், பயணத் திட்டம்"
+  "en": "Singapore Bus Arrival & MRT Times, Trip Planner – Next Stop",
+  "zh": "新加坡巴士到站时间、地铁时间和行程规划 – Next Stop",
+  "ms": "Waktu Bas dan MRT Singapura, Perancang Perjalanan – Next Stop",
+  "ta": "சிங்கப்பூர் பேருந்து, MRT நேரங்கள், பயணத் திட்டம் – Next Stop"
  },
  "description": {
-  "en": "Live Singapore bus arrival times, MRT and LRT timings, and a free trip planner that rides along until you arrive. For iPhone, iPad and Apple Watch.",
-  "zh": "实时查看新加坡巴士到站时间、地铁和轻轨时间，还有免费的行程规划，一路带你到目的地。支持 iPhone、iPad 和 Apple Watch。",
-  "ms": "Waktu ketibaan bas Singapura secara langsung, masa MRT dan LRT, serta perancang perjalanan percuma yang menemani anda sehingga tiba.",
-  "ta": "சிங்கப்பூர் பேருந்து வருகை நேரம் நேரலையில், MRT, LRT நேரங்கள், சேரும் இடம் வரை வழிகாட்டும் இலவசப் பயணத் திட்டம். iPhone, iPad, Apple Watchக்கு."
+  "en": "Live Singapore bus arrival times, MRT and LRT times, and a trip planner from door to door that shows where to alight. Free on iPhone, iPad and Apple Watch.",
+  "zh": "实时查看新加坡巴士到站时间、地铁和轻轨时间，规划从门口到目的地的行程，并显示在哪里下车。iPhone、iPad 和 Apple Watch 免费下载。",
+  "ms": "Waktu ketibaan bas Singapura secara langsung, waktu MRT dan LRT, serta perancang perjalanan dari pintu ke pintu. Percuma untuk iPhone, iPad dan Apple Watch.",
+  "ta": "சிங்கப்பூர் பேருந்து வருகை நேரம் நேரலையில், MRT, LRT நேரங்கள், எங்கு இறங்குவது என்று காட்டும் பயணத் திட்டம். iPhone, iPad, Apple Watchஇல் இலவசம்."
  },
  "skip": {
   "en": "Skip to content",
@@ -59,23 +59,17 @@
   "ms": "Muat turun di App Store",
   "ta": "App Store-இல் பதிவிறக்குங்கள்"
  },
- "kicker": {
+ "h1": {
   "en": "Singapore bus and MRT times",
-  "zh": "新加坡巴士与地铁时间",
+  "zh": "新加坡巴士和地铁到站时间",
   "ms": "Waktu bas dan MRT Singapura",
   "ta": "சிங்கப்பூர் பேருந்து, MRT நேரங்கள்"
  },
- "h1": {
-  "en": "The whole way there.",
-  "zh": "一路陪你​到站。",
-  "ms": "Sampai ke destinasi.",
-  "ta": "சேரும் இடம் வரை."
- },
  "lede": {
-  "en": "See when your bus comes. Plan the trip by bus, MRT and LRT. Then let Next Stop ride along until you arrive.",
-  "zh": "看巴士几时到，规划巴士、地铁和轻轨行程，然后让 Next Stop 一路陪你到目的地。",
-  "ms": "Lihat bila bas anda tiba. Rancang perjalanan dengan bas, MRT dan LRT. Kemudian biar Next Stop menemani anda sehingga sampai.",
-  "ta": "உங்கள் பேருந்து எப்போது வரும் என்று பாருங்கள். பேருந்து, MRT, LRT வழியாகப் பயணத்தைத் திட்டமிடுங்கள். சேரும் வரை Next Stop உங்களுடன் வரும்."
+  "en": "See when your bus comes, plan the trip, and know when to alight.",
+  "zh": "查看巴士几时到，规划行程，知道几时该下车。",
+  "ms": "Lihat bila bas anda tiba, rancang perjalanan, dan tahu bila perlu turun.",
+  "ta": "பேருந்து எப்போது வரும் என்று பாருங்கள், பயணத்தைத் திட்டமிடுங்கள், எப்போது இறங்குவது என்று அறியுங்கள்."
  },
  "free_on": {
   "en": "Free on iPhone, iPad and Apple Watch. Android is coming.",
@@ -120,22 +114,22 @@
   "ta": "எதுவும் கிடைக்கவில்லை. 09023 போன்ற நிறுத்த எண், சாலை அல்லது பேருந்து எண்ணை முயலுங்கள்."
  },
  "find_all": {
-  "en": "All bus services",
-  "zh": "所有巴士路线",
-  "ms": "Semua perkhidmatan bas",
-  "ta": "எல்லாப் பேருந்து சேவைகளும்"
+  "en": "All Singapore bus routes",
+  "zh": "所有新加坡巴士路线",
+  "ms": "Semua laluan bas Singapura",
+  "ta": "எல்லா சிங்கப்பூர் பேருந்து வழித்தடங்களும்"
  },
  "find_map": {
-  "en": "MRT map",
-  "zh": "地铁图",
-  "ms": "Peta MRT",
-  "ta": "MRT வரைபடம்"
+  "en": "Singapore MRT map",
+  "zh": "新加坡地铁图",
+  "ms": "Peta MRT Singapura",
+  "ta": "சிங்கப்பூர் MRT வரைபடம்"
  },
  "find_last": {
-  "en": "Last MRT times",
+  "en": "Last MRT train times",
   "zh": "地铁末班车时间",
   "ms": "Waktu MRT terakhir",
-  "ta": "கடைசி MRT நேரங்கள்"
+  "ta": "கடைசி MRT ரயில் நேரங்கள்"
  },
  "find_bus": {
   "en": "Bus",
@@ -143,89 +137,77 @@
   "ms": "Bas",
   "ta": "பேருந்து"
  },
- "plan_k": {
-  "en": "Trip planner",
-  "zh": "行程规划",
-  "ms": "Perancang perjalanan",
-  "ta": "பயணத் திட்டம்"
- },
  "plan_h": {
-  "en": "Say where. Tap Go.",
-  "zh": "输入目的地，轻点就出发。",
-  "ms": "Taip destinasi. Ketik Go.",
-  "ta": "இடத்தைச் சொல்லுங்கள். Go தட்டுங்கள்."
+  "en": "Plan a trip by bus and MRT",
+  "zh": "规划巴士和地铁行程",
+  "ms": "Rancang perjalanan dengan bas dan MRT",
+  "ta": "பேருந்து, MRT பயணத்தைத் திட்டமிடுங்கள்"
  },
  "plan_p": {
-  "en": "Next Stop compares buses, MRT and LRT door to door, with the walk, the fare and when you arrive. Then it takes you through every step. Free for everyone.",
-  "zh": "Next Stop 从门口到目的地比较巴士、地铁和轻轨，连步行、车资和到达时间都算好，再带你走完每一步。人人免费。",
-  "ms": "Next Stop membandingkan bas, MRT dan LRT dari pintu ke pintu, lengkap dengan jarak berjalan, tambang dan masa tiba. Kemudian ia membawa anda melalui setiap langkah. Percuma untuk semua.",
-  "ta": "பேருந்து, MRT, LRT வழிகளை வீட்டு வாசலிலிருந்து சேரும் இடம் வரை Next Stop ஒப்பிடும். நடை, கட்டணம், சேரும் நேரம் எல்லாம் தெரியும். பிறகு ஒவ்வொரு படியாக அழைத்துச் செல்லும். அனைவருக்கும் இலவசம்."
+  "en": "Compare buses, MRT and LRT from door to door, with the walk, the fare and the arrival time. Then follow the trip step by step. Free for everyone.",
+  "zh": "从门口到目的地比较巴士、地铁和轻轨，列出步行、车资和到达时间，再一步一步跟着走。人人免费。",
+  "ms": "Bandingkan bas, MRT dan LRT dari pintu ke pintu, dengan jarak berjalan, tambang dan masa tiba. Kemudian ikuti perjalanan langkah demi langkah. Percuma untuk semua.",
+  "ta": "பேருந்து, MRT, LRT வழிகளை வாசல் முதல் வாசல் வரை ஒப்பிடுங்கள்: நடை, கட்டணம், சேரும் நேரம். பிறகு ஒவ்வொரு படியாகப் பின்பற்றுங்கள். அனைவருக்கும் இலவசம்."
  },
  "plan_1h": {
-  "en": "Every way, side by side",
-  "zh": "各种走法，一次比较",
-  "ms": "Semua cara, sebelah-menyebelah",
-  "ta": "எல்லா வழிகளும் ஒரே பார்வையில்"
+  "en": "Compare bus and MRT routes",
+  "zh": "比较巴士和地铁路线",
+  "ms": "Bandingkan laluan bas dan MRT",
+  "ta": "பேருந்து, MRT வழிகளை ஒப்பிடுங்கள்"
  },
  "plan_1p": {
-  "en": "Fastest, fewest changes, least walking or direct. Leave now, or pick a time.",
-  "zh": "最快、少换乘、少步行或直达。现在出发，或选个时间。",
-  "ms": "Terpantas, paling sedikit pertukaran, kurang berjalan atau terus. Bertolak sekarang, atau pilih masa.",
-  "ta": "விரைவானது, குறைந்த மாற்றங்கள், குறைந்த நடை அல்லது நேரடி. இப்போதே புறப்படலாம், நேரத்தையும் தேர்ந்தெடுக்கலாம்."
+  "en": "Sort by fastest, fewest changes, least walking or direct. Leave now or pick a time.",
+  "zh": "按最快、少换乘、少步行或直达排列。现在出发，或选个时间。",
+  "ms": "Susun mengikut terpantas, paling sedikit pertukaran, kurang berjalan atau terus. Bertolak sekarang atau pilih masa.",
+  "ta": "விரைவானது, குறைந்த மாற்றங்கள், குறைந்த நடை, நேரடி என வரிசைப்படுத்தலாம். இப்போதே புறப்படலாம் அல்லது நேரத்தைத் தேர்ந்தெடுக்கலாம்."
  },
  "plan_2h": {
-  "en": "The right entrance",
-  "zh": "走对出入口",
-  "ms": "Pintu masuk yang betul",
-  "ta": "சரியான நுழைவாயில்"
+  "en": "Find the right MRT entrance",
+  "zh": "找到正确的地铁出入口",
+  "ms": "Cari pintu masuk MRT yang betul",
+  "ta": "சரியான MRT நுழைவாயில்"
  },
  "plan_2p": {
-  "en": "Which entrance to walk to, which way the train goes, and how often it comes.",
-  "zh": "该走哪个出入口、往哪个方向的列车、多久一班，都告诉你。",
-  "ms": "Pintu masuk mana, arah tren mana, dan berapa kerap tren tiba.",
-  "ta": "எந்த நுழைவாயில், எந்தத் திசை ரயில், எவ்வளவு இடைவெளியில் வரும் என்று தெரியும்."
+  "en": "Each train step names the entrance, the direction and how often trains come.",
+  "zh": "每一段地铁都写明出入口、方向和班次间隔。",
+  "ms": "Setiap langkah kereta api menyatakan pintu masuk, arah dan kekerapan tren.",
+  "ta": "ஒவ்வொரு ரயில் படியிலும் நுழைவாயில், திசை, ரயில் இடைவெளி தெரியும்."
  },
  "plan_3h": {
-  "en": "Stay on until your stop",
-  "zh": "安心坐到你的站",
-  "ms": "Duduk sehingga hentian anda",
-  "ta": "உங்கள் நிறுத்தம் வரை நிம்மதி"
+  "en": "See how many stops are left",
+  "zh": "查看还剩几站",
+  "ms": "Lihat baki hentian",
+  "ta": "மீதமுள்ள நிறுத்தங்களைப் பாருங்கள்"
  },
  "plan_3p": {
-  "en": "The map rides with your bus and counts the stops left. Miss a bus or take a wrong turn, and it helps you on from there.",
-  "zh": "地图跟着你的巴士走，倒数还剩几站。错过巴士或走错路，也会从那里接着带你。",
-  "ms": "Peta bergerak bersama bas anda dan mengira baki hentian. Terlepas bas atau tersalah jalan? Ia membantu anda dari situ.",
-  "ta": "வரைபடம் உங்கள் பேருந்துடன் நகர்ந்து மீதமுள்ள நிறுத்தங்களை எண்ணும். பேருந்தைத் தவறவிட்டாலும் வழி மாறினாலும் அங்கிருந்தே வழிகாட்டும்."
+  "en": "The map follows your bus and counts the stops. If you miss it, Next Stop finds another way.",
+  "zh": "地图跟着你的巴士走，倒数还剩几站。错过了，Next Stop 会找别的走法。",
+  "ms": "Peta mengikuti bas anda dan mengira hentian. Jika terlepas, Next Stop mencari jalan lain.",
+  "ta": "வரைபடம் உங்கள் பேருந்தைப் பின்தொடர்ந்து நிறுத்தங்களை எண்ணும். தவறவிட்டால், Next Stop வேறு வழியைக் காட்டும்."
  },
  "last_h": {
-  "en": "Never miss the last one.",
-  "zh": "不错过末班车。",
-  "ms": "Jangan terlepas yang terakhir.",
-  "ta": "கடைசி ரயிலைத் தவறவிடாதீர்கள்."
+  "en": "Last bus and last MRT train",
+  "zh": "末班巴士和地铁末班车",
+  "ms": "Bas terakhir dan MRT terakhir",
+  "ta": "கடைசிப் பேருந்து, கடைசி MRT ரயில்"
  },
  "last_p": {
-  "en": "Late at night, the planner tells you when the last bus or train leaves.",
-  "zh": "夜深了，行程规划会告诉你末班巴士或列车几点开出。",
-  "ms": "Pada lewat malam, perancang memberitahu bila bas atau tren terakhir bertolak.",
-  "ta": "இரவு நேரத்தில், கடைசிப் பேருந்து அல்லது ரயில் எப்போது புறப்படும் என்று சொல்லும்."
+  "en": "Late at night, the trip planner shows when the last bus or train leaves.",
+  "zh": "夜深时，行程规划会显示末班巴士或列车几点开出。",
+  "ms": "Pada lewat malam, perancang perjalanan menunjukkan bila bas atau tren terakhir bertolak.",
+  "ta": "இரவு நேரத்தில், கடைசிப் பேருந்து அல்லது ரயில் எப்போது புறப்படும் என்று பயணத் திட்டம் காட்டும்."
  },
  "last_a": {
-  "en": "First and last trains, every station",
-  "zh": "各站首末班车时间",
-  "ms": "Tren pertama dan terakhir, setiap stesen",
-  "ta": "ஒவ்வொரு நிலையத்தின் முதல், கடைசி ரயில்கள்"
+  "en": "Last MRT train times at every station",
+  "zh": "各地铁站末班车时间",
+  "ms": "Waktu MRT terakhir di setiap stesen",
+  "ta": "ஒவ்வொரு நிலையத்தின் கடைசி MRT நேரம்"
  },
  "last_alt": {
   "en": "Trip from City Hall to Jurong East with the note: last train leaves 2:15 AM",
   "zh": "从政府大厦到裕廊东的行程，提示末班车凌晨 2:15 开出",
   "ms": "Perjalanan dari City Hall ke Jurong East dengan nota: tren terakhir bertolak 2:15 pagi",
   "ta": "சிட்டி ஹாலிலிருந்து ஜூரோங் ஈஸ்ட் வரை, கடைசி ரயில் அதிகாலை 2:15 என்ற குறிப்புடன்"
- },
- "live_k": {
-  "en": "Live Activities and alight alerts",
-  "zh": "实时活动与下车提醒",
-  "ms": "Aktiviti Langsung dan amaran turun",
-  "ta": "நேரலைச் செயல்பாடு, இறங்கும் அறிவிப்பு"
  },
  "live_a": {
   "en": "How alight alerts work",
@@ -239,23 +221,17 @@
   "ms": "Cuba Pro percuma selama sebulan",
   "ta": "Pro-வை ஒரு மாதம் இலவசமாக முயலுங்கள்"
  },
- "style_k": {
-  "en": "Map styles",
-  "zh": "地图样式",
-  "ms": "Gaya peta",
-  "ta": "வரைபடப் பாணிகள்"
- },
  "style_h": {
-  "en": "One street, six ways.",
-  "zh": "同一条街，六种样子。",
-  "ms": "Satu jalan, enam gaya.",
-  "ta": "ஒரே சாலை, ஆறு பாணிகள்."
+  "en": "Six map styles",
+  "zh": "六种地图样式",
+  "ms": "Enam gaya peta",
+  "ta": "ஆறு வரைபடப் பாணிகள்"
  },
  "style_p": {
-  "en": "Classic is free. The other five come with Aura or Pro, together with live rain, clouds and thunderstorms on the map.",
-  "zh": "经典样式免费。另外五种随 Aura 或 Pro 提供，还有实时的雨、云和雷雨在地图上移动。",
-  "ms": "Klasik adalah percuma. Lima yang lain disertakan dalam Aura atau Pro, bersama hujan, awan dan ribut petir langsung pada peta.",
-  "ta": "கிளாசிக் இலவசம். மற்ற ஐந்தும் Aura அல்லது Pro-வில் கிடைக்கும். வரைபடத்தில் நேரலை மழை, மேகம், இடி மின்னலும் உண்டு."
+  "en": "Classic is free. Watercolour, Dreamland, Monochrome, Dithered and Muffin come with Aura or Pro, together with live weather on the map.",
+  "zh": "经典样式免费。水彩、梦境、单色、像素点阵和松饼随 Aura 或 Pro 提供，地图上还有实时天气。",
+  "ms": "Klasik adalah percuma. Cat Air, Alam Mimpi, Monokrom, Dither dan Muffin disertakan dalam Aura atau Pro, bersama cuaca langsung pada peta.",
+  "ta": "கிளாசிக் இலவசம். நீர்வண்ணம், கனவு உலகம், ஒற்றை நிறம், டிதர், மஃபின் ஆகியவை Aura அல்லது Pro-வில் கிடைக்கும், வரைபடத்தில் நேரலை வானிலையுடன்."
  },
  "s_classic": {
   "en": "Classic",
@@ -294,34 +270,28 @@
   "ta": "மஃபின்"
  },
  "new_w": {
-  "en": "Singapore painted by hand, shophouses and all.",
-  "zh": "手绘的新加坡，连店屋都画进去了。",
-  "ms": "Singapura dilukis dengan tangan, termasuk rumah kedai.",
-  "ta": "கையால் வரைந்த சிங்கப்பூர், கடைவீடுகளுடன்."
+  "en": "Singapore River on the Watercolour map",
+  "zh": "水彩地图上的新加坡河",
+  "ms": "Sungai Singapura pada peta Cat Air",
+  "ta": "நீர்வண்ண வரைபடத்தில் சிங்கப்பூர் ஆறு"
  },
  "new_d": {
-  "en": "A bright toy world, from the bay to the blocks.",
-  "zh": "从海湾到组屋，一个明亮的玩具世界。",
-  "ms": "Dunia mainan yang ceria, dari teluk hingga ke blok flat.",
-  "ta": "விரிகுடா முதல் அடுக்குமாடி வீடுகள் வரை ஒரு வண்ணப் பொம்மை உலகம்."
- },
- "fire_k": {
-  "en": "31 December, from 22:30",
-  "zh": "12 月 31 日 22:30 起",
-  "ms": "31 Disember, dari 22:30",
-  "ta": "டிசம்பர் 31, இரவு 10:30 முதல்"
+  "en": "Marina Bay on the Dreamland map",
+  "zh": "梦境地图上的滨海湾",
+  "ms": "Marina Bay pada peta Alam Mimpi",
+  "ta": "கனவு உலக வரைபடத்தில் மெரினா பே"
  },
  "fire_h": {
-  "en": "Watch 2027 arrive over Marina Bay.",
-  "zh": "在滨海湾迎接 2027。",
-  "ms": "Saksikan 2027 tiba di Marina Bay.",
-  "ta": "மெரினா பே வானில் 2027-ஐ வரவேற்போம்."
+  "en": "New Year fireworks over Marina Bay on the map",
+  "zh": "地图上的滨海湾跨年烟花",
+  "ms": "Bunga api Tahun Baharu di Marina Bay pada peta",
+  "ta": "வரைபடத்தில் மெரினா பே புத்தாண்டு வாணவேடிக்கை"
  },
  "fire_p": {
-  "en": "On New Year's Eve, fireworks light up the bay on your map, through the midnight countdown to the finale. Missed it? Replay it in Settings. Free for everyone.",
-  "zh": "跨年夜，烟花会在你的地图上点亮滨海湾，一直到午夜倒数和压轴。错过了？可以在设置里重播。人人免费。",
-  "ms": "Pada malam Tahun Baharu, bunga api menerangi teluk pada peta anda, hingga kiraan detik tengah malam dan kemuncaknya. Terlepas? Main semula dalam Tetapan. Percuma untuk semua.",
-  "ta": "புத்தாண்டு முந்தைய இரவில், வாணவேடிக்கை உங்கள் வரைபடத்தில் விரிகுடாவை ஒளிரச் செய்யும். நள்ளிரவுக் கவுண்ட்டவுன் முதல் இறுதிக் காட்சி வரை. தவறவிட்டீர்களா? அமைப்புகளில் மீண்டும் பார்க்கலாம். அனைவருக்கும் இலவசம்."
+  "en": "On 31 December from 22:30 until after midnight. You can replay the show in Settings. Free for everyone.",
+  "zh": "12 月 31 日 22:30 起，直到午夜之后。可以在设置里重播。人人免费。",
+  "ms": "Pada 31 Disember dari 22:30 hingga selepas tengah malam. Anda boleh memainkannya semula dalam Tetapan. Percuma untuk semua.",
+  "ta": "டிசம்பர் 31 இரவு 10:30 முதல் நள்ளிரவுக்குப் பிறகு வரை. அமைப்புகளில் மீண்டும் பார்க்கலாம். அனைவருக்கும் இலவசம்."
  },
  "fire_alt": {
   "en": "Fireworks over Marina Bay on the Next Stop map at night",
@@ -341,125 +311,107 @@
   "ms": "Main",
   "ta": "இயக்கு"
  },
- "train_k": {
-  "en": "MRT and LRT",
-  "zh": "地铁和轻轨",
-  "ms": "MRT dan LRT",
-  "ta": "MRT, LRT"
- },
  "train_h": {
-  "en": "Every line. Every station.",
-  "zh": "每条路线，每个车站。",
-  "ms": "Setiap laluan. Setiap stesen.",
-  "ta": "ஒவ்வொரு வழித்தடமும். ஒவ்வொரு நிலையமும்."
+  "en": "MRT map, train times and last trains",
+  "zh": "地铁图、列车时间和末班车",
+  "ms": "Peta MRT, waktu kereta api dan tren terakhir",
+  "ta": "MRT வரைபடம், ரயில் நேரங்கள், கடைசி ரயில்கள்"
  },
  "train_p": {
-  "en": "The next trains each way, how crowded the station is, and whether the line is running normally.",
-  "zh": "两个方向的下一班列车、车站拥挤程度，还有路线是否正常运行。",
-  "ms": "Tren seterusnya bagi setiap arah, tahap kesesakan stesen, dan sama ada laluan berjalan seperti biasa.",
-  "ta": "இரு திசைகளிலும் அடுத்த ரயில்கள், நிலையத்தில் எவ்வளவு கூட்டம், வழித்தடம் வழக்கம்போல இயங்குகிறதா என்று பார்க்கலாம்."
+  "en": "See the next trains in each direction, how crowded the station is, and whether the line is running normally.",
+  "zh": "查看两个方向的下一班列车、车站拥挤程度，以及路线是否正常运行。",
+  "ms": "Lihat tren seterusnya bagi setiap arah, tahap kesesakan stesen, dan sama ada laluan berjalan seperti biasa.",
+  "ta": "இரு திசைகளிலும் அடுத்த ரயில்கள், நிலையத்தின் கூட்டம், வழித்தடம் வழக்கம்போல இயங்குகிறதா என்று பாருங்கள்."
  },
  "more_h": {
-  "en": "And the rest of the ride.",
-  "zh": "还有这些。",
-  "ms": "Dan selebihnya.",
-  "ta": "இன்னும் நிறைய."
+  "en": "Also in Next Stop",
+  "zh": "Next Stop 还有",
+  "ms": "Juga dalam Next Stop",
+  "ta": "Next Stop-இல் மேலும்"
  },
  "off_h": {
-  "en": "No signal, still useful",
-  "zh": "没信号也能用",
-  "ms": "Tiada isyarat, masih berguna",
-  "ta": "சிக்னல் இல்லாவிட்டாலும்"
+  "en": "Bus times without a signal",
+  "zh": "没信号时的巴士时间",
+  "ms": "Waktu bas tanpa isyarat",
+  "ta": "சிக்னல் இல்லாதபோது பேருந்து நேரம்"
  },
  "off_p": {
-  "en": "When live times can't load, each service shows how often it runs.",
-  "zh": "实时时间加载不了时，每条路线会显示多久一班。",
-  "ms": "Apabila masa langsung tidak dapat dimuat, setiap perkhidmatan menunjukkan kekerapannya.",
-  "ta": "நேரலை நேரம் கிடைக்காதபோது, ஒவ்வொரு சேவையும் எவ்வளவு இடைவெளியில் வரும் என்று காட்டும்."
+  "en": "When live times can't load, each bus shows how often it runs.",
+  "zh": "实时时间加载不了时，会显示每条巴士多久一班。",
+  "ms": "Apabila waktu langsung tidak dapat dimuat, setiap bas menunjukkan kekerapannya.",
+  "ta": "நேரலை நேரம் கிடைக்காதபோது, ஒவ்வொரு பேருந்தின் இடைவெளி தெரியும்."
  },
  "direct_h": {
-  "en": "Got direct bus anot?",
-  "zh": "有直达巴士吗？",
-  "ms": "Ada bas terus?",
-  "ta": "நேரடிப் பேருந்து உண்டா?"
+  "en": "Direct buses to your saved places",
+  "zh": "到常去地点的直达巴士",
+  "ms": "Bas terus ke tempat tersimpan",
+  "ta": "சேமித்த இடங்களுக்கு நேரடிப் பேருந்து"
  },
  "direct_p": {
-  "en": "Save Home, Work and the places you go. Routes show which bus passes near them.",
-  "zh": "保存“家”“公司”和常去的地点，路线上就能看到哪班巴士经过附近。",
-  "ms": "Simpan Rumah, Tempat kerja dan tempat yang anda selalu pergi. Laluan menunjukkan bas mana yang lalu berdekatan.",
-  "ta": "வீடு, வேலையிடம், அடிக்கடி செல்லும் இடங்களைச் சேமியுங்கள். எந்தப் பேருந்து அருகில் செல்லும் என்று தெரியும்."
+  "en": "Save Home, Work and other places. Each route shows which of them it passes.",
+  "zh": "保存“家”“公司”和其他地点，每条路线会显示经过哪些。",
+  "ms": "Simpan Rumah, Tempat kerja dan tempat lain. Setiap laluan menunjukkan tempat yang dilaluinya.",
+  "ta": "வீடு, வேலையிடம், மற்ற இடங்களைச் சேமியுங்கள். ஒவ்வொரு வழித்தடமும் எவற்றைக் கடக்கும் என்று காட்டும்."
  },
  "fav_h": {
-  "en": "Favourites in folders",
-  "zh": "收藏分文件夹",
-  "ms": "Kegemaran dalam folder",
-  "ta": "பிடித்தவை, கோப்புறைகளில்"
+  "en": "Favourite bus stops and buses",
+  "zh": "收藏巴士站和巴士",
+  "ms": "Hentian dan bas kegemaran",
+  "ta": "பிடித்த நிறுத்தங்கள், பேருந்துகள்"
  },
  "fav_p": {
-  "en": "Your buses at your stops, in sync on iPhone and iPad.",
-  "zh": "常坐的巴士和车站，在 iPhone 和 iPad 上保持同步。",
-  "ms": "Bas anda di hentian anda, disegerakkan antara iPhone dan iPad.",
-  "ta": "உங்கள் நிறுத்தங்களின் பேருந்துகள், iPhone, iPad இரண்டிலும் ஒன்றுபோல."
+  "en": "Keep them in folders, in sync on iPhone and iPad.",
+  "zh": "用文件夹整理，在 iPhone 和 iPad 上保持同步。",
+  "ms": "Simpan dalam folder, disegerakkan antara iPhone dan iPad.",
+  "ta": "கோப்புறைகளில் வையுங்கள், iPhone, iPad இரண்டிலும் ஒன்றுபோல."
  },
  "watch_h": {
-  "en": "On your wrist",
-  "zh": "抬腕就看到",
-  "ms": "Di pergelangan tangan",
-  "ta": "உங்கள் மணிக்கட்டில்"
+  "en": "Bus and MRT times on Apple Watch",
+  "zh": "Apple Watch 上的巴士和地铁时间",
+  "ms": "Waktu bas dan MRT pada Apple Watch",
+  "ta": "Apple Watchஇல் பேருந்து, MRT நேரங்கள்"
  },
  "watch_p": {
-  "en": "Bus and MRT times on Apple Watch.",
-  "zh": "在 Apple Watch 上看巴士和地铁时间。",
-  "ms": "Waktu bas dan MRT pada Apple Watch.",
-  "ta": "Apple Watchஇல் பேருந்து, MRT நேரங்கள்."
+  "en": "Stops and stations near you, on your wrist.",
+  "zh": "附近的巴士站和地铁站，抬腕就能看。",
+  "ms": "Hentian dan stesen berdekatan, di pergelangan tangan.",
+  "ta": "அருகிலுள்ள நிறுத்தங்கள், நிலையங்கள், உங்கள் மணிக்கட்டில்."
  },
  "card_h": {
-  "en": "Card balance in a tap",
-  "zh": "一贴看余额",
-  "ms": "Baki kad, sekali sentuh",
-  "ta": "ஒரே தொடுதலில் அட்டை இருப்பு"
+  "en": "EZ-Link and NETS FlashPay balance",
+  "zh": "EZ-Link 和 NETS FlashPay 余额",
+  "ms": "Baki EZ-Link dan NETS FlashPay",
+  "ta": "EZ-Link, NETS FlashPay இருப்பு"
  },
  "card_p": {
-  "en": "Hold a stored-value EZ-Link or NETS FlashPay card to your iPhone.",
-  "zh": "把储值的 EZ-Link 或 NETS FlashPay 卡贴近 iPhone。",
-  "ms": "Dekatkan kad nilai tersimpan EZ-Link atau NETS FlashPay ke iPhone anda.",
-  "ta": "மதிப்பு சேமித்த EZ-Link அல்லது NETS FlashPay அட்டையை iPhone அருகே வையுங்கள்."
- },
- "night_h": {
-  "en": "A city that glows",
-  "zh": "会发光的城市",
-  "ms": "Bandar yang bersinar",
-  "ta": "ஒளிரும் நகரம்"
- },
- "night_p": {
-  "en": "After dark, towers and shopping streets light up on the map.",
-  "zh": "天黑之后，高楼和购物街都会在地图上亮起来。",
-  "ms": "Selepas gelap, menara dan jalan beli-belah menyala pada peta.",
-  "ta": "இருட்டிய பிறகு, கோபுரங்களும் கடைத்தெருக்களும் வரைபடத்தில் ஒளிரும்."
+  "en": "Hold a stored-value card to your iPhone to see the balance and recent trips.",
+  "zh": "把储值卡贴近 iPhone，查看余额和最近的行程。",
+  "ms": "Dekatkan kad nilai tersimpan ke iPhone untuk melihat baki dan perjalanan terkini.",
+  "ta": "மதிப்பு சேமித்த அட்டையை iPhone அருகே வைத்து இருப்பையும் சமீபத்திய பயணங்களையும் பாருங்கள்."
  },
  "guides": {
-  "en": "See every guide",
-  "zh": "查看所有指南",
-  "ms": "Lihat semua panduan",
-  "ta": "எல்லா வழிகாட்டிகளையும் பாருங்கள்"
+  "en": "All app guides",
+  "zh": "所有使用指南",
+  "ms": "Semua panduan aplikasi",
+  "ta": "எல்லா வழிகாட்டிகளும்"
  },
  "plans_h": {
-  "en": "Free to use. Extras when you want them.",
-  "zh": "免费使用，想要更多再加。",
-  "ms": "Percuma digunakan. Tambah apabila mahu.",
-  "ta": "இலவசமாகப் பயன்படுத்துங்கள். வேண்டுமானால் கூடுதல்."
+  "en": "Free, with optional extras",
+  "zh": "免费使用，可选附加功能",
+  "ms": "Percuma, dengan tambahan pilihan",
+  "ta": "இலவசம், விருப்பக் கூடுதல்களுடன்"
  },
  "plans_a": {
-  "en": "Compare plans",
-  "zh": "比较方案",
-  "ms": "Bandingkan pelan",
-  "ta": "திட்டங்களை ஒப்பிடுங்கள்"
+  "en": "Compare Free, Aura and Pro",
+  "zh": "比较免费版、Aura 和 Pro",
+  "ms": "Bandingkan Percuma, Aura dan Pro",
+  "ta": "இலவசம், Aura, Pro ஒப்பிடுங்கள்"
  },
  "plans_title": {
-  "en": "Plans and prices: Free, Aura and Pro – Next Stop",
-  "zh": "方案与价格：免费版、Aura 和 Pro – Next Stop",
-  "ms": "Pelan dan harga: Percuma, Aura dan Pro – Next Stop",
-  "ta": "திட்டங்கள், விலை: இலவசம், Aura, Pro – Next Stop"
+  "en": "Next Stop Plans and Prices: Free, Aura and Pro",
+  "zh": "Next Stop 方案和价格：免费版、Aura 和 Pro",
+  "ms": "Pelan dan Harga Next Stop: Percuma, Aura dan Pro",
+  "ta": "Next Stop திட்டங்கள், விலை: இலவசம், Aura, Pro"
  },
  "plans_desc": {
   "en": "Next Stop is free, trip planner included. Aura is S$9.98 once for map styles and weather. Pro is S$2.98 a month or S$29.98 a year, first month free.",
@@ -468,10 +420,10 @@
   "ta": "Next Stop இலவசம், பயணத் திட்டமும் இலவசம். Aura ஒருமுறை S$9.98. Pro மாதம் S$2.98 அல்லது ஆண்டுக்கு S$29.98, முதல் மாதம் இலவசம்."
  },
  "plans_intro": {
-  "en": "Getting there is free. Aura and Pro add the extras.",
-  "zh": "带你到目的地，永远免费。Aura 和 Pro 再添更多。",
-  "ms": "Sampai ke destinasi adalah percuma. Aura dan Pro menambah yang lain.",
-  "ta": "சேரும் இடம் வரை இலவசம். Aura, Pro கூடுதல் வசதிகளைத் தரும்."
+  "en": "Bus and MRT times and the trip planner are free. Aura and Pro are optional.",
+  "zh": "巴士和地铁时间、行程规划都免费。Aura 和 Pro 可自由选择。",
+  "ms": "Waktu bas dan MRT serta perancang perjalanan adalah percuma. Aura dan Pro adalah pilihan.",
+  "ta": "பேருந்து, MRT நேரங்களும் பயணத் திட்டமும் இலவசம். Aura, Pro விருப்பத் தேர்வு."
  },
  "p_free": {
   "en": "Free",
@@ -504,10 +456,10 @@
   "ta": "அல்லது ஆண்டுக்கு S$29.98. புதிய சந்தாதாரர்களுக்கு முதல் மாதம் இலவசம்"
  },
  "p_aura_lead": {
-  "en": "Make the map yours",
-  "zh": "让地图更有你的风格",
-  "ms": "Jadikan peta milik anda",
-  "ta": "வரைபடத்தை உங்களுக்கேற்ப மாற்றுங்கள்"
+  "en": "Map styles and weather",
+  "zh": "地图样式和天气",
+  "ms": "Gaya peta dan cuaca",
+  "ta": "வரைபடப் பாணிகள், வானிலை"
  },
  "p_pro_lead": {
   "en": "Everything in Aura, plus",
@@ -535,23 +487,23 @@
  },
  "p_free_i": {
   "en": [
-   "Trip planner: bus, MRT and LRT, door to door",
-   "Go: every step until you arrive",
-   "Live bus times, seats and bus type",
-   "Your bus live on the 3D map",
+   "Live bus arrival times, seats and bus type",
    "MRT and LRT times, crowds and line status",
+   "Trip planner for bus, MRT and LRT",
+   "Step-by-step guidance to your destination",
+   "3D map with your bus on it",
    "Search, favourites and saved places",
    "EZ-Link and NETS FlashPay balance",
-   "Focus, for as long as you like",
+   "Focus, without a time limit",
    "New Year fireworks",
    "Widgets and the Apple Watch app"
   ],
   "zh": [
-   "行程规划：巴士、地铁和轻轨，从门口到目的地",
-   "出发后每一步都有指引",
-   "巴士实时到站、座位和车型",
-   "3D 地图上看着巴士开过来",
+   "巴士实时到站时间、座位和车型",
    "地铁和轻轨时间、拥挤程度和运营状态",
+   "巴士、地铁和轻轨行程规划",
+   "逐步指引，直到目的地",
+   "3D 地图上看到你的巴士",
    "搜索、收藏和常用地点",
    "EZ-Link 和 NETS FlashPay 余额",
    "专注，不限时",
@@ -559,26 +511,26 @@
    "小组件和 Apple Watch 应用"
   ],
   "ms": [
-   "Perancang perjalanan: bas, MRT dan LRT, dari pintu ke pintu",
-   "Panduan setiap langkah sehingga tiba",
-   "Waktu bas langsung, tempat duduk dan jenis bas",
-   "Bas anda secara langsung pada peta 3D",
+   "Waktu ketibaan bas langsung, tempat duduk dan jenis bas",
    "Waktu MRT dan LRT, kesesakan dan status laluan",
+   "Perancang perjalanan bas, MRT dan LRT",
+   "Panduan langkah demi langkah ke destinasi",
+   "Peta 3D dengan bas anda",
    "Carian, kegemaran dan tempat tersimpan",
    "Baki EZ-Link dan NETS FlashPay",
-   "Fokus, selama yang anda mahu",
+   "Fokus, tanpa had masa",
    "Bunga api Tahun Baharu",
    "Widget dan aplikasi Apple Watch"
   ],
   "ta": [
-   "பயணத் திட்டம்: பேருந்து, MRT, LRT, வாசல் முதல் வாசல் வரை",
-   "சேரும் வரை ஒவ்வொரு படிக்கும் வழிகாட்டல்",
-   "நேரலைப் பேருந்து நேரம், இருக்கைகள், பேருந்து வகை",
-   "3D வரைபடத்தில் உங்கள் பேருந்து நேரலையில்",
+   "நேரலைப் பேருந்து வருகை நேரம், இருக்கைகள், பேருந்து வகை",
    "MRT, LRT நேரங்கள், கூட்டம், சேவை நிலை",
+   "பேருந்து, MRT, LRT பயணத் திட்டம்",
+   "சேரும் இடம் வரை படிப்படியான வழிகாட்டல்",
+   "உங்கள் பேருந்துடன் 3D வரைபடம்",
    "தேடல், பிடித்தவை, சேமித்த இடங்கள்",
    "EZ-Link, NETS FlashPay இருப்பு",
-   "கவனம், விரும்பும் நேரம் வரை",
+   "கவனம், நேர வரம்பின்றி",
    "புத்தாண்டு வாணவேடிக்கை",
    "விட்ஜெட்கள், Apple Watch செயலி"
   ]
@@ -650,10 +602,10 @@
   "ta": "விலைகள் சிங்கப்பூர் App Store-க்கானவை, மற்ற நாடுகளில் மாறலாம். செயலியின் அமைப்புகளில் திட்டங்களை வாங்கலாம், நிர்வகிக்கலாம். Pro தானாகப் புதுப்பிக்கப்படும்; Apple கணக்கு அமைப்புகளில் எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்."
  },
  "faq_h": {
-  "en": "Questions",
+  "en": "Common questions",
   "zh": "常见问题",
   "ms": "Soalan lazim",
-  "ta": "கேள்விகள்"
+  "ta": "பொதுவான கேள்விகள்"
  },
  "faq": {
   "en": [
@@ -777,12 +729,6 @@
    ]
   ]
  },
- "foot_tag": {
-  "en": "Singapore bus and MRT times",
-  "zh": "新加坡巴士与地铁时间",
-  "ms": "Waktu bas dan MRT Singapura",
-  "ta": "சிங்கப்பூர் பேருந்து, MRT நேரங்கள்"
- },
  "foot_look": {
   "en": "Look up",
   "zh": "查询",
@@ -832,51 +778,87 @@
   "ta": "Next Stop வரைபடத்தில் ஆர்ச்சர்ட் சாலை: வருகைக் குறிப்புடன் நிறுத்தத்தை நோக்கி வரும் பேருந்துகள்"
  },
  "live_h": {
-  "en": "Lock your phone. Green means alight.",
-  "zh": "锁上手机，变绿就下车。",
-  "ms": "Kunci telefon. Hijau tandanya turun.",
-  "ta": "போனைப் பூட்டுங்கள். பச்சை என்றால் இறங்கலாம்."
+  "en": "Alight alerts on your Lock Screen",
+  "zh": "锁定屏幕上的下车提醒",
+  "ms": "Amaran turun pada Skrin Kunci",
+  "ta": "பூட்டுத் திரையில் இறங்கும் அறிவிப்பு"
  },
  "live_p": {
-  "en": "Your ride stays on the Lock Screen, in the Dynamic Island and on your Apple Watch. Next Stop counts the stops, turns green when yours is close, and tells you to alight.",
-  "zh": "你的行程一直在锁定屏幕、灵动岛和 Apple Watch 上。Next Stop 帮你数站，快到站时变成绿色，再提醒你下车。",
-  "ms": "Perjalanan anda kekal pada Skrin Kunci, Dynamic Island dan Apple Watch. Next Stop mengira hentian, bertukar hijau apabila hentian anda dekat, dan mengingatkan anda untuk turun.",
-  "ta": "உங்கள் பயணம் பூட்டுத் திரை, Dynamic Island, Apple Watch மூன்றிலும் இருக்கும். Next Stop நிறுத்தங்களை எண்ணும், உங்கள் நிறுத்தம் நெருங்கும்போது பச்சையாகும், இறங்கச் சொல்லும்."
+  "en": "Your trip stays on the Lock Screen, in the Dynamic Island and on Apple Watch. It counts the stops and tells you when to alight.",
+  "zh": "行程会显示在锁定屏幕、灵动岛和 Apple Watch 上，倒数还剩几站，并提醒你下车。",
+  "ms": "Perjalanan anda dipaparkan pada Skrin Kunci, Dynamic Island dan Apple Watch. Ia mengira hentian dan memberitahu anda bila perlu turun.",
+  "ta": "உங்கள் பயணம் பூட்டுத் திரை, Dynamic Island, Apple Watch ஆகியவற்றில் இருக்கும். நிறுத்தங்களை எண்ணி, எப்போது இறங்குவது என்று சொல்லும்."
  },
  "now_1": {
-  "en": "Not yet.",
-  "zh": "还没到。",
-  "ms": "Belum.",
-  "ta": "இன்னும் இல்லை."
+  "en": "8 minutes left",
+  "zh": "还剩 8 分钟",
+  "ms": "8 minit lagi",
+  "ta": "இன்னும் 8 நிமிடம்"
  },
  "now_2": {
-  "en": "Nearly.",
-  "zh": "快到了。",
-  "ms": "Hampir.",
-  "ta": "நெருங்குகிறது."
+  "en": "1 stop left",
+  "zh": "还剩 1 站",
+  "ms": "1 hentian lagi",
+  "ta": "இன்னும் 1 நிறுத்தம்"
  },
  "now_3": {
-  "en": "Now.",
-  "zh": "下车。",
-  "ms": "Turun.",
-  "ta": "இறங்குங்கள்."
+  "en": "Alight here",
+  "zh": "在此下车",
+  "ms": "Turun di sini",
+  "ta": "இங்கே இறங்குங்கள்"
  },
- "now_1p": {
-  "en": "Eight minutes to go. Put your phone away.",
-  "zh": "还有八分钟。手机收好。",
-  "ms": "Lapan minit lagi. Simpan telefon anda.",
-  "ta": "இன்னும் எட்டு நிமிடங்கள். போனை உள்ளே வையுங்கள்."
+ "look_h": {
+  "en": "Bus routes, bus stops and MRT stations",
+  "zh": "巴士路线、巴士站和地铁站",
+  "ms": "Laluan bas, hentian bas dan stesen MRT",
+  "ta": "பேருந்து வழித்தடங்கள், நிறுத்தங்கள், MRT நிலையங்கள்"
  },
- "now_2p": {
-  "en": "One more stop. It turns green.",
-  "zh": "再过一站。它变绿了。",
-  "ms": "Satu hentian lagi. Ia bertukar hijau.",
-  "ta": "இன்னும் ஒரு நிறுத்தம். பச்சையாக மாறுகிறது."
+ "look_bus": {
+  "en": "Bus routes",
+  "zh": "巴士路线",
+  "ms": "Laluan bas",
+  "ta": "பேருந்து வழித்தடங்கள்"
  },
- "now_3p": {
-  "en": "This is your stop.",
-  "zh": "你的站到了。",
-  "ms": "Inilah hentian anda.",
-  "ta": "இதுவே உங்கள் நிறுத்தம்."
+ "look_mrt": {
+  "en": "MRT stations",
+  "zh": "地铁站",
+  "ms": "Stesen MRT",
+  "ta": "MRT நிலையங்கள்"
+ },
+ "look_stops": {
+  "en": "All bus stops",
+  "zh": "所有巴士站",
+  "ms": "Semua hentian bas",
+  "ta": "எல்லா நிறுத்தங்களும்"
+ },
+ "plans_h1": {
+  "en": "Next Stop plans and prices",
+  "zh": "Next Stop 方案和价格",
+  "ms": "Pelan dan harga Next Stop",
+  "ta": "Next Stop திட்டங்கள், விலை"
+ },
+ "alt_live_1": {
+  "en": "Lock Screen: bus 7, 8 minutes and 4 stops to Bugis Stn",
+  "zh": "锁定屏幕：7 路巴士，到武吉士站还有 8 分钟、4 站",
+  "ms": "Skrin Kunci: bas 7, 8 minit dan 4 hentian ke Bugis Stn",
+  "ta": "பூட்டுத் திரை: பேருந்து 7, பூகிஸ் வரை 8 நிமிடம், 4 நிறுத்தங்கள்"
+ },
+ "alt_live_2": {
+  "en": "Lock Screen in green: bus 7, 3 minutes and 1 stop to Bugis Stn",
+  "zh": "锁定屏幕变绿：7 路巴士，到武吉士站还有 3 分钟、1 站",
+  "ms": "Skrin Kunci bertukar hijau: bas 7, 3 minit dan 1 hentian ke Bugis Stn",
+  "ta": "பச்சையான பூட்டுத் திரை: பேருந்து 7, பூகிஸ் வரை 3 நிமிடம், 1 நிறுத்தம்"
+ },
+ "alt_live_3": {
+  "en": "Lock Screen in green: alight here, Bugis Stn",
+  "zh": "锁定屏幕变绿：在武吉士站下车",
+  "ms": "Skrin Kunci hijau: turun di sini, Bugis Stn",
+  "ta": "பச்சையான பூட்டுத் திரை: பூகிஸில் இறங்குங்கள்"
+ },
+ "find_stop": {
+  "en": "Bus stop",
+  "zh": "巴士站",
+  "ms": "Hentian",
+  "ta": "நிறுத்தம்"
  }
 }

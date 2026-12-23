@@ -79,7 +79,6 @@ def styles():
 
 
 def wide():
-    save(part(shot("shopping-streets/morning-23-dec/classic-orchard.png"), (0, .2, 1, .8)), "night-orchard", (740, 1480), 50)
     save(part(shot("princess/22-bay-by-day.jpg"), (.45, .02, 1, .5)), "dreamland-bay", (560, 1135), 50)
     save(part(shot("popup-book/stop2-final/day-quay.png"), (0, 0, .8, .52)), "watercolour-quay", (560, 1118), 50)
     save(part(shot("offline/stop.png"), (0, .545, 1, .865)), "sheet-offline", (330, 660), 60)

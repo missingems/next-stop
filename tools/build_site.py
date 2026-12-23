@@ -40,7 +40,7 @@ def alternates(path):
 
 def words(lang):
     t = lambda key: esc(T(key, lang))
-    return (f'<h1><span class="kicker">{t("kicker")}</span> {t("h1")}</h1><p class="lede">{t("lede")}</p>{find_box(lang, quick=False)}'
+    return (f'<h1>{t("h1")}</h1><p class="lede">{t("lede")}</p>{find_box(lang, quick=False)}'
             f'<div class="get">{badge(lang)}<span>{t("free_on")}</span></div>')
 
 
@@ -65,6 +65,28 @@ def first_route(lang):
 FIRST = {"app": first_app, "route": first_route}
 
 
+# A short way from the home page to the lookup pages: trunk services, interchange stations, stops with many services.
+LOOK_BUS = ("2", "7", "10", "14", "36", "51", "65", "67", "75", "80", "143", "154", "167", "170", "190", "196", "197", "858", "961", "972")
+LOOK_MRT = ("Orchard", "Bugis", "City Hall", "Dhoby Ghaut", "Raffles Place", "Marina Bay", "HarbourFront", "Jurong East", "Woodlands", "Serangoon", "Paya Lebar", "Tampines", "Changi Airport", "Outram Park")
+LOOK_STOPS = ("09023", "09047", "08057", "03111", "04121", "02049", "46009", "59009", "75009", "84009", "22009", "95129")
+
+
+def look_up(lang):
+    t = lambda key: esc(T(key, lang))
+    index = json.loads((ROOT / "data/find.json").read_text())
+    stops = {code: name for code, name, _ in index["s"]}
+    slugs = {name: slug for slug, name, _ in index["m"]}
+    buses = {no for no, _ in index["b"]}
+    column = lambda title, items, more: f'<div><h3>{title}</h3><ul class="chips">{items}</ul><p class="more">{more}</p></div>'
+    bus = "".join(f'<li><a href="/bus/{n}/">{t("find_bus")} {n}</a></li>' for n in LOOK_BUS if n in buses)
+    rail = "".join(f'<li><a href="/mrt/{slugs[n]}/">{esc(n)}{" MRT" if lang == "en" else ""}</a></li>' for n in LOOK_MRT)
+    stop = "".join(f'<li><a href="/stop/{c}/"><small>{c}</small>{esc(stops[c])}</a></li>' for c in LOOK_STOPS if c in stops)
+    return (f'<section class="look" id="look-up"><div class="shell"><h2>{t("look_h")}</h2><div class="look-cols">'
+            + column(t("look_bus"), bus, f'<a href="/bus/">{t("find_all")}</a>')
+            + column(t("look_mrt"), rail, f'<a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a>')
+            + column(t("foot_stops"), stop, f'<a href="/stop/">{t("look_stops")}</a>') + "</div></div></section>")
+
+
 def home(lang, first="app"):
     t = lambda key: esc(T(key, lang))
     base = prefix(lang)
@@ -77,7 +99,7 @@ def home(lang, first="app"):
         for n, key in ((1, "plan"), (2, "walk"), (3, "ride")))
     moments = "".join(
         f'<li><h3>{t(f"now_{n}")}</h3><div class="lock"><span class="time" aria-hidden="true">{clock}</span>'
-        f'{pic("live-" + key, T(f"now_{n}p", lang), (360, 720), "(max-width: 860px) 84vw, 320px")}</div><p>{t(f"now_{n}p")}</p></li>'
+        f'{pic("live-" + key, T(f"alt_live_{n}", lang), (360, 720), "(max-width: 860px) 84vw, 320px")}</div></li>'
         for n, key, clock in ((1, "far", "8:15"), (2, "near", "8:20"), (3, "here", "8:23")))
     slices = "".join(
         f'<li>{pic("style-" + s, "", (304, 303, 206, 205, 200), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
@@ -94,37 +116,38 @@ def home(lang, first="app"):
     page += f"""<main id="main" class="home">
 {FIRST[first](lang)}
 
-<section class="ways" id="planner"><div class="shell"><p class="kicker">{t("plan_k")}</p><h2>{t("plan_h")}</h2><p class="lede">{t("plan_p")}</p>
+<section class="ways" id="planner"><div class="shell"><h2>{t("plan_h")}</h2><p class="lede">{t("plan_p")}</p>
 <ul>{ways}</ul></div></section>
 
 <section class="last"><div class="shell"><div><h2>{t("last_h")}</h2><p class="lede">{t("last_p")}</p><p class="more"><a href="/mrt/last-train/">{t("last_a")}</a></p></div>
 {pic("last-train", T("last_alt", lang), (718,), "(max-width: 700px) 92vw, 480px", theme=False)}</div></section>
 
-<section class="live night" id="live"><div class="shell"><p class="kicker">{t("live_k")}</p><h2>{t("live_h")}</h2><p class="lede">{t("live_p")}</p></div>
+<section class="live night" id="live"><div class="shell"><h2>{t("live_h")}</h2><p class="lede">{t("live_p")}</p></div>
 <ol class="moments shell">{moments}</ol>
 <div class="shell"><p class="more"><a href="/how/alight-alert/">{t("live_a")}</a><a href="{base}/plans/">{t("try_pro")}</a></p></div></section>
 
-<section class="styles" id="styles"><div class="shell"><p class="kicker">{t("style_k")}</p><h2>{t("style_h")}</h2><p class="lede">{t("style_p")}</p>
+<section class="styles" id="styles"><div class="shell"><h2>{t("style_h")}</h2><p class="lede">{t("style_p")}</p>
 <ul class="slices">{slices}</ul>
-<ul class="pair"><li>{pic("watercolour-quay", T("new_w", lang), (560, 1118), "(max-width: 700px) 92vw, 550px", theme=False)}<p><b>{t("s_watercolour")}</b> {t("new_w")}</p></li>
-<li>{pic("dreamland-bay", T("new_d", lang), (560, 1135), "(max-width: 700px) 92vw, 550px", theme=False)}<p><b>{t("s_dreamland")}</b> {t("new_d")}</p></li></ul></div></section>
+<ul class="pair"><li>{pic("watercolour-quay", T("new_w", lang), (560, 1118), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_w")}</p></li>
+<li>{pic("dreamland-bay", T("new_d", lang), (560, 1135), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_d")}</p></li></ul></div></section>
 
-<section class="fire night" id="fireworks"><div class="shell"><p class="kicker">{t("fire_k")}</p><h2>{t("fire_h")}</h2><p class="lede">{t("fire_p")}</p></div>
+<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede">{t("fire_p")}</p></div>
 <div class="show"><video muted loop playsinline preload="none" width="1280" height="720" poster="/images/v340/fireworks-1280.webp" aria-label="{t("fire_alt")}" data-src="/images/v340/fireworks.mp4"></video>
 <button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>
 
-<section class="trains" id="trains"><div class="shell"><div><p class="kicker">{t("train_k")}</p><h2>{t("train_h")}</h2><p class="lede">{t("train_p")}</p>
+<section class="trains" id="trains"><div class="shell"><div><h2>{t("train_h")}</h2><p class="lede">{t("train_p")}</p>
 <p class="more"><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a></p></div>
 <div class="two">{phone("trains", T("alt_trains", lang), sizes="(max-width: 700px) 44vw, 290px")}{phone("station", "", sizes="(max-width: 700px) 44vw, 290px")}</div></div></section>
 
+{look_up(lang)}
+
 <section class="more-section"><div class="shell"><h2>{t("more_h")}</h2>
 <ul class="bento">
-<li class="big">{pic("night-orchard", "", (740, 1480), "(max-width: 900px) 100vw, 740px", theme=False)}<div><h3>{t("night_h")}</h3><p>{t("night_p")}</p></div></li>
 <li class="tall"><h3>{t("off_h")}</h3><p>{t("off_p")}</p><div class="sheet">{pic("sheet-offline", "", (330, 660), "330px", theme=False)}</div></li>
 <li class="tall"><h3>{t("fav_h")}</h3><p>{t("fav_p")}</p><div class="sheet">{pic("sheet-saved", "", (330, 660), "330px", theme=True)}</div></li>
 <li class="tall"><h3>{t("watch_h")}</h3><p>{t("watch_p")}</p><div class="peek watch"><img src="/images/screens/watch/02-bus-200.webp" srcset="/images/screens/watch/02-bus-200.webp 1x, /images/screens/watch/02-bus-400.webp 2x" width="200" height="314" alt="" loading="lazy" decoding="async"></div></li>
-<li class="text"><div><h3>{t("direct_h")}</h3><p>{t("direct_p")}</p></div><div><h3>{t("card_h")}</h3><p>{t("card_p")}</p></div></li>
-</ul><p class="more"><a href="/how/">{t("guides")}</a></p></div></section>
+</ul>
+<ul class="also"><li><h3>{t("direct_h")}</h3><p>{t("direct_p")}</p></li><li><h3>{t("card_h")}</h3><p>{t("card_p")}</p></li></ul><p class="more"><a href="/how/">{t("guides")}</a></p></div></section>
 
 <section class="plans-strip"><div class="shell"><h2>{t("plans_h")}</h2>
 <ul><li><b>{t("p_free")}</b><span class="price">S$0</span><span>{t("p_free_n")}</span></li>
@@ -150,7 +173,7 @@ def plans_page(lang):
         cards.append(f'<article class="plan {key}"><h2>{name}</h2><p class="price">{price}{f"<span>{per}</span>" if per else ""}</p>'
                      f'<p class="note">{note}</p><a class="cta" href="{STORE}">{cta}</a>{f"<p class=lead>{lead}</p>" if lead else ""}<ul>{items}</ul></article>')
     page = head(T("plans_title", lang), T("plans_desc", lang), f"{base}/plans/", alternates("/plans/") + app_ld(), lang=lang)
-    page += top("plans", lang) + (f'<main id="main" class="shell plans-page"><h1>{t("plans")}</h1><p class="intro">{t("plans_intro")}</p>'
+    page += top("plans", lang) + (f'<main id="main" class="shell plans-page"><h1>{t("plans_h1")}</h1><p class="intro">{t("plans_intro")}</p>'
                                   f'<div class="plans">{"".join(cards)}</div><p class="fine">{t("plans_fine")}</p></main>\n')
     write(f"{base}/plans/", page + foot(lang))
 

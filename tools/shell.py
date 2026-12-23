@@ -124,7 +124,7 @@ def badge(lang="en"):
 
 def find_box(lang="en", quick=True):
     t = lambda key: esc(T(key, lang))
-    links = (f'<a href="/stop/09023/">09023</a><a href="/bus/167/">{t("find_bus")} 167</a><a href="/bus/">{t("find_all")}</a>'
+    links = (f'<a href="/stop/09023/">{t("find_stop")} 09023</a><a href="/bus/167/">{t("find_bus")} 167</a><a href="/bus/">{t("find_all")}</a>'
              f'<a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a>')
     return (f'<search class="finder"><form action="/stop/" role="search"><label class="sr" for="find">{t("find_label")}</label>'
             f'<input id="find" name="q" type="search" placeholder="{t("find_ph")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="found" data-none="{t("find_none")}" data-bus="{t("find_bus")}"></form>'
@@ -136,10 +136,10 @@ def foot(lang="en"):
     base = prefix(lang)
     chapters = "".join(f'<a href="/how/{c["slug"]}/">{esc(c["title"])}</a>' for c in CHAPTERS)
     return f"""<footer class="foot"><div class="shell">
-<a class="foot-logo" href="{base}/">{icon(52, True)}<span><b>Next Stop</b>{t("foot_tag")}</span></a>
-<div class="foot-cols"><div><h2>{t("foot_look")}</h2><nav aria-label="{t("foot_look")}"><a href="/stop/">{t("foot_stops")}</a><a href="/bus/">{t("find_all")}</a><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a><a href="/trip-planner/">{t("foot_planner")}</a></nav></div>
-<div class="wide"><h2>{t("how")}</h2><nav aria-label="{t("how")}">{chapters}</nav></div>
-<div><h2>Next Stop</h2><nav aria-label="Next Stop"><a href="{STORE}">App Store</a><a href="{base}/plans/">{t("plans")}</a><a href="/support/">{t("support")}</a><a href="/blog/">{t("foot_guides")}</a><a href="/privacy.html">{t("foot_privacy")}</a><a href="https://x.com/nsjunxiu">X</a></nav></div></div>
+<a class="foot-logo" href="{base}/">{icon(52, True)}<span><b>Next Stop</b>{t("h1")}</span></a>
+<div class="foot-cols"><div><p class="h">{t("foot_look")}</p><nav aria-label="{t("foot_look")}"><a href="/stop/">{t("foot_stops")}</a><a href="/bus/">{t("find_all")}</a><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a><a href="/trip-planner/">{t("foot_planner")}</a></nav></div>
+<div class="wide"><p class="h">{t("how")}</p><nav aria-label="{t("how")}">{chapters}</nav></div>
+<div><p class="h">Next Stop</p><nav aria-label="Next Stop"><a href="{STORE}">App Store</a><a href="{base}/plans/">{t("plans")}</a><a href="/support/">{t("support")}</a><a href="/blog/">{t("foot_guides")}</a><a href="/privacy.html">{t("foot_privacy")}</a><a href="https://x.com/nsjunxiu">X</a></nav></div></div>
 <p class="langs"><a href="/" lang="en" hreflang="en">English</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ms/" lang="ms" hreflang="ms">Melayu</a><a href="/ta/" lang="ta" hreflang="ta">தமிழ்</a></p>
 <p class="credit">© {datetime.date.today().year} Next Stop. {t("credit")}</p>
 </div></footer>
