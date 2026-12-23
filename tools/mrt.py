@@ -235,7 +235,7 @@ def svg_map(world):
 
 
 def note():
-    late = f"<p class=late>{esc(LATE['text'])}</p>" if int(datetime.date.today().strftime("%Y%m%d")) <= LATE["until"] else ""
+    late = f'<p class="late" data-until="2027-01-02">{esc(LATE["text"])}</p>' if int(datetime.date.today().strftime("%Y%m%d")) <= LATE["until"] else ""
     return (f'{late}<p class="fine">Planned times from the timetable published by the Land Transport Authority, for an ordinary week from {FROM}. '
             'Trains can run later on the eve of some public holidays. Check the platform screens for changes on the day.</p>')
 

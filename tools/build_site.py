@@ -100,7 +100,7 @@ def home(lang, first="app"):
     moments = "".join(
         f'<li><h3>{t(f"now_{n}")}</h3><div class="lock"><span class="time" aria-hidden="true">{clock}</span>'
         f'{pic("live-" + key, T(f"alt_live_{n}", lang), (360, 720), "(max-width: 860px) 84vw, 320px")}</div></li>'
-        for n, key, clock in ((1, "far", "8:15"), (2, "near", "8:20"), (3, "here", "8:23")))
+        for n, key, clock in ((1, "far", "9:41"), (2, "near", "9:46"), (3, "here", "9:49")))
     slices = "".join(
         f'<li>{pic("style-" + s, "", (304, 303, 206, 205, 200), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
         for s in ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin"))
@@ -113,8 +113,14 @@ def home(lang, first="app"):
     page = head(T("title", lang), T("description", lang), f"{base}/",
                 '<link rel="preconnect" href="https://developer.apple.com">\n' + old + alternates("/") + app_ld() + faq_ld + (site_ld if lang == "en" else ""), lang=lang)
     page += top(lang=lang)
+    # Until the show the fireworks come right after the first section, afterwards further down.
+    soon = datetime.date.today() < datetime.date(2027, 1, 1)
+    fire = f"""<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p></div>
+<div class="show"><video muted loop playsinline preload="none" width="1280" height="720" poster="/images/v340/fireworks-1280.webp" aria-label="{t("fire_alt")}" data-src="/images/v340/fireworks.mp4"></video>
+<button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>"""
     page += f"""<main id="main" class="home">
 {FIRST[first](lang)}
+{fire if soon else ""}
 
 <section class="ways" id="planner"><div class="shell"><h2>{t("plan_h")}</h2><p class="lede">{t("plan_p")}</p>
 <ul>{ways}</ul></div></section>
@@ -131,9 +137,7 @@ def home(lang, first="app"):
 <ul class="pair"><li>{pic("watercolour-quay", T("new_w", lang), (560, 1118), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_w")}</p></li>
 <li>{pic("dreamland-bay", T("new_d", lang), (560, 1135), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_d")}</p></li></ul></div></section>
 
-<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede">{t("fire_p")}</p></div>
-<div class="show"><video muted loop playsinline preload="none" width="1280" height="720" poster="/images/v340/fireworks-1280.webp" aria-label="{t("fire_alt")}" data-src="/images/v340/fireworks.mp4"></video>
-<button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>
+{"" if soon else fire}
 
 <section class="trains" id="trains"><div class="shell"><div><h2>{t("train_h")}</h2><p class="lede">{t("train_p")}</p>
 <p class="more"><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a></p></div>

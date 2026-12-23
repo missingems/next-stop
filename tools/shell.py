@@ -107,15 +107,27 @@ def icon(size, lazy=False):
             f'<img src="{ART}/icon-{file}.webp" alt="" width="{size}" height="{size}"{" loading=lazy" if lazy else ""}></picture>')
 
 
+def guide_title(chapter, lang):
+    return chapter["title"] if lang == "en" else chapter[f"title_{lang}"]
+
+
+def guide_links(lang, tag="{}"):
+    """The guides are in English, so a link from another language says so to browsers and screen readers."""
+    english = "" if lang == "en" else ' lang="en" hreflang="en"'
+    return "".join(tag.format(f'<a href="/how/{c["slug"]}/"{english.replace(" lang=" + chr(34) + "en" + chr(34), "")}>{esc(guide_title(c, lang))}</a>') for c in CHAPTERS)
+
+
 def top(current="", lang="en"):
     base = prefix(lang)
-    link = lambda href, label, key: f'<a href="{href}"{" aria-current=page" if key == current else ""}>{esc(label)}</a>'
-    items = "".join(f'<li><a href="/how/{c["slug"]}/">{esc(c["title"])}</a></li>' for c in CHAPTERS)
-    menu = (f'<details class="menu"><summary{" aria-current=page" if current == "how" else ""}>{esc(T("how", lang))}</summary>'
-            f'<ul><li><a href="/how/"><b>{esc(T("all_guides", lang))}</b></a></li>{items}</ul></details>')
-    return (f'<header class="top"><a class="brand" href="{base}/">{icon(30)}<span class="name">Next Stop</span></a>'
-            f'<nav class="links" aria-label="Next Stop">{menu}{link("/mrt/", "MRT", "mrt")}{link(f"{base}/plans/", T("plans", lang), "plans")}'
-            f'{link("/support/", T("support", lang), "support")}<a class="dl" href="{STORE}">{esc(T("download", lang))}</a></nav></header>\n')
+    t = lambda key: esc(T(key, lang))
+    link = lambda href, label, key, cls="": f'<a href="{href}"{" class=" + cls if cls else ""}{" aria-current=page" if key == current else ""}>{label}</a>'
+    small = "".join(f"<li class=small>{link(href, label, key)}</li>" for href, label, key in (
+        ("/mrt/", t("find_map"), "mrt"), (f"{base}/plans/", t("plans"), "plans"), ("/support/", t("support"), "support")))
+    menu = (f'<details class="menu"><summary{" aria-current=page" if current == "how" else ""}><span class="wide">{t("how")}</span><span class="small">{t("menu")}</span></summary>'
+            f'<ul>{small}<li><a href="/how/"><b>{t("all_guides")}{t("in_english")}</b></a></li>{guide_links(lang, "<li>{}</li>")}</ul></details>')
+    return (f'<header class="top"><a class="brand" href="{base}/" aria-label="Next Stop">{icon(30)}<span class="name">Next Stop</span></a>'
+            f'<nav class="links" aria-label="Next Stop">{menu}{link("/mrt/", "MRT", "mrt", "wide")}{link(f"{base}/plans/", t("plans"), "plans", "wide")}'
+            f'{link("/support/", t("support"), "support", "wide")}<a class="dl" href="{STORE}">{t("download")}</a></nav></header>\n')
 
 
 def badge(lang="en"):
@@ -127,18 +139,17 @@ def find_box(lang="en", quick=True):
     links = (f'<a href="/stop/09023/">{t("find_stop")} 09023</a><a href="/bus/167/">{t("find_bus")} 167</a><a href="/bus/">{t("find_all")}</a>'
              f'<a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a>')
     return (f'<search class="finder"><form action="/stop/" role="search"><label class="sr" for="find">{t("find_label")}</label>'
-            f'<input id="find" name="q" type="search" placeholder="{t("find_ph")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="found" data-none="{t("find_none")}" data-bus="{t("find_bus")}"></form>'
+            f'<input id="find" name="q" type="search" placeholder="{t("find_ph")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="found" data-none="{t("find_none")}" data-fail="{t("find_fail")}" data-bus="{t("find_bus")}"></form><noscript><p class="fine">{t("find_noscript")}</p></noscript>'
             f'<ul id="found" aria-live="polite" hidden></ul>' + (f'<p class="quick">{links}</p>' if quick else "") + "</search>")
 
 
 def foot(lang="en"):
     t = lambda key: esc(T(key, lang))
     base = prefix(lang)
-    chapters = "".join(f'<a href="/how/{c["slug"]}/">{esc(c["title"])}</a>' for c in CHAPTERS)
     return f"""<footer class="foot"><div class="shell">
 <a class="foot-logo" href="{base}/">{icon(52, True)}<span><b>Next Stop</b>{t("h1")}</span></a>
 <div class="foot-cols"><div><p class="h">{t("foot_look")}</p><nav aria-label="{t("foot_look")}"><a href="/stop/">{t("foot_stops")}</a><a href="/bus/">{t("find_all")}</a><a href="/mrt/">{t("find_map")}</a><a href="/mrt/last-train/">{t("find_last")}</a><a href="/trip-planner/">{t("foot_planner")}</a></nav></div>
-<div class="wide"><p class="h">{t("how")}</p><nav aria-label="{t("how")}">{chapters}</nav></div>
+<div class="wide"><p class="h">{t("how")}{t("in_english")}</p><nav aria-label="{t("how")}">{guide_links(lang)}</nav></div>
 <div><p class="h">Next Stop</p><nav aria-label="Next Stop"><a href="{STORE}">App Store</a><a href="{base}/plans/">{t("plans")}</a><a href="/support/">{t("support")}</a><a href="/blog/">{t("foot_guides")}</a><a href="/privacy.html">{t("foot_privacy")}</a><a href="https://x.com/nsjunxiu">X</a></nav></div></div>
 <p class="langs"><a href="/" lang="en" hreflang="en">English</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ms/" lang="ms" hreflang="ms">Melayu</a><a href="/ta/" lang="ta" hreflang="ta">தமிழ்</a></p>
 <p class="credit">© {datetime.date.today().year} Next Stop. {t("credit")}</p>
