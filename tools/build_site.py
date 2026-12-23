@@ -76,7 +76,7 @@ def look_up(lang):
     index = json.loads((ROOT / "data/find.json").read_text())
     stops = {code: name for code, name, _ in index["s"]}
     slugs = {name: slug for slug, name, _ in index["m"]}
-    buses = {no for no, _ in index["b"]}
+    buses = {row[0] for row in index["b"]}
     column = lambda title, items, more: f'<div><h3>{title}</h3><ul class="chips">{items}</ul><p class="more">{more}</p></div>'
     bus = "".join(f'<li><a href="/bus/{n}/">{t("find_bus")} {n}</a></li>' for n in LOOK_BUS if n in buses)
     rail = "".join(f'<li><a href="/mrt/{slugs[n]}/">{esc(n)}{" MRT" if lang == "en" else ""}</a></li>' for n in LOOK_MRT)
@@ -117,7 +117,7 @@ def home(lang, first="app"):
         f'{pic("live-" + key, T(f"alt_live_{n}", lang), (360, 720), "(max-width: 860px) 84vw, 320px")}</div></li>'
         for n, key, clock in ((1, "far", "9:41"), (2, "near", "9:46"), (3, "here", "9:49")))
     slices = "".join(
-        f'<li>{pic("style-" + s, "", (304, 303, 206, 205, 200), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
+        f'<li>{pic("style-" + s, T("style_alt", lang).replace("{style}", T("s_" + s, lang)), (304, 303, 206, 205, 200), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
         for s in ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin"))
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in answers(lang))
     faq_ld = ld({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": T("lang", lang), "mainEntity": [
@@ -126,12 +126,12 @@ def home(lang, first="app"):
     old = ('<script>if (/[?&](stop|area|style)=/.test(location.search)) location.replace("/demo.html" + location.search + location.hash);</script>\n'
            if lang == "en" else "")
     page = head(T("title", lang), T("description", lang), f"{base}/",
-                '<link rel="preconnect" href="https://developer.apple.com">\n' + old + alternates("/") + app_ld() + faq_ld + (site_ld if lang == "en" else ""), lang=lang)
+                old + alternates("/") + app_ld() + faq_ld + (site_ld if lang == "en" else ""), lang=lang)
     page += top(lang=lang)
     # Until the show the fireworks come right after the first section, afterwards further down.
     soon = datetime.date.today() < datetime.date(2027, 1, 1)
     fire = f"""<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p><p class="more" data-until="2027-01-02"><a href="/mrt/last-train/new-years-eve/">{t("fire_last")}</a></p></div>
-<div class="show"><video muted loop playsinline preload="none" width="1280" height="720" poster="/images/v340/fireworks-1280.webp" aria-label="{t("fire_alt")}" data-src="/images/v340/fireworks.mp4"></video>
+<div class="show">{pic("fireworks", T("fire_alt", lang), (720, 1280), "(max-width: 1400px) 100vw, 1400px")}<video muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1" data-src="/images/v340/fireworks.mp4" data-small="/images/v340/fireworks-small.mp4"></video>
 <button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>"""
     page += f"""<main id="main" class="home">
 {FIRST[first](lang)}
@@ -163,7 +163,7 @@ def home(lang, first="app"):
 <section class="more-section"><div class="shell"><h2>{t("more_h")}</h2>
 <ul class="bento">
 <li class="tall"><h3>{t("off_h")}</h3><p>{t("off_p")}</p><div class="sheet">{pic("sheet-offline", "", (330, 660), "330px", theme=False)}</div></li>
-<li class="tall"><h3>{t("fav_h")}</h3><p>{t("fav_p")}</p><div class="sheet">{pic("sheet-saved", "", (330, 660), "330px", theme=True)}</div></li>
+<li class="tall"><h3>{t("fav_h")}</h3><p>{t("fav_p")}</p><div class="sheet">{pic("sheet-saved", "", (330, 634, 660), "330px", theme=True)}</div></li>
 <li class="tall"><h3>{t("watch_h")}</h3><p>{t("watch_p")}</p><div class="peek watch"><img src="/images/screens/watch/02-bus-200.webp" srcset="/images/screens/watch/02-bus-200.webp 1x, /images/screens/watch/02-bus-400.webp 2x" width="200" height="314" alt="" loading="lazy" decoding="async"></div></li>
 </ul>
 <ul class="also"><li><h3>{t("direct_h")}</h3><p>{t("direct_p")}</p></li><li><h3>{t("card_h")}</h3><p>{t("card_p")}</p></li></ul><p class="more"><a href="/how/">{t("guides")}</a></p></div></section>

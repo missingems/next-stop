@@ -912,5 +912,11 @@
   "zh": "跨年夜地铁末班车时间",
   "ms": "MRT terakhir pada malam Tahun Baharu",
   "ta": "புத்தாண்டு முந்தைய இரவின் கடைசி MRT ரயில்கள்"
+ },
+ "style_alt": {
+  "en": "The same street in {style}",
+  "zh": "同一条街的{style}样式",
+  "ms": "Jalan yang sama dalam gaya {style}",
+  "ta": "{style} பாணியில் அதே சாலை"
  }
 }

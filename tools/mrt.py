@@ -8,7 +8,7 @@ import math
 import pathlib
 import re
 
-from shell import ROOT, SITE, STORE, breadcrumb, esc, find_box, foot, head, ld, shorter, top, write
+from shell import ROOT, SITE, STORE, app_card, breadcrumb, esc, find_box, foot, head, ld, shorter, top, write
 
 LINE_OF = {"NS": "NSL", "EW": "EWL", "CG": "EWL", "NE": "NEL", "CC": "CCL", "CE": "CCL", "DT": "DTL", "TE": "TEL",
            "BP": "BPL", "SW": "SKL", "SE": "SKL", "STC": "SKL", "PW": "PGL", "PE": "PGL", "PTC": "PGL"}
@@ -244,6 +244,10 @@ def svg_map(world):
             f'<g class="far">{names(22, 26, 9)}</g><g class="near">{names(10.5, 12.5, 6)}</g><g class="dots">{"".join(dots)}</g></svg>')
 
 
+def plates(world, services):
+    return " ".join(f'<a class="plate {world["operators"][n]}" href="/bus/{n}/">{n}</a>' for n in services)
+
+
 def renewal(lines):
     return f'<p class="fine">{BPL_NOTE}</p>' if "BPL" in lines else ""
 
@@ -309,9 +313,9 @@ def station_page(world, s, stops):
         if gap <= 350:
             around.append((gap, code, stop))
     around.sort(key=lambda v: v[0])
-    rows = "".join(f'<tr><td><a href="/stop/{b["code"]}/"><b>{esc(b["name"])}</b></a><small>{b["code"]}</small></td><td>{f"Exit {c}, " if c else ""}{near(g)}</td>'
-                   f'<td class="svc">{" ".join(f"<a href=/bus/{n}/>{n}</a>" for n in b["services"])}</td></tr>' for g, c, b in around[:14])
-    buses = f'<h2>Bus stops near {esc(s["name"])} {kind}</h2><table class="plain"><thead><tr><th>Stop</th><th>Nearest exit</th><th>Buses</th></tr></thead><tbody>{rows}</tbody></table>' if rows else ""
+    rows = "".join(f'<tr role="row"><td role="cell"><a href="/stop/{b["code"]}/"><b>{esc(b["name"])}</b></a><small>{b["code"]}</small></td><td role="cell">{f"Exit {c}, " if c else ""}{near(g)}</td>'
+                   f'<td role="cell"><div class="svc">{plates(world, b["services"])}</div></td></tr>' for g, c, b in around[:14])
+    buses = f'<h2>Bus stops near {esc(s["name"])} {kind}</h2><table class="plain near" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Stop</th><th role="columnheader">Nearest exit</th><th role="columnheader">Buses</th></tr></thead><tbody role="rowgroup">{rows}</tbody></table>' if rows else ""
     nexts = "".join(f'<li><a href="/mrt/{world["stations"][n]["slug"]}/"><span class="dot" style="--line:#{L[l]["color"]}"></span>{esc(n)}</a></li>' for l, n in sorted(s["links"]))
     place = ld({"@context": "https://schema.org", "@type": "TrainStation" if kind == "LRT" else "SubwayStation", "name": f'{s["name"]} {kind} station', "identifier": s["codes"],
                 "url": f'{SITE}/mrt/{s["slug"]}/', "address": {"@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG"},
@@ -323,9 +327,9 @@ def station_page(world, s, stops):
     about = shorter(f"{tell(', Mon–Fri')}. First train {clock(first[0])}. Exits and bus stops nearby.", f"{tell(', Mon–Fri')}. First train {clock(first[0])}.", f"{tell(', Mon–Fri')}.", f"{tell('')}.", f"{tell('', 4)} and {len(shown) - 4} more.")
     page = head(title, about, f'/mrt/{s["slug"]}/',
                 place + breadcrumb(("MRT map", "/mrt/"), (s["name"], f'/mrt/{s["slug"]}/')), app=f"train?station={s['codes'][0]}")
-    page += top("mrt") + (f'<main id="main" class="shell dir"><nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/">MRT map</a></nav><h1>{esc(s["name"])} {kind} station, first and last train</h1>'
+    page += top("mrt") + (f'<main id="main" class="shell dir">{find_box(quick=False)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/">MRT map</a></nav><h1>{esc(s["name"])} {kind} station, first and last train</h1>'
                           f'<p class="codes">{badges(world, s)}</p><p class="lead">{esc(lead)}</p><a class="cta" href="{STORE}">Next trains at {esc(s["name"])} in the app</a>'
-                          f'{"".join(tables)}{note()}{buses}<h2>Next stations on the line</h2><ul class="chips">{nexts}</ul></main>\n')
+                          f'{"".join(tables)}{note()}{buses}<h2>Next stations on the line</h2><ul class="chips">{nexts}</ul>{app_card()}</main>\n')
     write(f'/mrt/{s["slug"]}/', page + foot())
 
 

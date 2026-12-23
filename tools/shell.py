@@ -12,7 +12,7 @@ from chapters import CHAPTERS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://nextstopsg.app"
 STORE = "https://apps.apple.com/sg/app/id1487419506"
-BADGE = "https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+BADGE = "/images/app-store-badge.svg"
 ART = "/images/v340"
 X_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>'
 LANGS = ("en", "zh", "ms", "ta")
@@ -152,6 +152,12 @@ def find_box(lang="en", quick=True):
     return (f'<search class="finder"><form action="/stop/" role="search"><label class="sr" for="find">{t("find_label")}</label>'
             f'<input id="find" name="q" type="search" placeholder="{t("find_ph")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="found" data-none="{t("find_none")}" data-fail="{t("find_fail")}" data-bus="{t("find_bus")}"></form><noscript><p class="fine">{t("find_noscript")}</p></noscript>'
             f'<ul id="found" aria-live="polite" hidden></ul>' + (f'<p class="quick">{links}</p>' if quick else "") + "</search>")
+
+
+def app_card():
+    """The same small card at the end of every lookup page."""
+    return (f'<aside class="app-card"><div><p class="h">Live times, seats and your bus on the map. Free.</p><a class="cta" href="{STORE}">Get Next Stop</a></div>'
+            f'<picture><source type="image/avif" srcset="{ART}/app-small.avif"><img src="{ART}/app-small.webp" width="224" height="280" alt="" loading="lazy" decoding="async"></picture></aside>')
 
 
 def foot(lang="en"):

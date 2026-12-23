@@ -81,20 +81,23 @@ def styles():
 def wide():
     save(part(shot("princess/22-bay-by-day.jpg"), (.45, .02, 1, .5)), "dreamland-bay", (560, 1135), 50)
     save(part(shot("popup-book/stop2-final/day-quay.png"), (0, 0, .8, .52)), "watercolour-quay", (560, 1118), 50)
-    save(part(shot("offline/stop.png"), (0, .545, 1, .865)), "sheet-offline", (330, 660), 60)
+    save(part(shot("offline/stop.png"), (.0215, .545, .9785, .865)), "sheet-offline", (330, 660), 60)
     for theme in ("light", "dark"):
-        save(part(shot(f"gallery/classic-{theme}-11-favourites.png"), (0, .553, 1, .9)), f"sheet-saved-{theme}", (330, 660), 60)
+        save(part(shot(f"gallery/classic-{theme}-11-favourites.png"), (.02, .484, .98, .9)), f"sheet-saved-{theme}", (330, 660), 60)
     sheet = shot("trip-flow/4-last-train.png")
     save(sheet.crop((42, 838, 760, 1336)), "last-train", (718,), 60)
 
 
 def show():
+    """The gold bursts first, then the rest, so the clip opens with its best moment. A small file for phones."""
     clip = SRC / "map-fireworks/fireworks-midnight-last-90s-v3.mp4"
-    args = ["ffmpeg", "-v", "error", "-y", "-ss", "74", "-t", "13", "-i", str(clip), "-an", "-vf", "crop=1280:720:0:110,fps=30"]
-    subprocess.run([*args, "-c:v", "libx264", "-preset", "veryslow", "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / "fireworks.mp4")], check=True)
+    order = "[0:v]split[a][b];[a]trim=81.5:87,setpts=PTS-STARTPTS[x];[b]trim=74:81.5,setpts=PTS-STARTPTS[y];[x][y]concat=n=2,crop=1280:720:0:110,fps=30"
+    for name, size, crf in (("fireworks", 1280, 29), ("fireworks-small", 640, 30)):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-an", "-filter_complex", f"{order},scale={size}:-2[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "veryslow",
+                        "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / f"{name}.mp4")], check=True)
     with tempfile.TemporaryDirectory() as d:
         still = pathlib.Path(d) / "s.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "82.5", "-i", str(clip), "-frames:v", "1", "-vf", "crop=1280:720:0:110", str(still)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "83", "-i", str(clip), "-frames:v", "1", "-vf", "crop=1280:720:0:110", str(still)], check=True)
         save(Image.open(still), "fireworks", (720, 1280), 52)
 
 

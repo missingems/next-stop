@@ -7,7 +7,7 @@ import re
 import subprocess
 
 from mrt import badges, metres, near, span_cell
-from shell import ROOT, SITE, STORE, breadcrumb, esc, find_box, foot, head, ld, shorter, top, write
+from shell import ROOT, SITE, STORE, app_card, breadcrumb, esc, find_box, foot, head, ld, shorter, top, write
 
 OPERATORS = {"SBST": "SBS Transit", "SMRT": "SMRT", "TTS": "Tower Transit", "GAS": "Go-Ahead"}
 DAYS = (("WD", "Mon–Fri"), ("SAT", "Saturdays"), ("SUN", "Sundays, holidays"))
@@ -51,6 +51,11 @@ def full(name):
     """The words people type: Bt Merah Int becomes Bukit Merah Interchange. Only for running text, never for a stop's own name."""
     words = [FULL.get(w, w) for w in re.split(r"(\W)", name)]
     return re.sub(r"\bSt$", "Street", re.sub(r"\bSt (?=\d)", "Street ", "".join(words)))
+
+
+def plate(no, run_by):
+    """A bus number as the app draws it: white on the colour of the operator."""
+    return f'<a class="plate {run_by[no]}" href="/bus/{no}/">{no}</a>'
 
 
 def build(snapshot, world):
@@ -113,6 +118,8 @@ def build(snapshot, world):
         via = (info[no].get(d, {}).get("LoopDesc") or "").strip()
         return f"Loop from {name(a)}" + (f" via {via}" if via else ""), f"{name(a)} (loop)"
 
+    run_by = {no: next(rows[0]["Operator"] for (n, _), rows in routes.items() if n == no) for no in services}
+    world["operators"] = run_by
     sets = {no: {r["BusStopCode"] for (n, _), rows in routes.items() if n == no for r in rows} for no in services}
     labels = {}
     for no in services:
@@ -126,9 +133,11 @@ def build(snapshot, world):
             span = lambda v: "–".join(dict.fromkeys(str(int(x)) for x in v.split("-") if x.strip().isdigit()))
             table = "".join(f'<tr><th scope="row">{label}</th><td>{clock(first[k + "_FirstBus"])} to {clock(first[k + "_LastBus"])}</td></tr>'
                             for k, label in DAYS if valid(first[k + "_FirstBus"]) and valid(first[k + "_LastBus"]))
-            table += "".join(f'<tr><th scope="row">{label}</th><td>every {span(meta[f])} min</td></tr>' for label, f in
-                             (("Morning peak", "AM_Peak_Freq"), ("Late morning and afternoon", "AM_Offpeak_Freq"), ("Evening peak", "PM_Peak_Freq"), ("Later evening", "PM_Offpeak_Freq"))
-                             if (meta.get(f) or "-") not in ("-", "0", "00-00") and span(meta[f]))
+            parts = [(label, span(meta[f])) for label, f in (("Morning peak", "AM_Peak_Freq"), ("Late morning and afternoon", "AM_Offpeak_Freq"), ("Evening peak", "PM_Peak_Freq"), ("Later evening", "PM_Offpeak_Freq"))
+                     if (meta.get(f) or "-") not in ("-", "0", "00-00") and span(meta[f])]
+            if len(parts) > 1 and len({v for _, v in parts}) == 1:
+                parts = [("All day", parts[0][1])]
+            table += "".join(f'<tr><th scope="row">{label}</th><td>every {v} min</td></tr>' for label, v in parts)
             items = ""
             for r in rows:
                 code = r["BusStopCode"]
@@ -140,7 +149,7 @@ def build(snapshot, world):
                 km = f' · {r["Distance"]:.1f} km' if r.get("Distance") else ""
                 items += f'<li><a href="/stop/{code}/">{esc(name(code))}</a><small>{code}{km}</small>{tag}</li>'
             length = rows[-1].get("Distance")
-            sections.append(f'<section><h2>Bus {no} {esc(title[0].lower() + full(title[1:]))}</h2><p class="meta">From {esc(name(first["BusStopCode"]))}. {len(rows)} stops{f", {length:.1f} km" if length else ""}.</p>'
+            sections.append(f'<section id="way-{d}"><h2>Bus {no} {esc(title[0].lower() + full(title[1:]))}</h2><p class="meta">From {esc(name(first["BusStopCode"]))}. {len(rows)} stops{f", {length:.1f} km" if length else ""}.</p>'
                             f'{f"<table class=plain><caption>First and last bus, and how often it runs</caption>{table}</table>" if table else ""}<ol class="stoplist">{items}</ol></section>')
         operator = OPERATORS.get(routes[(no, directions[0])][0]["Operator"], routes[(no, directions[0])][0]["Operator"])
         terminals = list(dict.fromkeys(ends(no, d)[1] for d in directions))
@@ -172,11 +181,12 @@ def build(snapshot, world):
         base = f"Bus {no}, {way}: all {len(rows)} stops" if loop else f"Bus {no} from {way}: all {len(rows)} stops"
         hours = f", first bus {clock(rows[0]['WD_FirstBus'])}, last bus {clock(rows[0]['WD_LastBus'])} on weekdays" if valid(rows[0]["WD_FirstBus"]) and valid(rows[0]["WD_LastBus"]) else ""
         about = shorter(f"{base}{hours}{often}. Live arrivals in the app.", f"{base}{hours}{often}.", f"{base}{hours}.")
+        ways = ('<p class="more down">' + "".join(f'<a href="#way-{d}">{esc(ends(no, d)[0])}</a>' for d in directions) + "</p>") if len(directions) > 1 else ""
         page = head(title, about, f"/bus/{no}/",
                     breadcrumb(("Bus services", "/bus/"), (f"Bus {no}", f"/bus/{no}/")))
-        page += top() + (f'<main id="main" class="shell dir"><nav class="crumbs" aria-label="Breadcrumb"><a href="/bus/">Bus services</a></nav><h1>Bus {esc(no)} route, first and last bus</h1>'
-                         f'<p class="lead">{esc(lead)}</p><a class="cta" href="{STORE}">Live arrival times for bus {esc(no)} in the app</a><div class="ways2">{"".join(sections)}</div>'
-                         + (f'<h2>Bus routes with the same stops</h2><ul class="chips">{alike}</ul>' if alike else "") + f'<p class="fine">Planned times from LTA DataMall, as of {taken}.</p></main>\n')
+        page += top() + (f'<main id="main" class="shell dir">{find_box(quick=False)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/bus/">Bus services</a></nav><h1>Bus {esc(no)} route, first and last bus</h1>'
+                         f'<p class="lead">{esc(lead)}</p>{ways}<a class="cta" href="{STORE}">Live arrival times for bus {esc(no)} in the app</a><div class="ways2">{"".join(sections)}</div>'
+                         + (f'<h2>Bus routes with the same stops</h2><ul class="chips">{alike}</ul>' if alike else "") + f'<p class="fine">Planned times from LTA DataMall, as of {taken}.</p>{app_card()}</main>\n')
         write(f"/bus/{no}/", page + foot())
 
     chips = "".join(f'<li><a href="/bus/{s}/" title="{esc(labels[s])}">{s}</a></li>' for s in services)
@@ -194,9 +204,9 @@ def build(snapshot, world):
             if valid(r["WD_FirstBus"]) and valid(r["WD_LastBus"]):
                 first.append((night(r["WD_FirstBus"]), no, r["WD_FirstBus"]))
                 last.append((night(r["WD_LastBus"]), no, r["WD_LastBus"]))
-            rows.append(f'<tr role="row"><th role="rowheader"><a href="/bus/{no}/">{no}</a> <span>{esc(ends(no, d)[1])}</span></th>{cells}</tr>')
+            rows.append(f'<tr role="row"><th role="rowheader">{plate(no, run_by)} <span>{esc(ends(no, d)[1])}</span></th>{cells}</tr>')
         gone = ending[code] - {k[0] for k in here[code]}
-        rows += [f'<tr role="row" class="end"><th role="rowheader"><a href="/bus/{no}/">{no}</a> <span>Ends here</span></th><td role="cell" colspan="3"></td></tr>' for no in sorted(gone, key=order)]
+        rows += [f'<tr role="row" class="end"><th role="rowheader">{plate(no, run_by)} <span>Ends here</span></th><td role="cell" colspan="3"></td></tr>' for no in sorted(gone, key=order)]
         n = len(s["services"])
         calls = f"buses {spoken(s['services'])}" if n > 1 else f"bus {s['services'][0]}"
         lead = f"Bus stop {code}, {s['name']} on {full(s['road'])}, is served by {calls}."
@@ -231,16 +241,16 @@ def build(snapshot, world):
                     "address": {"@type": "PostalAddress", "streetAddress": full(s["road"]), "addressLocality": "Singapore", "addressCountry": "SG"},
                     "geo": {"@type": "GeoCoordinates", "latitude": round(s["at"][0], 6), "longitude": round(s["at"][1], 6)}})
         page = head(title, about, f"/stop/{code}/", place + breadcrumb(("Bus stops", "/stop/"), (s["name"], f"/stop/{code}/")), app=f"stop?code={code}")
-        page += top() + (f'<main id="main" class="shell dir"><nav class="crumbs" aria-label="Breadcrumb"><a href="/stop/">Bus stops</a></nav><h1>{esc(heading)}</h1>'
+        page += top() + (f'<main id="main" class="shell dir">{find_box(quick=False)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/stop/">Bus stops</a></nav><h1>{esc(heading)}</h1>'
                          f'<p class="lead">{esc(lead)}</p><a class="cta" href="{STORE}">Live arrival times at this stop in the app</a>'
-                         f'<h2>Buses at this stop, first and last bus</h2><table class="days" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Bus</th>{"".join(f"<th role=columnheader>{label}</th>" for _, label in DAYS)}</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table>'
+                         f'<h2>Buses at this stop, first and last bus</h2><table class="days" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Bus</th>{"".join(f"<th role=columnheader>{label}</th>" for _, label in DAYS)}</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table><p class="fine">Planned times. Live arrivals are in the free app.</p>'
                          + (f'<h2>Nearest MRT and LRT stations</h2><ul class="nearby">{rail}</ul>' if rail else "") + (f'<h2>Bus stops nearby</h2><ul class="nearby">{close}</ul>' if close else "")
-                         + f'<p class="fine">Distances are in a straight line. Times are the planned first and last bus at this stop, from LTA DataMall, as of {taken}.</p></main>\n')
+                         + f'<p class="fine">Distances are in a straight line. Times are the planned first and last bus at this stop, from LTA DataMall, as of {taken}.</p>{app_card()}</main>\n')
         write(f"/stop/{code}/", page + foot())
 
     items = "".join(f'<section><h2><a href="/stop/{code}/">{esc(label)}</a></h2><p class="meta">Bus stop {code} on {esc(full(stops[code]["road"]))}. '
                     + (f'Nearest station: <a href="/mrt/{stops[code]["trains"][0][2]["slug"]}/">{esc(stops[code]["trains"][0][2]["name"])} {stops[code]["trains"][0][2]["kind"]}</a>, {near(stops[code]["trains"][0][0])} away.' if stops[code]["trains"] else "")
-                    + '</p><p class="svc">' + " ".join(f'<a href="/bus/{n}/">{n}</a>' for n in stops[code]["services"]) + "</p></section>" for code, label in sorted(interchanges.items(), key=lambda v: v[1]))
+                    + '</p><p class="svc">' + " ".join(plate(n, run_by) for n in stops[code]["services"]) + "</p></section>" for code, label in sorted(interchanges.items(), key=lambda v: v[1]))
     page = head("Bus Interchanges in Singapore: All Buses and Nearest MRT", f"{len(interchanges)} bus interchanges in Singapore with their stop numbers, every bus that calls there, first and last bus, and the nearest MRT station.", "/bus/interchanges/",
                 breadcrumb(("Bus services", "/bus/"), ("Bus interchanges", "/bus/interchanges/")))
     page += top() + f'<main id="main" class="shell dir"><nav class="crumbs" aria-label="Breadcrumb"><a href="/bus/">Bus services</a></nav><h1>Bus interchanges in Singapore</h1><p class="lead">{len(interchanges)} bus interchanges with every bus that calls there. Open one to see its first and last buses.</p>{items}</main>\n'
@@ -253,6 +263,6 @@ def build(snapshot, world):
     write("/stop/", page + foot())
 
     index = {"m": [[t["slug"], t["name"], " ".join(t["codes"])] for t in stations],
-             "b": [[no, labels[no]] for no in services], "s": [[c, s["name"], s["road"]] for c, s in stops.items()]}
+             "b": [[no, labels[no], run_by[no]] for no in services], "s": [[c, s["name"], s["road"]] for c, s in stops.items()]}
     (ROOT / "data/find.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     return stops
