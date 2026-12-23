@@ -47,8 +47,19 @@ def have(name, widths):
     return tuple(w for w in widths if (ROOT / f"{ART.lstrip('/')}/{name}-{w}.webp").exists())
 
 
-def pic(name, alt, widths, sizes, lazy=True, theme=False, cls="", eager=False):
-    """AVIF for both themes with a WebP fallback, and the real size so nothing shifts."""
+def fresh(name):
+    """True once this picture came through drop_pictures.py from the final app."""
+    known = ROOT / "tools/pictures.json"
+    return known.exists() and name in json.loads(known.read_text())
+
+
+def paired(name, widths):
+    return bool(have(f"{name}-dark", widths))
+
+
+def pic(name, alt, widths, sizes, lazy=True, theme=None, cls="", eager=False):
+    """AVIF for both themes with a WebP fallback, and the real size so nothing shifts. Without a dark file one picture serves both."""
+    theme = paired(name, widths) if theme is None else theme
     light = f"{name}-light" if theme else name
     sets = lambda n, ext: ", ".join(f"{ART}/{n}-{w}.{ext} {w}w" for w in have(n, widths))
     sources = f'<source type="image/avif" media="(prefers-color-scheme: dark)" srcset="{sets(name + "-dark", "avif")}" sizes="{sizes}">' if theme else ""

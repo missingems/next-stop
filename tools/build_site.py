@@ -16,7 +16,7 @@ import sys
 import directory
 import mrt
 from chapters import CHAPTERS
-from shell import ART, CUT, LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, have, head, ld, pic, prefix, shorter, top, write
+from shell import ART, CUT,  LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, fresh, have, head, ld, pic, prefix, shorter, top, write
 
 DEVICE_NOTE = "iOS, iPadOS, watchOS"
 PRICES = [("Free", "0"), ("Aura", "9.98"), ("Pro monthly", "2.98"), ("Pro yearly", "29.98")]
@@ -109,15 +109,16 @@ def home(lang, first="app"):
     def phone(key, alt="", lazy=True, sizes="(max-width: 700px) 62vw, 320px", cls="", eager=False):
         return pic(f"phone-{key}", alt, (360, 720), sizes, lazy=lazy, theme=True, cls=cls, eager=eager)
 
+    alt = lambda key: T(f"alt_{key}{'_new' if fresh(f'phone-{key}') else ''}", lang)
     ways = "".join(
-        f'<li><div class="crop">{(pic("phone-plan", T("alt_plan", lang), (360, 720), "(max-width: 700px) 80vw, 330px") if key == "plan" else phone(key, T("alt_" + key, lang), sizes="(max-width: 700px) 80vw, 330px"))}</div><h3>{t(f"plan_{n}h")}</h3><p>{t(f"plan_{n}p")}</p></li>'
+        f'<li><div class="crop">{(pic("phone-plan", alt("plan"), (360, 720), "(max-width: 700px) 80vw, 330px") if key == "plan" else phone(key, alt(key), sizes="(max-width: 700px) 80vw, 330px"))}</div><h3>{t(f"plan_{n}h")}</h3><p>{t(f"plan_{n}p")}</p></li>'
         for n, key in ((1, "plan"), (2, "walk"), (3, "ride")))
     moments = "".join(
         f'<li><h3>{t(f"now_{n}")}</h3><div class="lock"><span class="time" aria-hidden="true">{clock}</span>'
         f'{pic("live-" + key, T(f"alt_live_{n}", lang), (360, 720), "(max-width: 860px) 84vw, 320px")}</div></li>'
         for n, key, clock in ((1, "far", "9:41"), (2, "near", "9:46"), (3, "here", "9:49")))
     slices = "".join(
-        f'<li>{pic("style-" + s, T("style_alt", lang).replace("{style}", T("s_" + s, lang)), (304, 303, 206, 205, 200), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
+        f'<li>{pic("style-" + s, T("style_alt", lang).replace("{style}", T("s_" + s, lang)), (304, 303, 206, 205, 200, 608), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
         for s in ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin"))
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in answers(lang))
     faq_ld = ld({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": T("lang", lang), "mainEntity": [
@@ -128,6 +129,7 @@ def home(lang, first="app"):
     page = head(T("title", lang), T("description", lang), f"{base}/",
                 old + alternates("/") + app_ld() + faq_ld + (site_ld if lang == "en" else ""), lang=lang)
     page += top(lang=lang)
+    last = pic("last-train", T("last_alt", lang), (480, 718, 960), "(max-width: 700px) 92vw, 480px") if fresh("last-train") else ""
     # Until the show the fireworks come right after the first section, afterwards further down.
     soon = datetime.date.today() < datetime.date(2027, 1, 1)
     fire = f"""<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p><p class="more" data-until="2027-01-02"><a href="/mrt/last-train/new-years-eve/">{t("fire_last")}</a></p></div>
@@ -140,8 +142,8 @@ def home(lang, first="app"):
 <section class="ways" id="planner"><div class="shell"><h2>{t("plan_h")}</h2><p class="lede">{t("plan_p")}</p>
 <ul>{ways}</ul></div></section>
 
-<section class="last"><div class="shell"><div><h2>{t("last_h")}</h2><p class="lede">{t("last_p")}</p><p class="more"><a href="/mrt/last-train/">{t("last_a")}</a></p></div>
-{pic("last-train", T("last_alt", lang), (718,), "(max-width: 700px) 92vw, 480px", theme=False)}</div></section>
+<section class="last{'' if last else ' plain-last'}"><div class="shell"><div><h2>{t("last_h")}</h2><p class="lede">{t("last_p")}</p><p class="more"><a href="/mrt/last-train/">{t("last_a")}</a></p></div>
+{last}</div></section>
 
 <section class="live night" id="live"><div class="shell"><h2>{t("live_h")}</h2><p class="lede">{t("live_p")}</p></div>
 <ol class="moments shell">{moments}</ol>
@@ -149,8 +151,8 @@ def home(lang, first="app"):
 
 <section class="styles" id="styles"><div class="shell"><h2>{t("style_h")}</h2><p class="lede">{t("style_p")}</p>
 <ul class="slices">{slices}</ul>
-<ul class="pair"><li>{pic("watercolour-quay", T("new_w", lang), (560, 1118), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_w")}</p></li>
-<li>{pic("dreamland-bay", T("new_d", lang), (560, 1135), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_d")}</p></li></ul></div></section>
+<ul class="pair"><li>{pic("watercolour-quay", T("new_w", lang), (560, 1118, 1120), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_w")}</p></li>
+<li>{pic("dreamland-bay", T("new_d", lang), (560, 1135, 1120), "(max-width: 700px) 92vw, 550px", theme=False)}<p>{t("new_d")}</p></li></ul></div></section>
 
 {"" if soon else fire}
 
@@ -162,8 +164,8 @@ def home(lang, first="app"):
 
 <section class="more-section"><div class="shell"><h2>{t("more_h")}</h2>
 <ul class="bento">
-<li class="tall"><h3>{t("off_h")}</h3><p>{t("off_p")}</p><div class="sheet">{pic("sheet-offline", "", (330, 660), "330px", theme=False)}</div></li>
-<li class="tall"><h3>{t("fav_h")}</h3><p>{t("fav_p")}</p><div class="sheet">{pic("sheet-saved", "", (330, 634, 660), "330px", theme=True)}</div></li>
+<li class="tall"><h3>{t("off_h")}</h3><p>{t("off_p")}</p><div class="sheet">{pic("sheet-offline", "", (330, 660), "330px")}</div></li>
+<li class="tall"><h3>{t("fav_h")}</h3><p>{t("fav_p")}</p><div class="sheet">{pic("sheet-saved", "", (330, 634, 660), "330px")}</div></li>
 <li class="tall"><h3>{t("watch_h")}</h3><p>{t("watch_p")}</p><div class="peek watch"><img src="/images/screens/watch/02-bus-200.webp" srcset="/images/screens/watch/02-bus-200.webp 1x, /images/screens/watch/02-bus-400.webp 2x" width="200" height="314" alt="" loading="lazy" decoding="async"></div></li>
 </ul>
 <ul class="also"><li><h3>{t("direct_h")}</h3><p>{t("direct_p")}</p></li><li><h3>{t("card_h")}</h3><p>{t("card_p")}</p></li></ul><p class="more"><a href="/how/">{t("guides")}</a></p></div></section>
@@ -211,13 +213,20 @@ def manual_pages():
         items = "".join(f'<li><a href="/how/{c["slug"]}/"{" aria-current=page" if c["slug"] == current else ""}>{esc(c["title"])}</a></li>' for c in CHAPTERS)
         return f'<nav class="toc" aria-label="Chapters"><ol>{items}</ol></nav>'
 
-    index = "".join(f'<li><a href="/how/{c["slug"]}/">{manual_picture(c["steps"][-1][0], "", c.get("watch"), 44)}{esc(c["title"])}</a></li>' for c in CHAPTERS)
+    def thumb(slug):
+        a = lambda theme: f"/images/manual/thumb/{slug}-{theme}-88.avif 88w, /images/manual/thumb/{slug}-{theme}-132.avif 132w"
+        return (f'<picture><source type="image/avif" media="(prefers-color-scheme: dark)" srcset="{a("dark")}" sizes="56px"><source type="image/avif" srcset="{a("light")}" sizes="56px">'
+                f'<img src="/images/manual/thumb/{slug}-light-88.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></picture>')
+
+    index = "".join(f'<li><a href="/how/{c["slug"]}/">{thumb(c["slug"])}{esc(c["title"])}</a></li>' for c in CHAPTERS)
     page = head("How to Use Next Stop, the Singapore Bus and MRT App",
                 "Short guides with pictures: check bus arrival times, plan a trip by bus and MRT, set an alight alert, see MRT times and check your card balance.", "/how/")
     page += top("how") + f'<main id="main" class="shell manual">{toc("")}<div class="chapter"><h1>How to use Next Stop</h1><p class="intro">Short guides for bus times, trips, alerts, MRT times and the map, with a picture for every step.</p><ul class="flows">{index}</ul></div></main>\n'
     write("/how/", page + foot())
     for i, c in enumerate(CHAPTERS):
         steps = "".join(f"<li>{manual_picture(n, text, c.get('watch'), 240)}<p>{esc(text)}</p></li>" for n, text in c["steps"])
+        there = [(n, text) for n, text in c.get("gallery", []) if (ROOT / f"images/manual/light/{n}-240.webp").exists()]
+        gallery = ('<ul class="steps gallery">' + "".join(f"<li>{manual_picture(n, f'The map in {text}', False, 240)}<p>{esc(text)}</p></li>" for n, text in there) + "</ul>") if there else ""
         prev = CHAPTERS[i - 1] if i else None
         nxt = CHAPTERS[i + 1] if i + 1 < len(CHAPTERS) else None
         nav = '<nav class="nextprev" aria-label="Chapter">' + (
@@ -226,7 +235,7 @@ def manual_pages():
         pro = '<a class="pro" href="/plans/">Try it free for a month</a>' if c.get("pro") else ""
         page = head(f"{c['seo']} – Next Stop", shorter(c["intro"] + " " + " ".join(text for _, text in c["steps"]), c["intro"] + " A short guide with a picture for every step."), f"/how/{c['slug']}/",
                     breadcrumb(("Guides", "/how/"), (c["title"], f"/how/{c['slug']}/")))
-        page += top("how") + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1><p class="intro">{esc(c["intro"])}</p>{pro}<ol class="steps">{steps}</ol>{nav}</article></main>\n'
+        page += top("how") + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1><p class="intro">{esc(c["intro"])}</p>{pro}<ol class="steps">{steps}</ol>{gallery}{nav}</article></main>\n'
         write(f"/how/{c['slug']}/", page + foot())
 
 
@@ -252,13 +261,14 @@ def planner_page():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PLANNER_FAQ]})
     steps = "".join(f"<li>{manual_picture(n, text, False, 240)}<p>{esc(text)}</p></li>"
                     for n, text in next(c for c in CHAPTERS if c["slug"] == "plan-a-trip")["steps"])
+    pad = ('<h2>Trip planner on iPad</h2><p class="intro">On iPad, the card stands beside the map.</p>' + pic("ipad-ride", "On bus 7 to Bugis on iPad, with the card beside the map", (740, 1480), "(max-width: 1160px) 92vw, 1120px", cls="pad")) if fresh("ipad-ride") else ""
     page = head("Singapore Trip Planner by Bus, MRT and LRT – Next Stop",
                 "Plan a trip in Singapore by bus, MRT and LRT from door to door, with the walk, the MRT entrance, the fare, the arrival time and the last train. Free.",
                 "/trip-planner/", faq_ld + breadcrumb(("Trip planner", "/trip-planner/")))
     page += top() + f"""<main id="main" class="shell planner-page"><h1>Singapore trip planner for bus and MRT</h1>
 <p class="intro">Next Stop plans a trip in Singapore by bus, MRT and LRT from door to door. It shows the walk, the fare and the arrival time, then guides you step by step. It is free.</p>
 <a class="cta" href="{STORE}">Get Next Stop free</a>
-<h2>How to plan a trip</h2><ol class="steps">{steps}</ol>
+<h2>How to plan a trip</h2><ol class="steps">{steps}</ol>{pad}
 <section class="faq"><h2>Common questions</h2><div>{faq}</div></section>
 <h2>Bus routes, stops and MRT stations</h2><p class="intro">See all <a href="/bus/">Singapore bus routes</a>, find a <a href="/stop/">bus stop</a>, open the <a href="/mrt/">Singapore MRT map</a> or check the <a href="/mrt/last-train/">last MRT train times</a>.</p></main>
 """

@@ -204,10 +204,10 @@
   "ta": "ஒவ்வொரு நிலையத்தின் கடைசி MRT நேரம்"
  },
  "last_alt": {
-  "en": "Trip from City Hall to Jurong East with the note: last train leaves 2:15 AM",
-  "zh": "从政府大厦到裕廊东的行程，提示末班车凌晨 2:15 开出",
-  "ms": "Perjalanan dari City Hall ke Jurong East dengan nota: tren terakhir bertolak 2:15 pagi",
-  "ta": "நகர மண்டபத்திலிருந்து ஜூரோங் கிழக்கு வரை, கடைசி ரயில் அதிகாலை 2:15 என்ற குறிப்புடன்"
+  "en": "Trip from Raffles Place to Bugis with the note: last train leaves 12:08 AM",
+  "zh": "从莱佛士坊到武吉士的行程，提示末班车凌晨 12:08 开出",
+  "ms": "Perjalanan dari Raffles Place ke Bugis dengan nota: tren terakhir bertolak 12:08 pagi",
+  "ta": "ராஃபிள்ஸ் பிளேஸிலிருந்து பூகிஸ் வரை, கடைசி ரயில் இரவு 12:08 என்ற குறிப்புடன்"
  },
  "live_a": {
   "en": "How alight alerts work",
@@ -918,5 +918,23 @@
   "zh": "同一条街的{style}样式",
   "ms": "Jalan yang sama dalam gaya {style}",
   "ta": "{style} பாணியில் அதே சாலை"
+ },
+ "alt_plan_new": {
+  "en": "Plan a trip from Orchard to Bugis: bus 7 with its next three times, and the way by MRT",
+  "zh": "规划从乌节到武吉士的行程：7 号巴士接下来三班的时间，以及地铁走法",
+  "ms": "Rancang perjalanan dari Orchard ke Bugis: bas 7 dengan tiga waktu seterusnya, dan laluan dengan MRT",
+  "ta": "ஆர்ச்சர்டிலிருந்து பூகிஸ் வரை பயணத் திட்டம்: பேருந்து 7-இன் அடுத்த மூன்று நேரங்கள், MRT வழியும்"
+ },
+ "alt_walk_new": {
+  "en": "Walk to Orchard MRT, with the entrance number and the direction of the train on the card",
+  "zh": "步行到乌节地铁站，卡片上有出入口号码和列车方向",
+  "ms": "Jalan kaki ke Orchard MRT, dengan nombor pintu masuk dan arah tren pada kad",
+  "ta": "ஆர்ச்சர்ட் MRT வரை நடை, அட்டையில் நுழைவாயில் எண்ணும் ரயில் திசையும்"
+ },
+ "alt_ride_new": {
+  "en": "On bus 7 to Bugis with 2 stops left, the bus in 3D on the map",
+  "zh": "乘 7 号巴士前往武吉士，还剩 2 站，地图上是 3D 巴士",
+  "ms": "Di dalam bas 7 ke Bugis, tinggal 2 perhentian, bas dalam 3D pada peta",
+  "ta": "பூகிஸ் நோக்கி பேருந்து 7-இல், இன்னும் 2 நிறுத்தங்கள், வரைபடத்தில் 3D பேருந்து"
  }
 }
