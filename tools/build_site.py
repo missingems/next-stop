@@ -16,7 +16,7 @@ import sys
 import directory
 import mrt
 from chapters import CHAPTERS
-from shell import ART, LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, have, head, ld, pic, prefix, top, write
+from shell import ART, CUT, LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, have, head, ld, pic, prefix, shorter, top, write
 
 DEVICE_NOTE = "iOS, iPadOS, watchOS"
 PRICES = [("Free", "0"), ("Aura", "9.98"), ("Pro monthly", "2.98"), ("Pro yearly", "29.98")]
@@ -87,6 +87,21 @@ def look_up(lang):
             + column(t("foot_stops"), stop, f'<a href="/stop/">{t("look_stops")}</a>') + "</div></div></section>")
 
 
+def answers(lang):
+    """The home questions, with the last trains from City Hall filled in from the timetable."""
+    city = json.loads((ROOT / "tools/facts.json").read_text())["city"]
+
+    def say(seconds):
+        h, m = int(seconds) // 3600 % 24, int(seconds) // 60 % 60
+        return {"en": f"{h % 12 or 12}:{m:02d}{'am' if h < 12 else 'pm'}", "zh": f"{h:02d}:{m:02d}", "ms": f"{h:02d}:{m:02d}", "ta": f"இரவு {h % 12 or 12}:{m:02d}"}[lang]
+
+    names = {"en": 1, "ms": 1, "zh": 2, "ta": 3}[lang]
+    join = {"en": " and ", "ms": " dan ", "zh": "和", "ta": ", "}[lang]
+    way = {"en": "{t} to {n}", "ms": "{t} ke {n}", "zh": "{t} 往{n}", "ta": "{n} {t}"}[lang]
+    trains = {"zh": "，"}.get(lang, ", ").join(way.format(t=say(row[0]), n=join.join(row[names])) for row in city)
+    return [(q, a.replace("{from}", say(city[0][0])).replace("{until}", say(city[-1][0])).replace("{trains}", trains)) for q, a in T("faq", lang)]
+
+
 def home(lang, first="app"):
     t = lambda key: esc(T(key, lang))
     base = prefix(lang)
@@ -104,9 +119,9 @@ def home(lang, first="app"):
     slices = "".join(
         f'<li>{pic("style-" + s, "", (304, 303, 206, 205, 200), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
         for s in ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin"))
-    faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in T("faq", lang))
+    faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in answers(lang))
     faq_ld = ld({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": T("lang", lang), "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in T("faq", lang)]})
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in answers(lang)]})
     site_ld = ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Next Stop", "alternateName": ["Next Stop SG", "nextstopsg"], "url": f"{SITE}/"})
     old = ('<script>if (/[?&](stop|area|style)=/.test(location.search)) location.replace("/demo.html" + location.search + location.hash);</script>\n'
            if lang == "en" else "")
@@ -115,7 +130,7 @@ def home(lang, first="app"):
     page += top(lang=lang)
     # Until the show the fireworks come right after the first section, afterwards further down.
     soon = datetime.date.today() < datetime.date(2027, 1, 1)
-    fire = f"""<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p></div>
+    fire = f"""<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p><p class="more" data-until="2027-01-02"><a href="/mrt/last-train/new-years-eve/">{t("fire_last")}</a></p></div>
 <div class="show"><video muted loop playsinline preload="none" width="1280" height="720" poster="/images/v340/fireworks-1280.webp" aria-label="{t("fire_alt")}" data-src="/images/v340/fireworks.mp4"></video>
 <button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>"""
     page += f"""<main id="main" class="home">
@@ -209,7 +224,7 @@ def manual_pages():
             f'<a href="/how/{prev["slug"]}/">Previous<b>{esc(prev["title"])}</b></a>' if prev else "<span></span>") + (
             f'<a class="end" href="/how/{nxt["slug"]}/">Next<b>{esc(nxt["title"])}</b></a>' if nxt else "<span></span>") + "</nav>"
         pro = '<a class="pro" href="/plans/">Try it free for a month</a>' if c.get("pro") else ""
-        page = head(f"{c['seo']} – Next Stop", c["intro"] + " " + " ".join(text for _, text in c["steps"]), f"/how/{c['slug']}/",
+        page = head(f"{c['seo']} – Next Stop", shorter(c["intro"] + " " + " ".join(text for _, text in c["steps"]), c["intro"] + " A short guide with a picture for every step."), f"/how/{c['slug']}/",
                     breadcrumb(("Guides", "/how/"), (c["title"], f"/how/{c['slug']}/")))
         page += top("how") + f'<main id="main" class="shell manual">{toc(c["slug"])}<article class="chapter"><h1>{esc(c["title"])}</h1><p class="intro">{esc(c["intro"])}</p>{pro}<ol class="steps">{steps}</ol>{nav}</article></main>\n'
         write(f"/how/{c['slug']}/", page + foot())
@@ -332,7 +347,8 @@ def main(argv):
     blog = ["/blog/"] + inside("blog")
     pages = [f"{prefix(lang)}{path}" for path in ("/", "/plans/") for lang in LANGS]
     pages += ["/trip-planner/", "/how/"] + [f"/how/{c['slug']}/" for c in CHAPTERS] + blog + ["/support/", "/privacy.html"]
-    sitemaps({"pages": pages, "mrt": ["/mrt/"] + inside("mrt"), "bus": ["/bus/"] + inside("bus"), "stops": ["/stop/"] + inside("stop")})
+    sitemaps({"pages": pages, "mrt": ["/mrt/"] + inside("mrt") + ["/mrt/last-train/new-years-eve/"], "bus": ["/bus/"] + inside("bus"), "stops": ["/stop/"] + inside("stop")})
+    print("descriptions cut:", len(CUT), CUT[:5])
     print({"pages": len(pages), "bus": len(inside("bus")), "stops": len(inside("stop")), "mrt": len(inside("mrt"))})
 
 

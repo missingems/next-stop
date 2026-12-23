@@ -610,6 +610,10 @@
  "faq": {
   "en": [
    [
+    "How do I check SG bus timing?",
+    "Open Next Stop. The stops around you are listed with the next buses, how full they are and where each bus is now. Or search the five-digit number on the pole."
+   ],
+   [
     "Is Next Stop free?",
     "Yes. Live bus arrivals, MRT and LRT times, the trip planner with step-by-step guidance, the map, search, favourites, widgets, card balance and the Apple Watch app are free. Aura (S$9.98, one time) adds map styles, app icons and live weather. Pro (S$2.98 a month or S$29.98 a year) adds all of that plus alight alerts, arrival alerts, Live Activities, train service alerts and Siri Shortcuts. New Pro subscribers get the first month free."
    ],
@@ -623,7 +627,7 @@
    ],
    [
     "When is the last MRT train?",
-    "It depends on the station and the direction. The planner warns you when the last bus or train is close, and the last train page on this site lists every station."
+    "On weekdays the last trains to the end of the line leave City Hall between {from} and {until}: {trains}. The last train page lists every station, and late at night the trip planner shows the last bus or train."
    ],
    [
     "Can it tell me when to alight?",
@@ -640,6 +644,10 @@
   ],
   "zh": [
    [
+    "怎么查新加坡巴士几时到？",
+    "打开 Next Stop，附近的巴士站会列出接下来的巴士、车上有多满，以及每辆巴士现在在哪里。也可以搜索站牌上的五位数号码。"
+   ],
+   [
     "Next Stop 免费吗？",
     "免费。巴士实时到站、地铁和轻轨时间、行程规划和逐步指引、地图、搜索、收藏、小组件、卡内余额和 Apple Watch 应用都免费。Aura（一次性 S$9.98）加上地图样式、App 图标和实时天气。Pro（每月 S$2.98 或每年 S$29.98）包含以上全部，还有下车提醒、到站提醒、实时活动、地铁运营通知和 Siri 快捷指令。Pro 新订阅者首月免费。"
    ],
@@ -653,7 +661,7 @@
    ],
    [
     "地铁末班车是几点？",
-    "要看车站和方向。快到末班车时，行程规划会提醒你；本网站也列出了每个车站的末班车时间。"
+    "平日，从政府大厦开往终点站的末班车在 {from} 到 {until} 之间：{trains}。末班车页面列出每个车站，夜深时行程规划也会显示末班巴士或列车。"
    ],
    [
     "它会提醒我下车吗？",
@@ -670,6 +678,10 @@
   ],
   "ms": [
    [
+    "Bagaimana saya menyemak masa bas SG?",
+    "Buka Next Stop. Perhentian berdekatan disenaraikan dengan bas seterusnya, betapa penuh bas itu dan di mana setiap bas sekarang. Atau cari nombor lima digit pada tiang perhentian."
+   ],
+   [
     "Adakah Next Stop percuma?",
     "Ya. Waktu bas langsung, masa MRT dan LRT, perancang perjalanan dengan panduan setiap langkah, peta, carian, kegemaran, widget, baki kad dan aplikasi Apple Watch semuanya percuma. Aura (S$9.98, sekali bayar) menambah gaya peta, ikon app dan cuaca langsung. Pro (S$2.98 sebulan atau S$29.98 setahun) merangkumi semua itu serta amaran turun, amaran ketibaan, Aktiviti Langsung, amaran perkhidmatan tren dan Pintasan Siri. Pelanggan baharu Pro mendapat bulan pertama percuma."
    ],
@@ -683,7 +695,7 @@
    ],
    [
     "Pukul berapa MRT terakhir?",
-    "Bergantung pada stesen dan arah. Perancang memberi amaran apabila bas atau tren terakhir sudah hampir, dan laman ini menyenaraikan setiap stesen."
+    "Pada hari biasa, tren terakhir ke hujung laluan bertolak dari City Hall antara {from} dan {until}: {trains}. Halaman tren terakhir menyenaraikan setiap stesen, dan pada lewat malam perancang perjalanan menunjukkan bas atau tren terakhir."
    ],
    [
     "Bolehkah ia memberitahu bila saya perlu turun?",
@@ -700,6 +712,10 @@
   ],
   "ta": [
    [
+    "சிங்கப்பூர் பேருந்து நேரத்தை எப்படிப் பார்ப்பது?",
+    "Next Stop-ஐத் திறங்கள். அருகிலுள்ள நிறுத்தங்களில் அடுத்த பேருந்துகள், அவற்றில் எவ்வளவு கூட்டம், ஒவ்வொரு பேருந்தும் இப்போது எங்கே என்று தெரியும். கம்பத்தில் உள்ள ஐந்து இலக்க எண்ணையும் தேடலாம்."
+   ],
+   [
     "Next Stop இலவசமா?",
     "ஆம். நேரலைப் பேருந்து வருகைகள், MRT, LRT நேரங்கள், ஒவ்வொரு படிக்கும் வழிகாட்டும் பயணத் திட்டம், வரைபடம், தேடல், பிடித்தவை, விட்ஜெட்கள், அட்டை இருப்பு, Apple Watch செயலி அனைத்தும் இலவசம். Aura (ஒருமுறை S$9.98) வரைபடப் பாணிகள், செயலி ஐகான்கள், நேரலை வானிலை ஆகியவற்றைச் சேர்க்கும். Pro (மாதம் S$2.98 அல்லது ஆண்டுக்கு S$29.98) அவற்றுடன் இறங்கும் அறிவிப்பு, வருகை அறிவிப்பு, நேரலைச் செயல்பாடு, ரயில் சேவை எச்சரிக்கை, Siri குறுக்குவழிகளையும் தரும். புதிய Pro சந்தாதாரர்களுக்கு முதல் மாதம் இலவசம்."
    ],
@@ -713,7 +729,7 @@
    ],
    [
     "கடைசி MRT ரயில் எப்போது?",
-    "நிலையத்தையும் திசையையும் பொறுத்தது. கடைசிப் பேருந்து அல்லது ரயில் நெருங்கும்போது பயணத் திட்டம் எச்சரிக்கும். ஒவ்வொரு நிலையத்தின் நேரமும் இந்த இணையதளத்தில் உள்ளது."
+    "வார நாட்களில், வழித்தடத்தின் இறுதிவரை செல்லும் கடைசி ரயில்கள் நகர மண்டபத்திலிருந்து {from} முதல் {until} வரை புறப்படும்: {trains}. மற்ற நிலையங்கள் கடைசி ரயில் பக்கத்தில் உள்ளன. இரவு நேரத்தில் பயணத் திட்டமும் கடைசிப் பேருந்து அல்லது ரயிலைக் காட்டும்."
    ],
    [
     "எப்போது இறங்க வேண்டும் என்று சொல்லுமா?",
@@ -890,5 +906,11 @@
   "zh": "（英文）",
   "ms": " (Inggeris)",
   "ta": " (ஆங்கிலம்)"
+ },
+ "fire_last": {
+  "en": "Last MRT trains on New Year's Eve",
+  "zh": "跨年夜地铁末班车时间",
+  "ms": "MRT terakhir pada malam Tahun Baharu",
+  "ta": "புத்தாண்டு முந்தைய இரவின் கடைசி MRT ரயில்கள்"
  }
 }

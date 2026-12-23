@@ -8,12 +8,20 @@ import math
 import pathlib
 import re
 
-from shell import SITE, STORE, breadcrumb, esc, find_box, foot, head, ld, top, write
+from shell import ROOT, SITE, STORE, breadcrumb, esc, find_box, foot, head, ld, shorter, top, write
 
 LINE_OF = {"NS": "NSL", "EW": "EWL", "CG": "EWL", "NE": "NEL", "CC": "CCL", "CE": "CCL", "DT": "DTL", "TE": "TEL",
            "BP": "BPL", "SW": "SKL", "SE": "SKL", "STC": "SKL", "PW": "PGL", "PE": "PGL", "PTC": "PGL"}
 DAYS = (("wd", "Mondays to Fridays", 20270104), ("sat", "Saturdays", 20270109), ("sun", "Sundays and public holidays", 20270110))
 FROM = "26 December 2026"
+EVE = ("eve", 20261231)
+BPL_NOTE = "The Bukit Panjang LRT may close earlier for renewal works. Check with LTA before a late trip."
+NOTICES = (("SMRT", "https://www.smrt.com.sg/news-publications/newsroom/service-announcements/last-bus-train-timings-extension-for-christmas-eve-and-new-year%E2%80%99s-eve-2026/"),
+           ("SBS Transit", "https://www.sbstransit.com.sg/news/changes-in-operational-hours-for-train-and-selected-bus-services-on-christmas-eve-and-new-years-eve-1"))
+NAMES = {"NSL": "North-South Line", "EWL": "East-West Line", "TEL": "Thomson-East Coast Line"}
+# Darker than the line itself, so the white code on it can be read.
+PLATE = {"EWL": "12843C", "BPL": "5F7261", "SKL": "5F7261", "PGL": "5F7261"}
+WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 LATE = {"until": 20270101, "text": "On New Year's Eve, 31 December 2026, trains run about two hours later than usual, except on the Changi Airport branch and the Bukit Panjang LRT."}
 
 
@@ -75,15 +83,17 @@ def load(path):
         one = by_name.setdefault(s["name"], {"name": s["name"], "slug": slug(s["name"]), "codes": [], "exits": {}, "at": (s["lat"], s["lon"]),
                                              "times": collections.defaultdict(dict), "links": set()})
         one["codes"] += [c for c in s["codes"] if c not in one["codes"]]
+        one.setdefault("zh", s.get("zh") or s["name"])
+        one.setdefault("ta", s.get("ta") or s["name"])
         for e in s["exits"]:
             one["exits"].setdefault(e["code"], (e["lat"], e["lon"]))
         index.append(one)
-    lines = {l["code"]: l for l in data["lines"]}
+    lines = {l["code"]: {**l, "name": NAMES.get(l["code"], l["name"]), "plate": PLATE.get(l["code"], l["color"])} for l in data["lines"]}
     for one in by_name.values():
         one["lines"] = list(dict.fromkeys(LINE_OF[letters(c)] for c in one["codes"]))
         one["kind"] = "MRT/LRT" if len({lines[l]["kind"] for l in one["lines"]}) > 1 else lines[one["lines"][0]]["kind"].upper()
     sides = {}
-    for day, _, date in DAYS:
+    for day, date in (*((d, n) for d, _, n in DAYS), EVE):
         weekday = datetime.date(date // 10000, date // 100 % 100, date % 100).weekday()
         active = {i for i, c in enumerate(data["calendar"])
                   if date in c["on"] or (c["days"][weekday] == "1" and c["start"] <= date <= c["end"] and date not in c["off"])}
@@ -134,7 +144,7 @@ def code_on(station, line):
 
 
 def badges(world, station):
-    return "".join(f'<span class="code" style="--line:#{world["lines"][LINE_OF[letters(c)]]["color"]}">{c}</span>' for c in station["codes"])
+    return "".join(f'<span class="code" style="--line:#{world["lines"][LINE_OF[letters(c)]]["plate"]}">{c}</span>' for c in station["codes"])
 
 
 def main_signs(station, line):
@@ -229,13 +239,17 @@ def svg_map(world):
     for s in order:
         x, y = point(s["at"])
         big = len(s["lines"]) > 1
-        dots.append(f'<a href="/mrt/{s["slug"]}/"><title>{esc(s["name"])} ({" ".join(s["codes"])})</title><circle cx="{x:.0f}" cy="{y:.0f}" r="{9 if big else 6}" stroke="{"var(--ink)" if big else "#" + L[s["lines"][0]]["color"]}"/></a>')
-    return (f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Map of Singapore\'s MRT and LRT lines where they really run"><g class="tracks">{"".join(tracks)}</g>'
+        dots.append(f'<a href="/mrt/{s["slug"]}/" tabindex="-1"><title>{esc(s["name"])} ({" ".join(s["codes"])})</title><circle cx="{x:.0f}" cy="{y:.0f}" r="{9 if big else 6}" stroke="{"var(--ink)" if big else "#" + L[s["lines"][0]]["color"]}"/></a>')
+    return (f'<svg viewBox="0 0 {width} {height}" aria-hidden="true"><g class="tracks">{"".join(tracks)}</g>'
             f'<g class="far">{names(22, 26, 9)}</g><g class="near">{names(10.5, 12.5, 6)}</g><g class="dots">{"".join(dots)}</g></svg>')
 
 
+def renewal(lines):
+    return f'<p class="fine">{BPL_NOTE}</p>' if "BPL" in lines else ""
+
+
 def note():
-    late = f'<p class="late" data-until="2027-01-02">{esc(LATE["text"])}</p>' if int(datetime.date.today().strftime("%Y%m%d")) <= LATE["until"] else ""
+    late = f'<p class="late" data-until="2027-01-02">{esc(LATE["text"])} <a href="/mrt/last-train/new-years-eve/">Last trains on New Year\'s Eve</a></p>' if int(datetime.date.today().strftime("%Y%m%d")) <= LATE["until"] else ""
     return (f'{late}<p class="fine">Planned times from the timetable published by the Land Transport Authority, for an ordinary week from {FROM}. '
             'Trains can run later on the eve of some public holidays. Check the platform screens for changes on the day.</p>')
 
@@ -264,7 +278,7 @@ def station_page(world, s, stops):
             more += "Earlier: " + ", ".join(f"{clock(t)}, ends at {n}" for t, n in early) + "."
         color = L[line]["color"]
         tables.append(f'<h2><span class="dot" style="--line:#{color}"></span>{esc(L[line]["name"])}, first and last train</h2><table class="days" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Towards</th>'
-                      + "".join(f'<th role="columnheader">{label}</th>' for _, label, _ in DAYS) + f'</tr></thead><tbody role="rowgroup">{body}</tbody></table>' + (f'<p class="fine">{esc(more.strip())}</p>' if more else ""))
+                      + "".join(f'<th role="columnheader">{label}</th>' for _, label, _ in DAYS) + f'</tr></thead><tbody role="rowgroup">{body}</tbody></table>' + (f'<p class="fine">{esc(more.strip())}</p>' if more else "") + renewal([line]))
     kind = s["kind"]
     names = " and the ".join([", the ".join(L[l]["name"] for l in s["lines"][:-1]), L[s["lines"][-1]]["name"]] if len(s["lines"]) > 1 else [L[s["lines"][0]]["name"]])
     lasts.sort(key=lambda v: v[0])
@@ -305,8 +319,10 @@ def station_page(world, s, stops):
     title = f'{s["name"]} {kind} ({"/".join(s["codes"])}): First and Last Train, Exits'
     if len(title) > 60:
         title = f'{s["name"]} {kind}: First and Last Train, Exits'
-    page = head(title, lead, f'/mrt/{s["slug"]}/',
-                place + breadcrumb(("MRT map", "/mrt/"), (s["name"], f'/mrt/{s["slug"]}/')))
+    tell = lambda way, most=9: f'Last {"trains" if len(shown) > 1 else "train"} from {s["name"]} {"MRT" if light else kind}{way}: ' + ", ".join(f"{n} {clock(t)}" for t, n, _ in shown[:most])
+    about = shorter(f"{tell(', Mon–Fri')}. First train {clock(first[0])}. Exits and bus stops nearby.", f"{tell(', Mon–Fri')}. First train {clock(first[0])}.", f"{tell(', Mon–Fri')}.", f"{tell('')}.", f"{tell('', 4)} and {len(shown) - 4} more.")
+    page = head(title, about, f'/mrt/{s["slug"]}/',
+                place + breadcrumb(("MRT map", "/mrt/"), (s["name"], f'/mrt/{s["slug"]}/')), app=f"train?station={s['codes'][0]}")
     page += top("mrt") + (f'<main id="main" class="shell dir"><nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/">MRT map</a></nav><h1>{esc(s["name"])} {kind} station, first and last train</h1>'
                           f'<p class="codes">{badges(world, s)}</p><p class="lead">{esc(lead)}</p><a class="cta" href="{STORE}">Next trains at {esc(s["name"])} in the app</a>'
                           f'{"".join(tables)}{note()}{buses}<h2>Next stations on the line</h2><ul class="chips">{nexts}</ul></main>\n')
@@ -318,14 +334,39 @@ def build(world, stops):
     on = {l: sorted((s for s in S.values() if l in s["lines"]), key=lambda s: number(code_on(s, l))) for l in L}
     for s in S.values():
         station_page(world, s, stops)
-    lists = "".join(f'<section><h2><span class="dot" style="--line:#{L[l]["color"]}"></span>{esc(L[l]["name"])}</h2><ol class="chips">'
+    lists = "".join(f'<section><h2><span class="dot" style="--line:#{L[l]["color"]}"></span>{esc(L[l]["name"])} stations</h2><ol class="chips">'
                     + "".join(f'<li><a href="/mrt/{s["slug"]}/"><small>{code_on(s, l)}</small> {esc(s["name"])}</a></li>' for s in on[l]) + "</ol></section>" for l in L)
-    page = head("Singapore MRT Map with All Lines and Stations",
-                f"Map of Singapore's MRT and LRT with all {len(S)} stations. Tap a station for its first and last trains, exits and the bus stops nearby.", "/mrt/",
+    heavy = [l for l in L if L[l]["kind"] == "mrt"]
+    light = [l for l in L if L[l]["kind"] == "lrt"]
+    in_mrt = {s["name"] for l in heavy for s in on[l]}
+    in_lrt = {s["name"] for l in light for s in on[l]}
+    month = datetime.date.today().strftime("%B %Y")
+    facts = (f"Singapore has {len(S)} MRT and LRT stations: {len(in_mrt)} on the MRT and {len(in_lrt)} on the LRT, {len(in_mrt & in_lrt)} of them on both. "
+             f"There are {WORDS[len(heavy)]} MRT lines and {WORDS[len(light)]} LRT systems, as of {month}.")
+    rows = ""
+    for l in L:
+        ends = [on[l][0], next(s for s in reversed(on[l]) if number(code_on(s, l))[0] == number(code_on(on[l][0], l))[0])] if l in heavy else [on[l][0]]
+        cells = []
+        for s in ends:
+            signs = main_signs(s, l)
+            days = [d["wd"] for _, d in signs.values()]
+            cells.append((s, clock(min(d[0] for d in days)), clock(max(d[1] for d in days))))
+        while len(cells) < 2:
+            cells.append(None)
+        rows += (f'<tr role="row"><th role="rowheader"><span class="dot" style="--line:#{L[l]["color"]}"></span> {esc(L[l]["name"])}<span>{len(on[l])} stations</span></th>'
+                 + "".join(f'<td role="cell" data-day="From {esc(c[0]["name"])}"><small class="wide-only">From <a href="/mrt/{c[0]["slug"]}/">{esc(c[0]["name"])}</a></small><span>{c[1]}</span> <b>{c[2]}</b></td>' if c else '<td role="cell" class="none"></td>' for c in cells) + "</tr>")
+    change = sorted((s for s in S.values() if len(s["lines"]) > 1), key=lambda s: s["name"])
+    changes = "".join(f'<li><a href="/mrt/{s["slug"]}/">{badges(world, s)} {esc(s["name"])}</a></li>' for s in change)
+    drawing = svg_map(world)
+    (ROOT / "tools/mrt-map.svg").write_text(drawing)
+    page = head("Singapore MRT Map with All Lines and Stations", shorter(f"{facts} Tap a station for first and last trains.", f"Singapore MRT and LRT map with all {len(S)} stations. Tap a station for its first and last trains, exits and bus stops."), "/mrt/",
                 breadcrumb(("MRT map", "/mrt/")))
-    page += top("mrt") + (f'<main id="main" class="shell dir wide"><h1>Singapore MRT map</h1><p class="lead">This map shows all {len(S)} MRT and LRT stations in Singapore. '
-                          'Tap a station for its first and last trains, exits and bus stops.</p><p class="more"><a href="/mrt/last-train/">Last MRT train times</a></p>'
-                          f'{find_box()}<div class="map-box"><div class="mrt-map" tabindex="0" role="region" aria-label="MRT map">{svg_map(world)}</div><button type="button" class="zoom" data-in="Zoom in" data-out="Zoom out">Zoom in</button></div><p class="fine">Contains information from the URA rail line layer and LTA train data, made available under the Singapore Open Data Licence. For the official diagram, see the Land Transport Authority.</p>'
+    page += top("mrt") + (f'<main id="main" class="shell dir wide"><h1>Singapore MRT map</h1><p class="lead">{facts} Tap a station for its first and last trains, exits and bus stops.</p><p class="more"><a href="/mrt/last-train/">Last MRT train times</a></p>'
+                          f'<div class="map-box"><button type="button" class="zoom" data-in="Zoom in" data-out="Zoom out">Zoom in</button><div class="mrt-map" tabindex="0" role="region" aria-label="MRT map. All stations are listed below.">{drawing}</div></div>'
+                          '<p class="fine">Contains information from the URA rail line layer and LTA train data, made available under the Singapore Open Data Licence. For the official diagram, see the Land Transport Authority.</p>'
+                          f'{find_box(quick=False)}<h2>MRT and LRT lines, first and last train on weekdays</h2><table class="days ends" role="table"><tbody role="rowgroup">{rows}</tbody></table>{renewal(L)}'
+                          f'<h2>Stations where you can change lines</h2><ul class="chips">{changes}</ul>'
+                          f'<h2>Save the MRT map</h2><figure class="save"><a href="/images/site/singapore-mrt-map.png"><img src="/images/site/singapore-mrt-map-700.webp" width="700" height="386" alt="Map of the Singapore MRT and LRT with all {len(S)} stations" loading="lazy" decoding="async"></a><figcaption><a href="/images/site/singapore-mrt-map.png" download>Save the MRT map (PNG)</a></figcaption></figure>'
                           f'<div class="lines">{lists}</div></main>\n')
     write("/mrt/", page + foot())
 
@@ -353,14 +394,70 @@ def build(world, stops):
         jumps.append(f'<li><a href="#{l.lower()}"><span class="dot" style="--line:#{L[l]["color"]}"></span>{esc(L[l]["name"])}</a></li>')
         parts.append(f'<section id="{l.lower()}"><h2><span class="dot" style="--line:#{L[l]["color"]}"></span>{esc(L[l]["name"])}, first and last train</h2><table class="lasts" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" rowspan="2">Station</th>'
                      + "".join(f'<th colspan="3" scope="colgroup">{"" if "oop" in m or "Service" in m else "To "}{esc(m)}</th>' for m in main.values()) + '</tr><tr role="row">'
-                     + '<th role="columnheader">First</th><th role="columnheader">Last, Mon–Fri</th><th role="columnheader">Last, Sun</th>' * len(main) + f'</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table></section>')
+                     + '<th role="columnheader">First</th><th role="columnheader">Last, Mon–Fri</th><th role="columnheader">Last, Sun</th>' * len(main) + f'</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table>{renewal([l])}</section>')
     city = S["City Hall"]
-    example = ", ".join(f"{clock(days['wd'][1])} towards {sign}" for l in ("NSL", "EWL") for sign, days in main_signs(city, l).values())
-    last_line = f"From City Hall on weekdays, the last MRT trains leave at {example}. Every station and direction has its own time, listed below."
+    found = sorted((days["wd"][1], sign) for l in ("NSL", "EWL") for sign, days in main_signs(city, l).values())
+    groups = {}
+    for t, sign in found:
+        groups.setdefault(clock(t), []).append(sign)
+    facts = {"city": [[int(t), [S[n]["name"] for n in names], [S[n]["zh"] for n in names], [S[n]["ta"] for n in names]] for t, names in ((t, [x for u, x in found if clock(u) == clock(t)]) for t in {clock(t): t for t, _ in found}.values())]}
+    (ROOT / "tools/facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=1))
+    last_line = (f"On weekdays the last trains to the end of the line leave City Hall between {clock(found[0][0])} and {clock(found[-1][0])}: "
+                 + ", ".join(f"{t} to {spoken(names)}" for t, names in groups.items()) + ". Every other station is in the table.")
     first_line = "Most lines start between 5am and 6am from the end stations on weekdays, and a little later on Sundays and public holidays."
-    page = head("Last MRT Train Times in Singapore, Every Station", f"{last_line} Also the first trains.", "/mrt/last-train/",
+    page = head("Last MRT Train Times in Singapore, Every Station", shorter(f"{last_line} First trains too.", last_line, "Last MRT and LRT trains at every Singapore station on weekdays and Sundays, line by line, with the first trains."), "/mrt/last-train/",
                 breadcrumb(("MRT map", "/mrt/"), ("Last MRT train times", "/mrt/last-train/")))
-    page += top("mrt") + (f'<main id="main" class="shell dir wide"><nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/">MRT map</a></nav><h1>Last MRT train times</h1><p class="lead">{esc(last_line)}</p>'
+    page += top("mrt") + (f'<main id="main" class="shell dir wide"><nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/">MRT map</a></nav><h1>Last MRT train times</h1><p class="lead">{esc(last_line)} Saturday times are on each station\'s page.</p>'
                           f'<h2 class="q">First MRT trains</h2><p class="lead">{esc(first_line)}</p><a class="cta" href="{STORE}">Get the trip planner with last train times</a>{note()}'
                           f'<ul class="chips jump">{"".join(jumps)}</ul>{"".join(parts)}<p class="fine">The times are for the last train that runs all the way. A few later trains may end earlier: see the station\'s page.</p></main>\n')
     write("/mrt/last-train/", page + foot())
+
+    eve_page(world, on)
+
+
+def eve_page(world, on):
+    """New Year's Eve: per direction the latest train of a destination that runs at least ten times that day."""
+    S, L = world["stations"], world["lines"]
+
+    def night(s, line):
+        best = {}
+        for (l, d, sign), days in s["times"].items():
+            if l == line and "eve" in days and days["eve"][2] >= 10 and days["eve"][1] > best.get(d, (0, ""))[0]:
+                best[d] = (days["eve"][1], sign)
+        for (l, d, sign), days in s["times"].items():
+            # A single extra train counts when it goes further than the usual one.
+            if l == line and "eve" in days and d in best and days["eve"][1] > best[d][0] and world["runs"][(l, d, best[d][1])][-1] in world["runs"][(l, d, sign)][:-1] and "lockwise" not in best[d][1]:
+                best[d] = (days["eve"][1], sign)
+        return best
+
+    parts, jumps = [], []
+    for l in L:
+        rows, ways = [], sorted({d for s in on[l] for d in night(s, l)})
+        for s in on[l]:
+            best, usual, cells = night(s, l), main_signs(s, l), ""
+            for d in ways:
+                if d not in best:
+                    cells += '<td role="cell" class="none">–</td>' * 2
+                    continue
+                t, sign = best[d]
+                way = towards(sign, s["name"])
+                normal = (f"{clock(usual[d][1]['wd'][1])}" + ("" if usual[d][0] == sign else f"<small>{esc(towards(usual[d][0], s['name']))}</small>")) if d in usual else "–"
+                cells += f'<td role="cell" data-day="{esc(way[0].upper() + way[1:])}"><b>{clock(t)}</b><small class="wide-only">{esc(way)}</small></td><td role="cell" data-day="Ordinary weekday">{normal}</td>'
+            rows.append(f'<tr role="row"><th role="rowheader"><a href="/mrt/{s["slug"]}/">{esc(s["name"])}</a></th>{cells}</tr>')
+        jumps.append(f'<li><a href="#{l.lower()}"><span class="dot" style="--line:#{L[l]["color"]}"></span>{esc(L[l]["name"])}</a></li>')
+        no = '<p class="fine">Not extended on New Year\'s Eve. ' + BPL_NOTE + "</p>" if l == "BPL" else '<p class="fine">Trains to and from Changi Airport are not extended.</p>' if l == "EWL" else ""
+        parts.append(f'<section id="{l.lower()}"><h2><span class="dot" style="--line:#{L[l]["color"]}"></span>{esc(L[l]["name"])}, 31 December 2026</h2>{no}<table class="lasts eve" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Station</th>'
+                     + '<th role="columnheader">New Year\'s Eve</th><th role="columnheader">Ordinary weekday</th>' * len(ways) + f'</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table></section>')
+    city = sorted((t, sign) for l in ("NSL", "EWL") for t, sign in night(S["City Hall"], l).values())
+    groups = {}
+    for t, sign in city:
+        groups.setdefault(clock(t), []).append(sign)
+    lead = "On 31 December 2026 the last trains leave City Hall at " + spoken(f"{t} to {spoken(names)}" for t, names in groups.items()) + ". Most lines run about two hours later than usual."
+    page = head("Last MRT Trains on New Year's Eve 2026, Every Station", shorter(lead, "Last MRT and LRT trains on 31 December 2026 at every station, beside the ordinary weekday times."), "/mrt/last-train/new-years-eve/",
+                breadcrumb(("MRT map", "/mrt/"), ("Last MRT train times", "/mrt/last-train/"), ("New Year's Eve 2026", "/mrt/last-train/new-years-eve/")))
+    notices = " and ".join(f'<a href="{u}">{n}</a>' for n, u in NOTICES)
+    page += top("mrt") + (f'<main id="main" class="shell dir wide"><nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/last-train/">Last MRT train times</a></nav><h1>Last MRT and LRT trains on New Year\'s Eve 2026</h1>'
+                          f'<p class="lead">{esc(lead)}</p><p class="lead">The Changi Airport branch and the Bukit Panjang LRT are not extended.</p><a class="cta" href="{STORE}">See the last train for your trip in the app</a>'
+                          f'<p class="fine">Planned times from LTA\'s train timetable, compared on 24 December 2026 with the notices of {notices}. Check the platform screens on the night.</p>'
+                          f'<p class="fine">The app also shows New Year fireworks over Marina Bay on the map, from 10:30pm to midnight.</p><ul class="chips jump">{"".join(jumps)}</ul>{"".join(parts)}</main>\n')
+    write("/mrt/last-train/new-years-eve/", page + foot())

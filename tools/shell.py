@@ -60,14 +60,25 @@ def pic(name, alt, widths, sizes, lazy=True, theme=False, cls="", eager=False):
             f'width="{w}" height="{h}" alt="{esc(alt)}"{load} decoding="async"></picture>')
 
 
+def shorter(*versions, limit=155):
+    """The first version that fits, so a description loses its least useful part instead of its end."""
+    return next((v for v in versions if len(v) <= limit), versions[-1])
+
+
 def clip(text, limit):
     if len(text) <= limit:
         return text
     return text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:·–- ") + "…"
 
 
-def head(title, description, path, extra="", lang="en"):
+CUT = []
+
+
+def head(title, description, path, extra="", lang="en", app=""):
+    if len(description) > 158:
+        CUT.append(path)
     description = clip(description, 158)
+    opens = f", app-argument=sg.com.missingems.SGBusTime://{app}" if app else ""
     locale = {"en": "en_SG", "zh": "zh_SG", "ms": "ms_SG", "ta": "ta_SG"}[lang]
     return f"""<!doctype html>
 <html lang="{T("lang", lang)}">
@@ -77,7 +88,7 @@ def head(title, description, path, extra="", lang="en"):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{SITE}{path}">
-<meta name="apple-itunes-app" content="app-id=1487419506">
+<meta name="apple-itunes-app" content="app-id=1487419506{opens}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">

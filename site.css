@@ -296,6 +296,7 @@ thead th { color: var(--muted); font-size: .85rem; white-space: nowrap; }
 tbody th { font-weight: 600; }
 td { white-space: nowrap; }
 .days b, .lasts b { font-weight: 650; }
+.late a { white-space: nowrap; }
 .days td span::after { content: " to"; color: var(--muted); }
 .days th > span { margin-left: 10px; font-weight: 400; color: var(--muted); }
 .plain td { white-space: normal; }
@@ -345,8 +346,12 @@ th a:hover, td a:hover, .stoplist a:hover { text-decoration: underline; text-und
 .zoomed .mrt-map circle { r: 5px; stroke-width: 2.4; }
 .zoomed .mrt-map text { font-size: 10.5px; stroke-width: 2.6; }
 .zoomed .mrt-map .b { font-size: 12.5px; }
-.map-box .zoom { position: absolute; right: 16px; bottom: 16px; appearance: none; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 .92rem/1 var(--font); padding: 13px 18px; cursor: pointer; box-shadow: 0 10px 24px -12px var(--shadow); }
+.map-box .zoom { position: absolute; z-index: 2; right: 16px; bottom: 16px; appearance: none; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 .92rem/1 var(--font); padding: 13px 18px; cursor: pointer; box-shadow: 0 10px 24px -12px var(--shadow); }
 .map-box .zoom:hover { background: var(--surface); }
+.save { margin: 0; max-width: 700px; }
+.save img { width: 100%; border-radius: 18px; border: 1px solid var(--rule); }
+.save figcaption { margin-top: 12px; font-weight: 600; color: var(--accent); }
+.ends th .dot { display: inline-block; margin-right: 6px; }
 .late { margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: var(--surface); font-weight: 600; max-width: 46em; }
 .jump { margin-top: 32px; }
 
@@ -463,6 +468,10 @@ th a:hover, td a:hover, .stoplist a:hover { text-decoration: underline; text-und
   .days .end td, .lasts .none { display: none; }
   .lasts td:nth-of-type(3n + 1) { grid-column: 1 / -1; margin-top: 6px; font-size: .92rem; color: var(--muted); }
   .lasts td:nth-of-type(3n + 1)::before { display: inline; margin-right: 6px; font-size: .92rem; color: var(--ink); content: attr(data-day) ", first"; }
+  .eve tr { grid-template-columns: 1.1fr 1fr; }
+  .eve td:nth-of-type(n) { grid-column: auto; margin: 4px 0 0; font-size: 1.02rem; color: var(--ink); }
+  .eve td:nth-of-type(n)::before { content: attr(data-day); display: block; margin: 0; font-size: .82rem; color: var(--muted); }
+  .eve .wide-only, .ends .wide-only { display: none; }
   .mrt-map svg { width: 1250px; }
   .zoomed .mrt-map svg { width: 2900px; }
 }
