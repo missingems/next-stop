@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Next Stop privacy policy: no accounts, no ads, no analytics and no tracking. How location, bus arrival data and Live Activities are handled.">
+<meta name="description" content="How Next Stop handles your location, search, alerts, crash reports and purchases. No ads.">
 <link rel="canonical" href="https://nextstopsg.app/privacy.html">
 <meta name="apple-itunes-app" content="app-id=1487419506">
 <title>Next Stop – Privacy Policy</title>
@@ -14,33 +14,54 @@
 </head>
 <body>
 <main>
-<header><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/icon.png" alt=""></picture><div><h1>Privacy Policy</h1><div class="muted">Next Stop · Updated 4 November 2026</div></div></header>
+<header><picture><source srcset="/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/icon.png" alt=""></picture><div><h1>Privacy Policy</h1><div class="muted">Next Stop · Updated 24 December 2026</div></div></header>
 
-<p>Next Stop is built to work without knowing who you are. There are no accounts, no ads, no analytics and no tracking.</p>
+<p>Next Stop works without an account of its own and shows no ads. This page says what stays on your device, what is sent, and to whom. Our own server runs at Google (Firebase) and Cloudflare.</p>
 
 <h2>Your location</h2>
-<p>With your permission, Next Stop uses your location on your device to find nearby bus stops and to place you on the map. Your location is never sent to us.</p>
+<p>With your permission, Next Stop uses your location on your device to find nearby bus stops, to place you on the map and to follow your trip. We never receive it. Apple receives it when Apple Maps works out a walk for you.</p>
 
-<h2>Bus arrival data</h2>
-<p>To show arrival times, the app requests data for the bus stops you view from the Land Transport Authority's DataMall service. These requests contain bus stop codes, not your location or identity.</p>
+<h2>Search and trip planning</h2>
+<p>Search first looks in a list on your device. If that is not enough, what you type goes to Apple Maps and to our search service, which asks OneMap, a service of the Singapore Land Authority. We keep the words for up to a day to answer faster, without anything about you. Trips by bus and train are worked out on your device. Apple Maps works out the walks, so Apple receives the start and end of each walk. Apple also provides street views and the small maps in widgets and alerts.</p>
 
-<h2>Maps, routes and weather</h2>
-<p>Map tiles come from OpenFreeMap, bus routes and stops are downloaded from our database, and weather for Next Stop Pro comes from Singapore's National Environment Agency through data.gov.sg. Like any website, these services see the network address of the request and, for map tiles, which part of the map you are viewing. None of these requests include your location or identity.</p>
+<h2>Bus and train times</h2>
+<p>The app asks the Land Transport Authority's DataMall service about the stops you view. For campus buses it asks NTU's shuttle service and NUS Bus, an independent community service. These requests contain the stop, not who you are.</p>
 
-<h2>Live Activities</h2>
-<p>When you follow a bus as a Live Activity with Next Stop Pro, the app sends our server the Live Activity's push token, the bus stop code, the service number and the time you started following it, so the server can keep the Lock Screen up to date. The app also sends your subscription's App Store transaction so the server can confirm Pro is active; it is checked and not stored. This data is deleted when the Live Activity ends and is never linked to your identity or shared with anyone.</p>
+<h2>Maps and weather</h2>
+<p>Map tiles come from OpenFreeMap. Bus routes, stops and news about the app come from our server. Weather comes from the National Environment Agency through data.gov.sg, for all of Singapore at once. Like any website, these services see the network address of the request, and OpenFreeMap sees which part of the map you view.</p>
 
-<h2>Favourites and settings</h2>
-<p>Your saved bus stops and preferences stay on your device and may sync between your devices through your own iCloud account. We can't see them.</p>
+<h2>Live Activities and arrival alerts</h2>
+<p>With Pro, when you follow a bus or a stop, the app sends our server a push token, the bus stop, the bus number, the stops before it on the route, the time you started and your alert settings. The server needs this to update your Lock Screen and send your alerts. It is deleted when the Live Activity ends, after about 30 minutes at the latest. Trips and train rides you follow stay on your device.</p>
+<p>To check that Pro is active, the app also sends your App Store transaction or an anonymous customer number. We do not store the transaction. We keep a scrambled number made from it, so that only one Live Activity runs at a time. With Pro, we also keep a token that lets your Apple Watch start a Live Activity, until the app sees that Pro has ended.</p>
+<p>Our server logs note the bus stop, the bus number and a random number for the Live Activity. Google deletes these log lines after a limited time.</p>
+
+<h2>Train service alerts</h2>
+<p>These come with Pro and are on until you turn them off. Our server keeps a push token and the train lines. It deletes them when you turn the alerts off, when the app sees that Pro has ended, or when Apple tells us that the token no longer works.</p>
+
+<h2>Focus leaderboard</h2>
+<p>When you finish a Focus drive of a minute or more, your points, minutes and passengers appear on a public leaderboard in Apple's iCloud, under a name like "Driver 1234". The number is made at random. The entry also holds your stops and number of drives, and a number that iCloud gives you for this app only. Your Game Center nickname appears only if you turn on "Show My Name", and disappears when you turn it off. Versions before 3.4.0 show the nickname. Next Stop 3.4.0 replaces it when you open the app. Your entry stays on the leaderboard until you ask us to remove it. How to ask is at the end of this page.</p>
+
+<h2>Crash reports</h2>
+<p>Next Stop uses Firebase Crashlytics, a service of Google. If the app crashes, it sends what the app was doing, the device model and the iOS version. It also sends a short notice when you open the app, with a random installation number, so that we know how many visits end without a crash. Google keeps crash reports for 90 days. They do not contain your name, your trips or your favourites.</p>
 
 <h2>Purchases</h2>
-<p>Subscriptions are handled entirely by Apple. We never receive your name, email address or payment details.</p>
+<p>Apple handles your payment. RevenueCat tells the app which plan you have. It receives your purchases, an anonymous customer number, an identifier that Apple gives your device for our apps only, and your network address, which shows the country. It also learns from Apple whether an App Store ad led to the install. We never receive your name, email address or payment details.</p>
+
+<h2>Sharing Next Stop</h2>
+<p>If you share the app with the free month offer, our server stores the number of the gift link, the time and your network address. If you claim your own free month, it stores a random number made for the offer, the time and your network address. This keeps the offer from being used twice. We do not learn who you shared with. We delete these records after 31 March 2027.</p>
+
+<h2>Favourites, settings and travel card</h2>
+<p>Your favourites, saved places and settings stay on your device and may sync between your devices through your own iCloud account. We cannot see them. Card balances and trips you read with your iPhone stay on your iPhone.</p>
+
+<h2>This website</h2>
+<p>The website has no cookies, no analytics and no ads. It is hosted by GitHub, which sees the network address of each visit. Some pages load the App Store badge from Apple. The live map also loads its software from jsDelivr, map tiles from OpenFreeMap and weather from data.gov.sg. If you let the map use your location, it stays in your browser.</p>
 
 <h2>Children</h2>
-<p>Next Stop doesn't knowingly collect personal information from anyone, including children.</p>
+<p>Next Stop does not knowingly collect personal information from children.</p>
 
 <h2>Changes and contact</h2>
-<p>If this policy changes, we'll update this page and its date. Questions? <a href="https://github.com/missingems/next-stop/issues/new">Open an issue</a>.</p>
+<p>If this policy changes, we update this page and its date. Questions? <a href="https://github.com/missingems/next-stop/issues/new">Open an issue</a>. To have your leaderboard entry removed, open an issue with the name it shows, for example "Driver 1234".</p>
+<p>Issues are public and anyone can read them. Please do not post personal details there, such as your real name, address, phone number, email address or receipts.</p>
 
 <nav><a href="./">Home</a><a href="support/">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a><a href="https://x.com/nsjunxiu" rel="me noopener">X @nsjunxiu</a></nav>
 </main>
