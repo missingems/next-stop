@@ -5,8 +5,8 @@
 
 Name the captures <name>-light.png and <name>-dark.png; the names are the keys of PHONES, SHEETS, STYLES and the
 others below. Missing names are skipped and listed, so the folder may arrive in parts. Full screens are cut here;
-pictures that are already cut (last-train, sheet-*) are taken as they are. The Lock Screen cards la-<state>-lock-dark
-go through build_live.py. After the scenes, check CUTS: the bus nearest to the stop belongs into the upright crop.
+pictures that are already cut (last-train, sheet-*) are taken as they are. The Lock Screen cards card-*.png go
+through build_live.py. After the scenes, check CUTS: the bus nearest to the stop belongs into the upright crop.
 """
 import json
 import pathlib
@@ -36,7 +36,7 @@ PHONES = {
 }
 # left, top, right, bottom as parts of the full screen
 CUTS = {
-    "scene": (0, .235, 1, .7037), "scene-phone": (.44, .245, 1, .755), "style": (.27, .115, .73, .605),
+    "scene": (.0434, .024, .9566, .785), "scene-phone": (.42, .024, .891, .785), "style": (.2, .062, .76, .658),
     "sheet-saved": (.02, .484, .98, .9), "sheet-offline": (.0215, .545, .9785, .865), "ipad-ride": (0, 0, 1, 1),
 }
 STYLES = ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin")
@@ -145,7 +145,7 @@ def main(folder, bezel_path):
         im = find(name, "light")
         if im:
             save(im, ART / name, (560, 1120), 50)
-    if list(folder.glob("la-*-lock-dark.*")):
+    if (folder / "card-ride.png").exists():
         subprocess.run([sys.executable, str(ROOT / "tools/build_live.py"), str(folder)], check=True)
         dropped.append("live")
     if "phone-ride" in dropped:

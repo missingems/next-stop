@@ -148,7 +148,7 @@ html:lang(ta) .home .app h1 { font-size: 4.2vw; }
 .last .shell { display: grid; grid-template-columns: 1fr 480px; gap: 40px 64px; align-items: center; padding: 56px 64px; border-radius: var(--r); background: var(--alt); }
 .home .last h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 .plain-last .shell { grid-template-columns: 1fr; }
-.last img { width: 480px; border-radius: 26px; box-shadow: 0 20px 46px -18px var(--shadow); }
+.last img { width: 480px; border-radius: 31px; box-shadow: 0 20px 46px -18px var(--shadow); }
 
 /* live */
 .home .live { background: radial-gradient(75% 90% at 100% 78%, #0c5a2b, #08331a 42%, transparent 76%), var(--bg); --accent: #4cd97b; }
@@ -158,7 +158,7 @@ html:lang(ta) .home .app h1 { font-size: 4.2vw; }
 .home .moments li:nth-child(n+2) h3 { color: #34c759; }
 .lock { position: relative; margin-top: 6.5cqw; padding: 27cqw 3cqw 0; height: 92cqw; border: 2.6cqw solid #23252e; border-bottom: 0; border-radius: 16cqw 16cqw 0 0; background: linear-gradient(#12141f, #0b0c13); box-shadow: 0 0 0 1px #474a56; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
 .lock .time { position: absolute; top: 7.5cqw; left: 0; right: 0; text-align: center; font-size: 15cqw; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
-.lock img { width: 100%; border-radius: 6.4cqw; box-shadow: 0 0 0 1px rgb(255 255 255 / 9%); }
+.lock img { width: 100%; }
 .moments li:nth-child(3) .lock { box-shadow: 0 0 0 1px #2f6b45, 0 0 24cqw rgb(52 199 89 / 26%); }
 
 /* styles */
@@ -426,7 +426,7 @@ a.plate:hover { filter: brightness(1.15); text-decoration: none; }
 @media (max-width: 860px) {
   .home .faq .shell, .look-cols { grid-template-columns: 1fr; }
   .app { height: auto; overflow: visible; }
-  .app .scene img { height: clamp(200px, 52svh, 120vw); margin: 0; object-fit: cover; object-position: 50% 15%; }
+  .app .scene img { height: clamp(200px, 52svh, 120vw); margin: 0; object-fit: cover; object-position: 50% 70%; }
   .days .plate { min-width: 60px; }
   .app .tray { position: relative; left: auto; width: auto; margin-top: -30px; padding: 12px max(20px, 5vw) 36px; border-radius: 30px 30px 0 0; }
   .home .app h1, html:lang(ms) .home .app h1 { font-size: min(13.6vw, 6rem, 17svh); }
