@@ -137,6 +137,7 @@ html:lang(ta) .home .app h1 { font-size: 4.2vw; }
 .ways .crop img { position: absolute; bottom: 28px; left: 50%; width: 312px; max-width: 86%; transform: translateX(-50%); filter: drop-shadow(0 18px 26px var(--shadow)); }
 .ways li:nth-child(2) .crop { background: linear-gradient(#fdeee3, #f8e0cf); }
 .ways li:nth-child(3) .crop { background: linear-gradient(#e6f3ea, #d6eadd); }
+.ways li:nth-child(3) .crop img { bottom: auto; top: 28px; }
 .ways h3 { margin-top: 24px; }
 .ways li p { margin-top: 8px; color: var(--muted); }
 @media (prefers-color-scheme: dark) {
@@ -469,7 +470,6 @@ a.plate:hover { filter: brightness(1.15); text-decoration: none; }
   .menu ul { position: fixed; left: 12px; right: 12px; top: 60px; width: auto; }
   .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ways .crop { height: 540px; }
-  .ways li:nth-child(3) .crop img { bottom: auto; top: -40px; }
   .last .shell { width: 100%; border-radius: 0; padding: 56px 16px; }
   .slices { grid-template-columns: repeat(auto-fill, minmax(min(5.6rem, 44%), 1fr)); gap: 16px 8px; }
   .slices img { height: 210px; border-radius: 16px; }

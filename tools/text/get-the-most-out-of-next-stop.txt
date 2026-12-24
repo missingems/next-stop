@@ -3,20 +3,20 @@
 <h2>1. Find your bus stop</h2>
 <p>Open the <strong>Bus</strong> tab. Next Stop uses your location and lists the nearest bus stops as cards across the top of the sheet. Swipe sideways to move between them. Each card shows the stop name, the road and the five-digit bus stop code.</p>
 <p>To go somewhere else, type a place, stop name, code or road into <strong>Plan a trip</strong>. You can also tap any bus stop on the map to peek at its arrivals. If you are planning ahead, drop the little person anywhere on the map and use <strong>Search Here</strong> to see the stops around that spot.</p>
-<figure class="shot"><img src="/blog/images/stop-list.webp" width="800" height="1738" alt="The Bus tab in Next Stop showing the Bef Cairnhill Rd bus stop on Orchard Road with the next three arrival times for each bus service" loading="lazy"></figure>
+<figure class="shot"><img src="/blog/images/stop-list.webp" width="800" height="1738" alt="The Bus tab in Next Stop showing the Orchard Stn/Lucky Plaza bus stop with the next three arrival times for each bus service" loading="lazy"></figure>
 <h2>2. Read the bus arrival times</h2>
 <p>Every row is one bus service. You see the service number, where it is heading and the next three arrivals in minutes. <strong>Arr</strong> means the bus is arriving. The small bars under each time show how full that bus is and whether it is a single or double decker. The full key is in <a href="/blog/singapore-bus-arrival-times-explained/">Singapore bus arrival times explained</a>.</p>
 <p>If you prefer a different order, open <strong>Settings</strong>, find <strong>Sort Buses By</strong> and choose Bus Number or Arrival.</p>
 <h2>3. Track your bus on the map</h2>
 <p>Tap a bus service. The sheet changes to that route and the map follows the bus along the road in 3D, with the stops ahead of it listed below. For each of the next buses you see a seat label, the arrival clock time and the minutes left. Close the route with the cross at the top right and the map returns to where you were.</p>
 <p>Between updates from LTA, Next Stop moves each bus along its route at a sensible pace, so the bus on your screen keeps gliding instead of jumping. It is an estimate, and the arrival times always come from LTA.</p>
-<figure class="shot"><img src="/blog/images/route-3d.webp" width="800" height="1738" alt="A 3D map of Singapore with a bus on its route towards Raffles Hotel and the route sheet showing the next three buses" loading="lazy"></figure>
+<figure class="shot"><img src="/blog/images/route-3d.webp" width="800" height="1738" alt="A 3D map of Singapore with bus 7 on its route and the route sheet showing the next three buses" loading="lazy"></figure>
 <h2>4. Plan a trip by bus and MRT</h2>
 <p>Type where you are going into <strong>Plan a trip</strong>. Next Stop compares buses, MRT and LRT door to door, with the walk, the fare and when you arrive. Tap <strong>Go</strong> and it takes you through each step: the station entrance, the next bus, how many stops are left and where to alight. It is free for everyone. The <a href="/how/plan-a-trip/">trip guide</a> shows each screen.</p>
 <h2>5. Save favourite buses in folders</h2>
 <p>Touch and hold a bus row. A menu opens with <strong>Add to Favorites</strong> and your folders. Choose <strong>All</strong>, or a folder such as <strong>Home</strong>, <strong>Work</strong> or <strong>Weekend</strong>. Pick <strong>New Folder</strong> to make your own. The <strong>Favourites</strong> tab then shows only the buses you chose at each stop, so your usual ride is one tap away.</p>
 <p>Moving from another bus app? Open <strong>Settings</strong>, tap <strong>Import Favourites</strong>, take screenshots of the favourites list in your old app and pick them in Next Stop. You check every match before anything is added, and the screenshots are read on your iPhone and never uploaded.</p>
-<figure class="shot"><img src="/blog/images/favourites.webp" width="800" height="1738" alt="The Favourites tab in Next Stop with All, Home and Work folders and favourite buses at Raffles Hotel" loading="lazy"></figure>
+<figure class="shot"><img src="/blog/images/favourites.webp" width="800" height="1738" alt="The Favourites tab in Next Stop with All, Home and Work folders and favourite buses on Orchard Road" loading="lazy"></figure>
 <h2>6. Set bus arrival alerts</h2>
 <p>On a stop, tap <strong>Track</strong> and the arrival times stay on your Lock Screen and in the Dynamic Island. Arrival alerts can buzz you a few minutes before the bus comes. <a href="/blog/never-miss-your-bus-live-activities-and-alerts/">Never miss your bus</a> has the full set-up.</p>
 <h2>7. See MRT and LRT times</h2>
@@ -25,7 +25,7 @@
 <p>You can ask Siri for the buses at a stop, put your favourite stops on the Home Screen as widgets and check arrivals on Apple Watch. See <a href="/blog/siri-widgets-and-apple-watch/">Siri, widgets and Apple Watch</a>.</p>
 <h2>9. Change the map style</h2>
 <p>The map button on the right opens <strong>Appearance</strong>, where you pick a map style such as Classic, Watercolour, Dreamland, Monochrome, Dithered or Muffin. Weather Effects add live rain, wind and thunderstorms from Singapore's weather. In <strong>Settings</strong>, the Theme setting can follow your iPhone's light or dark look, or the time of day in Singapore. Classic is free; the other styles and the weather effects are part of Next Stop Pro or Aura.</p>
-<figure class="shot"><img src="/blog/images/map-style.webp" width="800" height="1738" alt="Next Stop in the Monochrome map style showing a bus route over Singapore" loading="lazy"></figure>
+<figure class="shot"><img src="/blog/images/map-style.webp" width="800" height="1738" alt="The Appearance panel in Next Stop with the six map styles" loading="lazy"></figure>
 <h2>More settings</h2>
 <ul>
 <li>NUS and NTU campus shuttles appear in Nearby along with public buses.</li>

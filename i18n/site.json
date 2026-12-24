@@ -788,10 +788,10 @@
   "ta": "ஆர்ச்சர்ட் MRT நுழைவாயில் 5 வரை நடை, ஜூரோங் கிழக்கு நோக்கி"
  },
  "alt_scene": {
-  "en": "Orchard Road on the Next Stop map: buses with their arrival bubbles on the way to a bus stop",
-  "zh": "Next Stop 地图上的乌节路：带着到站气泡的巴士正开往巴士站",
-  "ms": "Orchard Road pada peta Next Stop: bas dengan gelembung ketibaan menuju ke perhentian",
-  "ta": "Next Stop வரைபடத்தில் ஆர்ச்சர்ட் சாலை: வருகைக் குறிப்புடன் நிறுத்தத்தை நோக்கி வரும் பேருந்துகள்"
+  "en": "Orchard Road on the Next Stop map: two buses on the way to a bus stop",
+  "zh": "Next Stop 地图上的乌节路：两辆巴士正开往巴士站",
+  "ms": "Orchard Road pada peta Next Stop: dua buah bas menuju ke perhentian",
+  "ta": "Next Stop வரைபடத்தில் ஆர்ச்சர்ட் சாலை: நிறுத்தத்தை நோக்கி வரும் இரண்டு பேருந்துகள்"
  },
  "live_h": {
   "en": "Alight alerts on your Lock Screen",
@@ -926,10 +926,10 @@
   "ta": "ஆர்ச்சர்டிலிருந்து பூகிஸ் வரை பயணத் திட்டம்: பேருந்து 7-இன் அடுத்த மூன்று நேரங்கள், MRT வழியும்"
  },
  "alt_walk_new": {
-  "en": "Walk to Orchard MRT, with the entrance number and the direction of the train on the card",
-  "zh": "步行到乌节地铁站，卡片上有出入口号码和列车方向",
-  "ms": "Jalan kaki ke Orchard MRT, dengan nombor pintu masuk dan arah tren pada kad",
-  "ta": "ஆர்ச்சர்ட் MRT வரை நடை, அட்டையில் நுழைவாயில் எண்ணும் ரயில் திசையும்"
+  "en": "Walk to Orchard MRT, with the entrance number and the distance on the card",
+  "zh": "步行到乌节地铁站，卡片上有出入口号码和距离",
+  "ms": "Jalan kaki ke Orchard MRT, dengan nombor pintu masuk dan jarak pada kad",
+  "ta": "ஆர்ச்சர்ட் MRT வரை நடை, அட்டையில் நுழைவாயில் எண்ணும் தூரமும்"
  },
  "alt_ride_new": {
   "en": "On bus 7 to Bugis with 2 stops left, the bus in 3D on the map",
