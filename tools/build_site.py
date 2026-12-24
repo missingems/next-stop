@@ -345,8 +345,8 @@ def blog_pages():
 
 
 def privacy_page():
-    page = head("Privacy Policy – Next Stop", "How Next Stop handles your location, arrival data, Live Activities and purchases. No accounts, no ads, no tracking.", "/privacy.html")
-    page += top() + f'<main id="main" class="shell post"><h1>Privacy policy</h1><p class="fine">Updated 4 November 2026</p>{(ROOT / "tools/text/privacy.txt").read_text()}</main>\n'
+    page = head("Privacy Policy – Next Stop", "How Next Stop handles your location, search, alerts, crash reports and purchases. No ads.", "/privacy.html")
+    page += top() + f'<main id="main" class="shell post"><h1>Privacy policy</h1><p class="fine">Updated 24 December 2026</p>{(ROOT / "tools/text/privacy.txt").read_text()}</main>\n'
     write("/privacy.html", page + foot())
 
 
