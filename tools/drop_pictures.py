@@ -123,10 +123,10 @@ def main(folder, bezel_path):
         im = find("scene", theme)
         if im:
             dropped.append("scene")
-            for cut, widths in (("scene", (1440, 2064)), ("scene-phone", (780, 1156))):
+            for cut, widths in (("scene", (1440, 2064)), ("scene-phone", (780, 940))):
                 for old in ART.glob(f"{cut}-{theme}-*"):
                     old.unlink()
-                save(part(im, cut), ART / f"{cut}-{theme}", widths, 60 if theme == "light" else 46)
+                save(part(im, cut), ART / f"{cut}-{theme}", widths, 46 if theme == "light" else 36)
         for s in STYLES:
             im = find(f"style-{s}", theme)
             if im:
