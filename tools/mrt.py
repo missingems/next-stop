@@ -515,7 +515,7 @@ def eve_page(world, on):
     page += top("mrt") + (f'<main id="main" class="shell dir wide"><nav class="crumbs" aria-label="Breadcrumb"><a href="/mrt/last-train/">Last MRT train times</a></nav><h1>Last MRT and LRT trains on New Year\'s Eve 2026</h1>'
                           f'<p class="lead">{esc(lead)}</p><p class="lead">The Changi Airport branch and the Bukit Panjang LRT are not extended.</p><a class="cta" href="{STORE}">See the last train for your trip in the app</a>'
                           f'<p class="fine">Planned times from LTA\'s train timetable, compared on 24 December 2026 with the notices of {notices}. Check the platform screens on the night.</p>'
-                          f'<p class="fine">The app also shows New Year fireworks over Marina Bay on the map, from 10:30pm to midnight.</p><ul class="chips jump">{"".join(jumps)}</ul>{"".join(parts)}</main>\n')
+                          f'<p class="fine" data-until="2027-01-02">The app counts down on 31 December from 11:59pm and shows New Year fireworks over Marina Bay on the map at midnight.</p><ul class="chips jump">{"".join(jumps)}</ul>{"".join(parts)}</main>\n')
     write("/mrt/last-train/new-years-eve/", page + foot())
 
 

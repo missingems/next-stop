@@ -156,7 +156,6 @@ html:lang(ta) .home .app h1 { font-size: 4.2vw; }
 .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: clamp(44px, 4.6vw, 68px); }
 .moments li { container-type: inline-size; }
 .home .moments h3 { font-size: clamp(1.4rem, 9.4cqw, 2.1rem); line-height: 1.15; letter-spacing: -.025em; color: #fff; }
-.home .moments li:nth-child(n+2) h3 { color: #34c759; }
 .lock { position: relative; margin-top: 6.5cqw; padding: 27cqw 3cqw 0; height: 92cqw; border: 2.6cqw solid #23252e; border-bottom: 0; border-radius: 16cqw 16cqw 0 0; background: linear-gradient(#12141f, #0b0c13); box-shadow: 0 0 0 1px #474a56; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
 .lock .time { position: absolute; top: 7.5cqw; left: 0; right: 0; text-align: center; font-size: 15cqw; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
 .lock img { width: 100%; }

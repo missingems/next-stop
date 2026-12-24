@@ -21,6 +21,10 @@ from chapters import CHAPTERS
 from shell import ART, CUT,  LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, fresh, have, head, pair, ld, pic, prefix, shorter, top, write
 
 DEVICE_NOTE = "iOS, iPadOS, watchOS"
+# The App Store event page of the New Year fireworks. Empty: no link. Shown from the event's publish day to 1 January.
+EVENT_LINK = ""
+EVENT_DAYS = ("2026-12-27", "2027-01-02")
+FIREWORKS = ("New Year fireworks", "跨年烟花", "Bunga api Tahun Baharu", "புத்தாண்டு வாணவேடிக்கை")
 PRICES = [("Free", "0"), ("Aura", "9.98"), ("Pro monthly", "2.98"), ("Pro yearly", "29.98")]
 
 
@@ -133,10 +137,13 @@ def home(lang, first="app"):
     page += top(lang=lang)
     last = pic("last-train", T("last_alt", lang), (480, 718, 960), "(max-width: 700px) 92vw, 480px") if fresh("last-train") else ""
     # Until the show the fireworks come right after the first section, afterwards further down.
-    soon = datetime.date.today() < datetime.date(2027, 1, 1)
-    fire = f"""<section class="fire night" id="fireworks"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p><p class="more" data-until="2027-01-02"><a href="/mrt/last-train/new-years-eve/">{t("fire_last")}</a></p></div>
+    # From 2 January there is nothing left to watch, so the section goes.
+    today = datetime.date.today()
+    soon, over = today < datetime.date(2027, 1, 1), today >= datetime.date(2027, 1, 2)
+    event = f'<a href="{esc(EVENT_LINK)}" data-from="{EVENT_DAYS[0]}" data-until="{EVENT_DAYS[1]}" hidden>{t("fire_event")}</a>' if EVENT_LINK else ""
+    fire = f"""<section class="fire night" id="fireworks" data-until="2027-01-02"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p><p class="more">{event}<a href="/mrt/last-train/new-years-eve/">{t("fire_last")}</a></p></div>
 <div class="show">{pic("fireworks", T("fire_alt", lang), (720, 1280), "(max-width: 1400px) 100vw, 1400px")}<video muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1" data-src="/images/v340/fireworks.mp4" data-small="/images/v340/fireworks-small.mp4"></video>
-<button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>"""
+<button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>""" if not over else ""
     page += f"""<main id="main" class="home">
 {FIRST[first](lang)}
 {fire if soon else ""}
@@ -192,7 +199,7 @@ def plans_page(lang):
             ("pro", "Pro", "S$2.98", t("p_month"), t("p_pro_n"), t("p_pro_lead"), t("p_pro_c"))]
     cards = []
     for key, name, price, per, note, lead, cta in rows:
-        items = "".join(f"<li>{esc(i)}</li>" for i in T(f"p_{key}_i", lang))
+        items = "".join(f'<li data-until="2027-01-02">{esc(i)}</li>' if i in FIREWORKS else f"<li>{esc(i)}</li>" for i in T(f"p_{key}_i", lang))
         cards.append(f'<article class="plan {key}"><h2>{name}</h2><p class="price">{price}{f"<span>{per}</span>" if per else ""}</p>'
                      f'<p class="note">{note}</p><a class="cta" href="{STORE}">{cta}</a>{f"<p class=lead>{lead}</p>" if lead else ""}<ul>{items}</ul></article>')
     page = head(T("plans_title", lang), T("plans_desc", lang), f"{base}/plans/", alternates("/plans/") + app_ld(), lang=lang)
