@@ -22,7 +22,7 @@ from shell import ART, CUT,  LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc
 
 DEVICE_NOTE = "iOS, iPadOS, watchOS"
 # The App Store event page of the New Year fireworks. Empty: no link. Shown from the event's publish day to 1 January.
-EVENT_LINK = ""
+EVENT_LINK = "https://apps.apple.com/sg/app/id1487419506?eventid=6844622050"
 EVENT_DAYS = ("2026-12-27", "2027-01-02")
 FIREWORKS = ("New Year fireworks", "跨年烟花", "Bunga api Tahun Baharu", "புத்தாண்டு வாணவேடிக்கை")
 PRICES = [("Free", "0"), ("Aura", "9.98"), ("Pro monthly", "2.98"), ("Pro yearly", "29.98")]
