@@ -37,7 +37,7 @@ PHONES = {
 # left, top, right, bottom as parts of the full screen
 CUTS = {
     "scene": (.0434, .024, .9566, .785), "scene-phone": (.42, .024, .891, .785), "style": (.2, .062, .76, .658),
-    "sheet-saved": (.02, .484, .98, .9), "sheet-offline": (.0215, .545, .9785, .865), "ipad-ride": (0, 0, 1, 1),
+    "sheet-saved": (.02, .492, .98, .9), "sheet-offline": (.0215, .558, .9785, .878), "ipad-ride": (0, 0, 1, 1),
 }
 STYLES = ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin")
 # where the detail for the small picture in the list of guides sits, as a height in the framed phone

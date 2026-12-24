@@ -60,7 +60,7 @@ CHAPTERS = [
      "seo": "Search Singapore Bus Stops and Places",
      "intro": "Search for a place, an address, a bus stop number, a bus or a station.",
      "steps": [("07-search", "Type a place, stop or bus."),
-               ("08-place", "Tap a result.")]},
+               ("08-place", "Tap a result, then Directions or Search Here.")]},
     {"slug": "card-balance", "title": "Check EZ-Link and NETS FlashPay balance",
      "title_zh": "查询易通卡和 NETS FlashPay 余额", "title_ms": "Semak baki EZ-Link dan NETS FlashPay", "title_ta": "EZ-Link, NETS FlashPay இருப்பு",
      "seo": "Check EZ-Link or NETS FlashPay Balance on iPhone",
