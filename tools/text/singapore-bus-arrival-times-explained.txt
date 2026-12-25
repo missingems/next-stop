@@ -1,0 +1,39 @@
+<p class="lede">Singapore bus arrival times are live estimates from LTA for the next three buses. This guide explains the minutes, the seat colours and the bus types in Next Stop.</p>
+
+<h2>Each row is one bus service</h2>
+<p>At a bus stop, each row is a bus service. On the left is the service number, such as 14 or 36B. Under it is the destination, for example <em>Bedok Int</em>. On the right are the next three buses of that service, as minutes.</p>
+<figure class="shot"><img src="/blog/images/stop-list.webp" width="800" height="1738" alt="The bus stop sheet in Next Stop showing service numbers, destinations and three arrival times each, with small coloured bars under every time" loading="lazy"></figure>
+<h2>What the minutes mean</h2>
+<ul>
+<li><strong>A number</strong> is the minutes until that bus reaches the stop.</li>
+<li><strong>Arr</strong> means the bus is arriving, less than a minute away.</li>
+<li><strong>A dash or an empty slot</strong> means there is no estimate. The service may have finished for the day or no bus is on the way.</li>
+<li><strong>A small 2</strong> next to a loop service means that bus is on its second pass of the stop.</li>
+</ul>
+<p>Rows are sorted by bus number to begin with. If you would rather see the soonest bus first, change <strong>Sort Buses By</strong> in <strong>Settings</strong>.</p>
+<h2>Seats available: the colour of the bars</h2>
+<p>Under each time sits a small bar. Its colour tells you how full that bus is:</p>
+<ul>
+<li><strong>Green</strong> means seats available.</li>
+<li><strong>Orange</strong> means seats limited. Some people are standing.</li>
+<li><strong>Red</strong> means standing limited. The bus is crowded.</li>
+</ul>
+<p>If a bus has no load information, the bar is grey.</p>
+<h2>Single and double decker: one bar or two</h2>
+<p>A single bar under the time is a single-decker bus. Two bars is a double-decker. That helps when you are choosing between two services and one of them gives you a better chance of a seat upstairs.</p>
+<h2>Bus route and seats</h2>
+<p>Tap a bus service to open its route. For each of the next buses you get a label in words, such as <strong>Seats Available</strong>, <strong>Seats Limited</strong> or <strong>Standing Limited</strong>, a bus icon showing single or double decker, the arrival clock time and the minutes left. The map shows the bus on its route heading towards the stop.</p>
+<figure class="shot"><img src="/blog/images/follow.webp" width="800" height="1738" alt="The route view in Next Stop for bus 7 showing how full the next three buses are and when they arrive at Opp Bugis Stn Exit C" loading="lazy"></figure>
+<h2>Where bus arrival times come from</h2>
+<p>Bus arrival times, seat levels, bus types and bus stop details come from LTA DataMall, the open data service of the Land Transport Authority. LTA estimates when each bus will reach each stop, and Next Stop displays what LTA provides.</p>
+<p>That has a few consequences worth knowing.</p>
+<ul>
+<li>The times are estimates. Traffic, a long dwell at an earlier stop or a bus change can move them by a minute or two.</li>
+<li>LTA updates the numbers every so often, not continuously. Between updates, Next Stop slides the bus along its route on the map at a steady pace, and it catches up smoothly when a fresh update arrives. The minutes in the list are always LTA's.</li>
+<li>Crowd levels describe the bus at the moment it was last reported. They can change when it picks up passengers at earlier stops.</li>
+</ul>
+<h2>Why a bus disappears or arrives late</h2>
+<p>Services have operating hours. Late at night, arrival times disappear because the last bus has gone. Next Stop shows the operating hours for a service in the touch and hold menu of its row. Early in the morning the first bus may show up only a few minutes before it arrives.</p>
+<h2>MRT and LRT times</h2>
+<p>MRT and LRT times are built from timetables and adjusted with live train updates. The label says which one you are looking at. Read <a href="/blog/mrt-and-lrt-timings-in-next-stop/">MRT and LRT timings in Next Stop</a> for the details.</p>
+<p>To put these times to work, set up <a href="/blog/never-miss-your-bus-live-activities-and-alerts/">a Live Activity and arrival alerts</a>, or read the <a href="/blog/get-the-most-out-of-next-stop/">full guide to Next Stop</a>.</p>

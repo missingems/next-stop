@@ -1,0 +1,43 @@
+<p class="lede">You can see Singapore bus times without opening Next Stop: ask Siri, add a Home Screen widget or look at your Apple Watch.</p>
+
+<h2>Ask Siri for bus times at a stop</h2>
+<p>Add a stop or a favourites folder to Siri once, then ask whenever you like. Siri shows the buses on their way with their arrival times, without opening the app.</p>
+<h3>Add a stop to Siri</h3>
+<ol>
+<li>Open the <strong>Bus</strong> tab and pick your bus stop.</li>
+<li>On the stop's sheet, below the buttons for Add to Favorites and Track, find the <strong>Add to Siri</strong> button for that stop and tap it.</li>
+<li>Follow the prompt to record the phrase you want to say, such as the name of the stop.</li>
+</ol>
+<p>Now say the phrase to Siri. A card appears with the bus services at that stop and their next arrivals.</p>
+<figure class="shot"><img src="/blog/images/siri-card.webp" width="800" height="1738" alt="Siri showing a card listing the bus services at a bus stop on Orchard Road with the next arrival times for each" loading="lazy"></figure>
+<p>To ask about one bus service instead, touch and hold its row and tap <strong>Add to Siri</strong> at the bottom of the menu. A favourites folder can be added to Siri too. You can also find Next Stop in the Shortcuts app and Spotlight. <strong>Nearby</strong>, <strong>Favourites</strong>, <strong>Bus Stop</strong> and <strong>Favourite Bus</strong> each show their arrivals in a card there. Siri shortcuts are part of Next Stop Pro.</p>
+<figure class="shot"><img src="/blog/images/siri-menu.webp" width="800" height="1350" alt="The touch and hold menu on a bus row in Next Stop with Add to Favorites, folders and Add to Siri" loading="lazy"></figure>
+<h2>Bus time widgets on the Home Screen</h2>
+<p>Touch and hold an empty spot on your Home Screen, tap the plus button and search for Next Stop. Pick the widget that fits you:</p>
+<ul>
+<li><strong>Favorite Bus Stop</strong> shows the next buses at a favourite stop.</li>
+<li><strong>Favorite Bus</strong> shows your favourite bus and the other buses at its stop, with their next arrivals.</li>
+<li><strong>Favorite Folder</strong> shows the next buses at the stops in a favourites folder.</li>
+</ul>
+<p>Touch and hold the widget and tap Edit Widget to choose the stop, bus or folder. Widgets come in Default, Clear or Tinted looks, in light or dark, and they follow your map theme.</p>
+<h2>Bus and MRT times on Apple Watch</h2>
+<p>On the watch you can:</p>
+<ul>
+<li>Swipe between nearby stops and your favourites.</li>
+<li>Touch and hold to switch between <strong>Bus</strong> and <strong>Train</strong>.</li>
+<li>Open any stop or station to see a map, and zoom it with the Digital Crown.</li>
+<li>Follow the radar, which shows the direction and distance to each stop.</li>
+<li>Read arrival times coloured by how crowded each bus is.</li>
+</ul>
+<p>When a Live Activity is running on your iPhone, the Smart Stack on your watch shows a card for it. The watch app speaks the same eleven languages as the iPhone app.</p>
+<h3>Watch face complications</h3>
+<p>Touch and hold your watch face, tap Edit and add a Next Stop complication. There are two:</p>
+<ul>
+<li><strong>Nearby</strong> opens the bus stops around you.</li>
+<li><strong>Train Status</strong> shows a tick for each MRT line running normally and a warning for a line with a delay.</li>
+</ul>
+<figure class="shot"><img src="/blog/images/watch-complications.webp" width="416" height="496" alt="An Apple Watch face with the Train Status complication showing ticks for the NS, EW, NE, CC, DT and TE lines" loading="lazy"></figure>
+<h2>Siri, widget or Apple Watch</h2>
+<p>Use Siri when your hands are busy or you are already walking. Use a widget when you want a quick look as you unlock your iPhone. Use the watch when your phone is in a bag. All three read the same arrival times as the app, so you can pick whichever is closest to hand.</p>
+<h2>Use them together</h2>
+<p>A simple set-up for a daily commute: a Favorite Folder widget for Home and Work on your Home Screen, an Add to Siri phrase for the stop outside your block, and the Nearby complication on your watch face. On the move, <a href="/blog/never-miss-your-bus-live-activities-and-alerts/">a Live Activity</a> takes over. If you would like to know what the colours in these lists mean, see <a href="/blog/singapore-bus-arrival-times-explained/">bus arrival times explained</a>, and the <a href="/blog/get-the-most-out-of-next-stop/">full guide to Next Stop</a> covers the rest.</p>

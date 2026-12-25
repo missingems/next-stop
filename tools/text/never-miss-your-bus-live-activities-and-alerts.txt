@@ -1,0 +1,27 @@
+<p class="lede">Next Stop can notify you before your bus arrives and keep the next bus on your Lock Screen. Both are part of Next Stop Pro, free for the first month for new subscribers.</p>
+
+<h2>Follow a bus stop on your Lock Screen</h2>
+<ol>
+<li>Open the <strong>Bus</strong> tab and choose your bus stop.</li>
+<li>Tap <strong>Track</strong> under the buses. It changes to <strong>Tracking</strong>.</li>
+<li>Lock your iPhone. The next buses at that stop are on the Lock Screen and in the Dynamic Island.</li>
+</ol>
+<p>Tap <strong>Tracking</strong> again to stop. This is a Live Activity: the minutes count down and you see where the bus is without unlocking your iPhone.</p>
+
+<h2>Set how early the bus arrival alert comes</h2>
+<p>Touch and hold <strong>Tracking</strong> to choose how early you want the alert, by minutes or by stops away. The defaults are in <strong>Settings</strong>: Live Activity, Alight Alert and Arrival Alerts.</p>
+<p>Tap the notification to open the route and follow the bus on the map. Touch and hold it to see the bus on a small map.</p>
+
+<h2>Know when to alight</h2>
+<p>Open your bus and tap <strong>Go</strong> on your stop. The stops left count down on the Lock Screen, the display turns green when yours is close, and an alert tells you to alight, even when your phone is locked. Location <strong>While Using</strong> is enough.</p>
+
+<h2>MRT and LRT service alerts</h2>
+<p>Open <strong>Settings</strong> and tap <strong>Service Alerts</strong> to hear about MRT and LRT delays. The alerts come from LTA. During your quiet hours they wait, and they are skipped if service is back to normal by then.</p>
+
+<h2>If no alert arrives</h2>
+<ul>
+<li>Allow notifications for Next Stop in the iPhone's Settings.</li>
+<li>Check that Live Activity and Arrival Alerts are on in Next Stop's <strong>Settings</strong>.</li>
+<li>A bus that has ended for the night has no arrival to follow.</li>
+</ul>
+<p>The times are the ones you see in the app. <a href="/blog/singapore-bus-arrival-times-explained/">Singapore bus arrival times explained</a> says where they come from.</p>
