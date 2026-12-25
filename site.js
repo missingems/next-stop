@@ -7,22 +7,63 @@
     document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
   });
 
-  const video = document.querySelector(".show video");
-  if (video) {
-    const button = document.querySelector(".play");
-    const line = navigator.connection;
-    let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(line?.saveData) || /2g|3g/.test(line?.effectiveType || "");
+  const line = navigator.connection;
+  const calm = (slow) => matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(line?.saveData) || slow.test(line?.effectiveType || "");
+  // A silent clip over its own still picture: it plays while in view, and the button stops it for good.
+  const film = (video, button, pick, name, slow) => {
+    let stopped = calm(slow);
     const play = () => {
-      if (!video.src) video.src = matchMedia("(max-width: 700px)").matches ? video.dataset.small : video.dataset.src;
+      const file = pick();
+      if (video.getAttribute("src") !== file) { video.classList.remove("on"); video.src = file; }
       video.play().catch(() => {});
     };
     video.addEventListener("playing", () => video.classList.add("on"));
-    const label = () => { button.textContent = video.paused ? button.dataset.play : button.dataset.pause; };
+    const label = () => name(video.paused ? button.dataset.play : button.dataset.pause, video.paused);
     video.addEventListener("play", label);
     video.addEventListener("pause", label);
+    label();
     button.addEventListener("click", () => { stopped = !video.paused; if (stopped) video.pause(); else play(); });
     new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); else if (!stopped) play(); }, { threshold: 0.35 }).observe(video);
+    return () => { if (!video.paused) play(); else video.classList.remove("on"); };
+  };
+
+  const show = document.querySelector(".show video");
+  if (show) {
+    const button = document.querySelector(".play");
+    film(show, button, () => matchMedia("(max-width: 700px)").matches ? show.dataset.small : show.dataset.src, (text) => { button.textContent = text; }, /2g|3g/);
   }
+
+  const drive = document.querySelector(".street video");
+  if (drive) {
+    const button = document.querySelector(".still"), upright = matchMedia("(max-width: 860px)"), dark = matchMedia("(prefers-color-scheme: dark)");
+    const begin = () => {
+      drive.hidden = false;
+      if (getComputedStyle(drive).position !== "absolute") { drive.hidden = true; return; } // an older site.css is still in the cache
+      button.hidden = false;
+      const change = film(drive, button, () => drive.dataset[(upright.matches ? "phone" : "wide") + (dark.matches ? "Dark" : "Light")],
+        (text, paused) => { button.setAttribute("aria-label", text); button.classList.toggle("paused", paused); }, /2g/);
+      upright.addEventListener("change", change);
+      dark.addEventListener("change", change);
+    };
+    if (document.readyState === "complete") begin(); else addEventListener("load", begin);
+  }
+
+  // Bus pages: pick the stop where you get on, and every stop after it shows its fare.
+  document.querySelectorAll(".from[data-steps]").forEach((line) => {
+    const list = line.nextElementSibling, rows = [...list.children], steps = line.dataset.steps.split(",").map(Number);
+    const pick = document.createElement("select");
+    rows.slice(0, -1).forEach((row, i) => pick.add(new Option(row.querySelector("a").textContent, i)));
+    pick.setAttribute("aria-label", line.textContent);
+    pick.addEventListener("change", () => {
+      const on = Number(pick.value), start = Number(rows[on].dataset.km);
+      rows.forEach((row, i) => {
+        const tenths = Math.round((row.dataset.km - start) * 10), step = Math.min(steps.length - 1, Math.max(0, Math.ceil((tenths - 32) / 10)));
+        row.classList.toggle("before", i < on);
+        row.querySelector(".pay").textContent = i > on ? `$${(steps[step] / 100).toFixed(2)}` : "";
+      });
+    });
+    line.querySelector("b").replaceWith(pick);
+  });
 
   const bar = document.querySelector(".top"), nights = document.querySelectorAll(".night");
   if (nights.length) {

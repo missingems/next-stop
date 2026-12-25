@@ -800,34 +800,16 @@
   "ta": "Next Stop வரைபடத்தில் ஆர்ச்சர்ட் சாலை: நிறுத்தத்தை நோக்கி வரும் இரண்டு பேருந்துகள்"
  },
  "live_h": {
-  "en": "Alight alerts on your Lock Screen",
-  "zh": "锁定屏幕上的下车提醒",
-  "ms": "Amaran turun pada Skrin Kunci",
-  "ta": "பூட்டுத் திரையில் இறங்கும் அறிவிப்பு"
+  "en": "Know when to alight",
+  "zh": "知道几时该下车",
+  "ms": "Tahu bila perlu turun",
+  "ta": "எப்போது இறங்குவது என்று அறியுங்கள்"
  },
  "live_p": {
-  "en": "With Pro, your trip stays on the Lock Screen, in the Dynamic Island and on Apple Watch. It counts the stops, turns green when yours is close and tells you to alight.",
-  "zh": "有了 Pro，行程会显示在锁定屏幕、灵动岛和 Apple Watch 上，倒数还剩几站，快到站时变成绿色，并提醒你下车。",
-  "ms": "Dengan Pro, perjalanan anda dipaparkan pada Skrin Kunci, Dynamic Island dan Apple Watch. Ia mengira perhentian, bertukar hijau apabila perhentian anda dekat dan memberitahu anda untuk turun.",
-  "ta": "Pro-வுடன், உங்கள் பயணம் பூட்டுத் திரை, Dynamic Island, Apple Watch ஆகியவற்றில் இருக்கும். நிறுத்தங்களை எண்ணும், உங்கள் நிறுத்தம் நெருங்கும்போது பச்சையாகும், இறங்கச் சொல்லும்."
- },
- "now_1": {
-  "en": "8 minutes left",
-  "zh": "还剩 8 分钟",
-  "ms": "8 minit lagi",
-  "ta": "இன்னும் 8 நிமிடம்"
- },
- "now_2": {
-  "en": "1 stop left",
-  "zh": "还剩 1 站",
-  "ms": "1 perhentian lagi",
-  "ta": "இன்னும் 1 நிறுத்தம்"
- },
- "now_3": {
-  "en": "Alight here",
-  "zh": "在此下车",
-  "ms": "Turun di sini",
-  "ta": "இங்கே இறங்குங்கள்"
+  "en": "Start a trip and the app follows it, stop by stop. When your stop is next, it reminds you to press the bell. Guidance in the app is free. Live Activities and alight alerts come with Pro.",
+  "zh": "开始行程后，App 会一站一站跟着你。下一站就是你的站时，会提醒你按铃。App 内的指引免费，实时活动和下车提醒随 Pro 提供。",
+  "ms": "Mulakan perjalanan dan app mengikutinya, perhentian demi perhentian. Apabila perhentian anda yang seterusnya, app mengingatkan anda untuk menekan loceng. Panduan dalam app percuma. Aktiviti Langsung dan amaran turun disertakan dengan Pro.",
+  "ta": "பயணத்தைத் தொடங்கினால், செயலி அதை நிறுத்தம் நிறுத்தமாகப் பின்தொடரும். அடுத்தது உங்கள் நிறுத்தம் என்றால், மணியை அழுத்த நினைவூட்டும். செயலியில் வழிகாட்டல் இலவசம். நேரலைச் செயல்பாடும் இறங்கும் அறிவிப்பும் Pro-வுடன் வரும்."
  },
  "look_h": {
   "en": "Bus routes, bus stops and MRT stations",
@@ -858,24 +840,6 @@
   "zh": "Next Stop 方案和价格",
   "ms": "Pelan dan harga Next Stop",
   "ta": "Next Stop திட்டங்கள், விலை"
- },
- "alt_live_1": {
-  "en": "Lock Screen: bus 7, 8 minutes and 4 stops to Bugis Stn",
-  "zh": "锁定屏幕：7 号巴士，到武吉士站还有 8 分钟、4 站",
-  "ms": "Skrin Kunci: bas 7, 8 minit dan 4 perhentian ke Bugis Stn",
-  "ta": "பூட்டுத் திரை: பேருந்து 7, பூகிஸ் வரை 8 நிமிடம், 4 நிறுத்தங்கள்"
- },
- "alt_live_2": {
-  "en": "Lock Screen in green: bus 7, 3 minutes and 1 stop to Bugis Stn",
-  "zh": "锁定屏幕变绿：7 号巴士，到武吉士站还有 3 分钟、1 站",
-  "ms": "Skrin Kunci bertukar hijau: bas 7, 3 minit dan 1 perhentian ke Bugis Stn",
-  "ta": "பச்சையான பூட்டுத் திரை: பேருந்து 7, பூகிஸ் வரை 3 நிமிடம், 1 நிறுத்தம்"
- },
- "alt_live_3": {
-  "en": "Lock Screen in green: alight here, Bugis Stn",
-  "zh": "锁定屏幕变绿：在武吉士站下车",
-  "ms": "Skrin Kunci hijau: turun di sini, Bugis Stn",
-  "ta": "பச்சையான பூட்டுத் திரை: பூகிஸில் இறங்குங்கள்"
  },
  "find_stop": {
   "en": "Bus stop",
@@ -948,5 +912,77 @@
   "zh": "在 App Store 查看活动",
   "ms": "Buka acara di App Store",
   "ta": "App Store-இல் நிகழ்வைத் திறக்க"
+ },
+ "way_1h": {
+  "en": "En route",
+  "zh": "行程中",
+  "ms": "Dalam perjalanan",
+  "ta": "பயணத்தில்"
+ },
+ "way_1p": {
+  "en": "The map follows your bus and shows the stops left.",
+  "zh": "地图跟着你的巴士走，显示还剩几站。",
+  "ms": "Peta mengikuti bas anda dan menunjukkan baki perhentian.",
+  "ta": "வரைபடம் உங்கள் பேருந்தைப் பின்தொடர்ந்து, மீதமுள்ள நிறுத்தங்களைக் காட்டும்."
+ },
+ "way_2h": {
+  "en": "Live Activity",
+  "zh": "实时活动",
+  "ms": "Aktiviti Langsung",
+  "ta": "நேரலைச் செயல்பாடு"
+ },
+ "way_2p": {
+  "en": "On your Lock Screen and in the Dynamic Island.",
+  "zh": "在锁定屏幕和灵动岛上。",
+  "ms": "Pada Skrin Kunci dan dalam Dynamic Island.",
+  "ta": "பூட்டுத் திரையிலும் Dynamic Island-இலும்."
+ },
+ "way_3h": {
+  "en": "Alert with a map",
+  "zh": "附地图的提醒",
+  "ms": "Amaran dengan peta",
+  "ta": "வரைபடத்துடன் அறிவிப்பு"
+ },
+ "way_3p": {
+  "en": "Touch and hold it to see your bus and your stop.",
+  "zh": "按住提醒，就能看到你的巴士和车站。",
+  "ms": "Sentuh dan tahan untuk melihat bas dan perhentian anda.",
+  "ta": "தொட்டுப் பிடித்தால் உங்கள் பேருந்தையும் நிறுத்தத்தையும் பார்க்கலாம்."
+ },
+ "way_4h": {
+  "en": "Apple Watch",
+  "zh": "Apple Watch",
+  "ms": "Apple Watch",
+  "ta": "Apple Watch"
+ },
+ "way_4p": {
+  "en": "The same trip on your wrist.",
+  "zh": "同一趟行程，抬腕就能看。",
+  "ms": "Perjalanan yang sama di pergelangan tangan anda.",
+  "ta": "அதே பயணம், உங்கள் மணிக்கட்டில்."
+ },
+ "alt_way_1": {
+  "en": "Next Stop on iPhone: bus 106 on the 3D map, 17 stops left, and where to alight",
+  "zh": "iPhone 上的 Next Stop：3D 地图上的 106 号巴士，还有 17 站，以及在哪里下车",
+  "ms": "Next Stop pada iPhone: bas 106 pada peta 3D, 17 perhentian lagi, dan tempat turun",
+  "ta": "iPhone-இல் Next Stop: 3D வரைபடத்தில் பேருந்து 106, இன்னும் 17 நிறுத்தங்கள், இறங்கும் இடம்"
+ },
+ "alt_way_2": {
+  "en": "Live Activity on the Lock Screen: bus 106, 1 minute, alight at the next stop",
+  "zh": "锁定屏幕上的实时活动：106 号巴士，1 分钟，下一站下车",
+  "ms": "Aktiviti Langsung pada Skrin Kunci: bas 106, 1 minit, turun di perhentian seterusnya",
+  "ta": "பூட்டுத் திரையில் நேரலைச் செயல்பாடு: பேருந்து 106, 1 நிமிடம், அடுத்த நிறுத்தத்தில் இறங்குங்கள்"
+ },
+ "alt_way_3": {
+  "en": "Alight alert opened on the Lock Screen: the bus and your stop on a map",
+  "zh": "在锁定屏幕上打开的下车提醒：地图上有巴士和你的车站",
+  "ms": "Amaran turun dibuka pada Skrin Kunci: bas dan perhentian anda pada peta",
+  "ta": "பூட்டுத் திரையில் திறந்த இறங்கும் அறிவிப்பு: வரைபடத்தில் பேருந்தும் உங்கள் நிறுத்தமும்"
+ },
+ "alt_way_4": {
+  "en": "The same trip on Apple Watch: bus 106, 1 minute, next stop",
+  "zh": "Apple Watch 上的同一趟行程：106 号巴士，1 分钟，下一站",
+  "ms": "Perjalanan yang sama pada Apple Watch: bas 106, 1 minit, perhentian seterusnya",
+  "ta": "Apple Watch-இல் அதே பயணம்: பேருந்து 106, 1 நிமிடம், அடுத்த நிறுத்தம்"
  }
 }
