@@ -59,6 +59,12 @@
   "ms": "Muat turun di App Store",
   "ta": "App Store-இல் பதிவிறக்குங்கள்"
  },
+ "play_soon": {
+  "en": "Coming soon to",
+  "zh": "即将登陆",
+  "ms": "Akan datang di",
+  "ta": "விரைவில்"
+ },
  "h1": {
   "en": "Singapore bus and MRT times",
   "zh": "新加坡巴士和​地铁到站时间",
@@ -72,10 +78,10 @@
   "ta": "பேருந்து எப்போது வரும் என்று பாருங்கள், பயணத்தைத் திட்டமிடுங்கள், எப்போது இறங்குவது என்று அறியுங்கள்."
  },
  "free_on": {
-  "en": "Free on iPhone, iPad and Apple Watch. Android is coming.",
-  "zh": "iPhone、iPad 和 Apple Watch 免费下载。Android 版即将推出。",
-  "ms": "Percuma untuk iPhone, iPad dan Apple Watch. Android akan menyusul.",
-  "ta": "iPhone, iPad, Apple Watch-இல் இலவசம். Android விரைவில்."
+  "en": "Free on iPhone, iPad and Apple Watch.",
+  "zh": "iPhone、iPad 和 Apple Watch 免费下载。",
+  "ms": "Percuma untuk iPhone, iPad dan Apple Watch.",
+  "ta": "iPhone, iPad, Apple Watch-இல் இலவசம்."
  },
  "alt_plan": {
   "en": "A trip from Raffles Place by MRT and bus: 29 minutes, with the fare, live bus times and a Go button",
