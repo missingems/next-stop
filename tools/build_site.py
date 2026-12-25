@@ -18,7 +18,7 @@ import sys
 import directory
 import mrt
 from chapters import CHAPTERS
-from shell import ART, CUT,  LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, fresh, have, head, pair, ld, pic, prefix, shorter, top, write
+from shell import ART, CUT,  LANGS, ROOT, SITE, STORE, T, badge, breadcrumb, esc, find_box, foot, fresh, have, head, pair, ld, pic, play_soon, prefix, shorter, top, write
 
 DEVICE_NOTE = "iOS, iPadOS, watchOS"
 # The App Store event page of the New Year fireworks. Empty: no link. Shown from the event's publish day to 1 January.
@@ -47,7 +47,7 @@ def alternates(path):
 def words(lang):
     t = lambda key: esc(T(key, lang))
     return (f'<h1>{t("h1")}</h1><p class="lede">{t("lede")}</p>{find_box(lang, quick=False)}'
-            f'<div class="get">{badge(lang)}<span>{t("free_on")}</span></div>')
+            f'<div class="get">{badge(lang)}{play_soon(lang)}<span class="on">{t("free_on")}</span></div>')
 
 
 def first_app(lang):
@@ -353,7 +353,7 @@ def blog_pages():
 
 def privacy_page():
     page = head("Privacy Policy – Next Stop", "How Next Stop handles your location, search, alerts, crash reports and purchases. No ads.", "/privacy.html")
-    page += top() + f'<main id="main" class="shell post"><h1>Privacy policy</h1><p class="fine">Updated 24 December 2026</p>{(ROOT / "tools/text/privacy.txt").read_text()}</main>\n'
+    page += top() + f'<main id="main" class="shell post"><h1>Privacy policy</h1><p class="fine">Updated 25 December 2026</p>{(ROOT / "tools/text/privacy.txt").read_text()}</main>\n'
     write("/privacy.html", page + foot())
 
 

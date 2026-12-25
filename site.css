@@ -86,9 +86,22 @@ html:lang(ta) .home .app h1 { font-size: 4.2vw; }
 /* first section */
 .home .hero { padding: 0; position: relative; }
 .hero h1 { letter-spacing: -.045em; line-height: 1; }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-.get span { color: var(--muted); font-size: .9rem; line-height: 1.35; max-width: 17em; }
-.badge img { width: 162px; height: 54px; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.get .on { flex-basis: 100%; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+.badge img { display: block; width: 162px; height: 54px; }
+.soon { display: flex; align-items: center; gap: 7px; min-width: 162px; height: 54px; margin: 0; padding: 0 14px 0 9px; border: 1px solid var(--rule); border-radius: 9.5px; color: var(--muted); white-space: nowrap; }
+.soon svg { flex: none; width: 29px; height: 29px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.soon small, .soon b { display: block; }
+.soon small { font-size: 12px; line-height: 1.2; }
+.soon b { font-size: 20px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+@media (max-width: 380px), (min-width: 861px) and (max-width: 1000px) {
+  .get { gap: 10px; }
+  .badge img { width: 144px; height: 48px; }
+  .soon { gap: 5px; min-width: 144px; height: 48px; padding: 0 11px 0 7px; border-radius: 8.5px; }
+  .soon svg { width: 26px; height: 26px; }
+  .soon small { font-size: 11px; }
+  .soon b { font-size: 18px; }
+}
 .hero .finder { max-width: none; }
 .hero #found { top: auto; bottom: 70px; max-height: min(340px, 100svh - 200px); }
 

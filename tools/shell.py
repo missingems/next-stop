@@ -159,6 +159,12 @@ def badge(lang="en"):
     return f'<a class="badge" href="{STORE}"><img src="{BADGE}" alt="{esc(T("badge", lang))}" width="162" height="54"></a>'
 
 
+def play_soon(lang="en"):
+    """Holds the place of Google's own badge until Next Stop is on Google Play. Not a link."""
+    return (f'<p class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8L19 12Z"/></svg>'
+            f'<span><small>{esc(T("play_soon", lang))}</small> <b>Google Play</b></span></p>')
+
+
 def find_box(lang="en", quick=True):
     t = lambda key: esc(T(key, lang))
     links = (f'<a href="/stop/09023/">{t("find_stop")} 09023</a><a href="/bus/167/">{t("find_bus")} 167</a><a href="/bus/">{t("find_all")}</a>'

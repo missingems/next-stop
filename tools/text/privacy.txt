@@ -20,6 +20,12 @@
 <h2>Train service alerts</h2>
 <p>These come with Pro and are on until you turn them off. Our server keeps a push token and the train lines. It deletes them when you turn the alerts off, when the app sees that Pro has ended, or when Apple tells us that the token no longer works.</p>
 
+<h2>AI assistants</h2>
+<p>With Pro, you can connect an AI assistant, such as Claude, to Next Stop. Nothing is shared until you connect one and tap Allow. The assistant can then look up bus times, stops, routes and train service, and send a notification, a Live Activity or a trip to your iPhone. Next Stop does not give it your location, your card balance or your travel card trips.</p>
+<p>While an assistant is connected, the app copies your favourite stops, their bus numbers and your folder names to our server, and the assistant can read them. What you ask and what Next Stop answers also goes to the company that runs the assistant, and its privacy policy applies there. Places you ask it to plan a trip between are used for the answer and are not stored by us.</p>
+<p>Our server also keeps a random number for the connection, push tokens, a number the app made for your device, a scrambled number that shows you have Pro, the date your Pro ends, the names of the connected assistants with the times you added and last used them, and counts that limit how often they can ask.</p>
+<p>To delete the connection and what we keep for it, open Settings in the app, tap Link to your personal agent, then Disconnect and Delete Data. We also delete it when neither you nor your assistant has used it for 90 days.</p>
+
 <h2>Focus leaderboard</h2>
 <p>When you finish a Focus drive of a minute or more, your points, minutes and passengers appear on a public leaderboard in Apple's iCloud, under a name like "Driver 1234". The number is made at random. The entry also holds your stops and number of drives, and a number that iCloud gives you for this app only. Your Game Center nickname appears only if you turn on "Show My Name", and disappears when you turn it off. Versions before 3.4.0 show the nickname. Next Stop 3.4.0 replaces it when you open the app. Your entry stays on the leaderboard until you ask us to remove it. How to ask is at the end of this page.</p>
 
@@ -33,7 +39,7 @@
 <p>If you share the app with the free month offer, our server stores the number of the gift link, the time and your network address. If you claim your own free month, it stores a random number made for the offer, the time and your network address. This keeps the offer from being used twice. We do not learn who you shared with. We delete these records after 31 March 2027.</p>
 
 <h2>Favourites, settings and travel card</h2>
-<p>Your favourites, saved places and settings stay on your device and may sync between your devices through your own iCloud account. We cannot see them. Card balances and trips you read with your iPhone stay on your iPhone.</p>
+<p>Your favourites, saved places and settings stay on your device and may sync between your devices through your own iCloud account. We cannot see them, unless you connect an AI assistant as described above. Card balances and trips you read with your iPhone stay on your iPhone.</p>
 
 <h2>This website</h2>
 <p>The website has no cookies, no analytics and no ads. It is hosted by GitHub, which sees the network address of each visit. Some pages load the App Store badge from Apple. The live map also loads its software from jsDelivr, map tiles from OpenFreeMap and weather from data.gov.sg. If you let the map use your location, it stays in your browser.</p>
