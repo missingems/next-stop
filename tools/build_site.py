@@ -52,12 +52,15 @@ def words(lang):
 
 def first_app(lang):
     """The page opens like the app: the street edge to edge, the words and the stop search in the tray."""
-    sets = lambda name, theme, ext: ", ".join(f"{ART}/{name}-{theme}-{w}.{ext} {w}w" for w in have(f"{name}-{theme}", (780, 1114, 1156, 1440, 2064)))
+    sets = lambda name, theme, ext: ", ".join(f"{ART}/{name}-{theme}-{w}.{ext} {w}w" for w in have(f"{name}-{theme}", (780, 972, 1440, 2064)))
     dark, upright = "(prefers-color-scheme: dark)", "(max-width: 860px)"
     sources = "".join(f'<source type="image/avif" media="{m}" srcset="{sets(name, theme, "avif")}" sizes="100vw">' for m, name, theme in (
         (f"{upright} and {dark}", "scene-phone", "dark"), (upright, "scene-phone", "light"), (dark, "scene", "dark"), ("all", "scene", "light")))
     scene = (f'<picture class="scene">{sources}<img src="{ART}/scene-light-1440.webp" width="1440" height="900" alt="{esc(T("alt_scene", lang))}" fetchpriority="high" decoding="async"></picture>')
-    return f'<section class="hero app">{scene}<div class="tray">{words(lang)}</div></section>'
+    drives = "".join(f' data-{shape}-{theme}="{ART}/{name}-{theme}.mp4"' for shape, name in (("wide", "drive"), ("phone", "drive-phone")) for theme in ("light", "dark"))
+    drive = (f'<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"{drives} hidden></video>'
+             f'<button type="button" class="still" data-play="{esc(T("fire_play", lang))}" data-pause="{esc(T("fire_pause", lang))}" hidden></button>')
+    return f'<section class="hero app"><div class="street">{scene}{drive}</div><div class="tray">{words(lang)}</div></section>'
 
 
 def first_route(lang):
@@ -119,10 +122,12 @@ def home(lang, first="app"):
     ways = "".join(
         f'<li><div class="crop">{(pic("phone-plan", alt("plan"), (360, 720), "(max-width: 700px) 80vw, 330px") if key == "plan" else phone(key, alt(key), sizes="(max-width: 700px) 80vw, 330px"))}</div><h3>{t(f"plan_{n}h")}</h3><p>{t(f"plan_{n}p")}</p></li>'
         for n, key in ((1, "plan"), (2, "walk"), (3, "ride")))
-    moments = "".join(
-        f'<li><h3>{t(f"now_{n}")}</h3><div class="lock"><span class="time" aria-hidden="true">{clock}</span>'
-        f'{pic("live-" + key, T(f"alt_live_{n}", lang), (360, 720), "(max-width: 860px) 84vw, 320px")}</div></li>'
-        for n, key, clock in ((1, "far", "9:41"), (2, "near", "9:46"), (3, "here", "9:49")))
+    # One moment of one trip, four times: in the app, on the Lock Screen, as the opened alert and on the Watch.
+    device = lambda inside: f'<div class="device">{inside}<img class="rim" src="{ART}/phone-rim.webp" width="675" height="1380" alt="" loading="lazy" decoding="async"></div>'
+    locked = lambda name, key: device(f'<div class="wall"><span class="time" aria-hidden="true">10:11</span>{pic(name, T(key, lang), (360, 720), "(max-width: 860px) 62vw, 270px")}</div>')
+    faces = "".join(f'<li><div class="face">{shown}</div><h3>{t(f"way_{n}h")}</h3><p>{t(f"way_{n}p")}</p></li>' for n, shown in (
+        (1, pic("phone-next" if have("phone-next-dark") else "phone-next-light", T("alt_way_1", lang), (360, 720), "(max-width: 860px) 70vw, 300px")), (2, locked("live-next", "alt_way_2")),
+        (3, locked("alert-map", "alt_way_3")), (4, pic("watch-next", T("alt_way_4", lang), (220, 440), "(max-width: 860px) 52vw, 220px"))))
     slices = "".join(
         f'<li>{pic("style-" + s, T("style_alt", lang).replace("{style}", T("s_" + s, lang)), (304, 303, 206, 205, 200, 608), "(max-width: 700px) 33vw, 190px", theme=True)}<b>{t("s_" + s)}</b></li>'
         for s in ("classic", "watercolour", "dreamland", "monochrome", "dithered", "muffin"))
@@ -141,8 +146,10 @@ def home(lang, first="app"):
     today = datetime.date.today()
     soon, over = today < datetime.date(2027, 1, 1), today >= datetime.date(2027, 1, 2)
     event = f'<a href="{esc(EVENT_LINK)}" data-from="{EVENT_DAYS[0]}" data-until="{EVENT_DAYS[1]}" hidden>{t("fire_event")}</a>' if EVENT_LINK else ""
+    square = "".join(f'<source type="image/{e}" media="(max-width: 700px)" srcset="{ART}/fireworks-small-400.{e} 400w, {ART}/fireworks-small-800.{e} 800w" sizes="100vw" width="800" height="800">' for e in ("avif", "webp"))
+    fire_still = pic("fireworks", T("fire_alt", lang), (720, 1280), "(max-width: 1400px) 100vw, 1290px").replace("<picture>", "<picture>" + square, 1)
     fire = f"""<section class="fire night" id="fireworks" data-until="2027-01-02"><div class="shell"><h2>{t("fire_h")}</h2><p class="lede" data-until="2027-01-01">{t("fire_p")}</p><p class="lede" data-from="2027-01-01" hidden>{t("fire_after")}</p><p class="more">{event}<a href="/mrt/last-train/new-years-eve/">{t("fire_last")}</a></p></div>
-<div class="show">{pic("fireworks", T("fire_alt", lang), (720, 1280), "(max-width: 1400px) 100vw, 1400px")}<video muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1" data-src="/images/v340/fireworks.mp4" data-small="/images/v340/fireworks-small.mp4"></video>
+<div class="show">{fire_still}<video muted loop playsinline preload="none" width="1280" height="854" aria-hidden="true" tabindex="-1" data-src="/images/v340/fireworks.mp4" data-small="/images/v340/fireworks-small.mp4"></video>
 <button type="button" class="play" data-play="{t("fire_play")}" data-pause="{t("fire_pause")}">{t("fire_play")}</button></div></section>""" if not over else ""
     page += f"""<main id="main" class="home">
 {FIRST[first](lang)}
@@ -155,7 +162,7 @@ def home(lang, first="app"):
 {last}</div></section>
 
 <section class="live night" id="live"><div class="shell"><h2>{t("live_h")}</h2><p class="lede">{t("live_p")}</p></div>
-<ol class="moments shell">{moments}</ol>
+<ul class="faces">{faces}</ul>
 <div class="shell"><p class="more"><a href="/how/alight-alert/">{t("live_a")}</a><a href="{base}/plans/">{t("try_pro")}</a></p></div></section>
 
 <section class="styles" id="styles"><div class="shell"><h2>{t("style_h")}</h2><p class="lede">{t("style_p")}</p>

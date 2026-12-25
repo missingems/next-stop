@@ -10,6 +10,12 @@ from mrt import badges, metres, near, span_cell
 from shell import ROOT, SITE, STORE, app_card, breadcrumb, esc, find_box, foot, head, ld, shorter, top, write
 
 OPERATORS = {"SBST": "SBS Transit", "SMRT": "SMRT", "TTS": "Tower Transit", "GAS": "Go-Ahead"}
+# Card fares in cents from 26 December 2026: Public Transport Council, Fare Review Exercise 2026, Annex B.
+# Up to 3.2 km, then one step for every km. Feeder buses cost the first step at any distance, express buses 100 more
+# for adults, 65 more for seniors and 50 more for students. City Direct is not in that paper and Johor is paid in ringgit: no fares there.
+FARES_FROM = "26 December 2026"
+ADULT = (140, 151, 162, 172, 181, 188, 195, 199, 203, 207, 211, 215, 220, 224, 228, 233, 237, 240, 243, 246, 249, 251, 253, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270)
+CARDS = (("Adult card", ADULT, 100), ("Student card", (57, 65, 71, 76, 79, 83), 50), ("Senior card", (74, 84, 92, 99, 105, 112), 65))
 DAYS = (("WD", "Mon–Fri"), ("SAT", "Saturdays"), ("SUN", "Sundays, holidays"))
 
 
@@ -29,6 +35,15 @@ def night(value):
 
 def valid(value):
     return bool(clock(value))
+
+
+def fare(km, steps, extra=0):
+    tenths = round(km * 10)
+    return steps[min(len(steps) - 1, max(0, -((32 - tenths) // 10)))] + extra
+
+
+def dollars(cents):
+    return f"${cents / 100:.2f}"
 
 
 def order(no):
@@ -138,6 +153,17 @@ def build(snapshot, world):
             if len(parts) > 1 and len({v for _, v in parts}) == 1:
                 parts = [("All day", parts[0][1])]
             table += "".join(f'<tr><th scope="row">{label}</th><td>every {v} min</td></tr>' for label, v in parts)
+            kind = meta.get("Category", "")
+            priced = kind in ("TRUNK", "EXPRESS", "FEEDER") and not any(re.search("Johor|Larkin|Kotaraya", name(r["BusStopCode"])) for r in rows) and all(r.get("Distance") is not None for r in rows)
+            more = kind == "EXPRESS"
+            prices = ""
+            if priced:
+                reach = 0 if kind == "FEEDER" else rows[-1]["Distance"] - rows[0]["Distance"]
+                for label, steps, extra in CARDS:
+                    low, high = fare(0, steps, extra * more), fare(reach, steps, extra * more)
+                    prices += f'<tr><th scope="row">{label}</th><td>{dollars(low)}{f" to {dollars(high)}" if high > low else ", any distance" if kind == "FEEDER" else ""}</td></tr>'
+                prices = f'<table class="plain fares"><caption>Fares from {FARES_FROM}</caption>{prices}</table>'
+            by_stop = priced and kind != "FEEDER"
             items = ""
             for r in rows:
                 code = r["BusStopCode"]
@@ -147,10 +173,13 @@ def build(snapshot, world):
                         passed.setdefault(t["name"], t)
                         tag += f'<a class="tag" href="/mrt/{t["slug"]}/">{badges(world, t)}</a>'
                 km = f' · {r["Distance"]:.1f} km' if r.get("Distance") else ""
-                items += f'<li><a href="/stop/{code}/">{esc(name(code))}</a><small>{code}{km}</small>{tag}</li>'
+                pay = f'<span class="pay">{dollars(fare(r["Distance"] - rows[0]["Distance"], ADULT, 100 * more)) if r is not rows[0] else ""}</span>' if by_stop else ""
+                far = f' data-km="{r["Distance"]:g}"' if by_stop else ""
+                items += f'<li{far}><a href="/stop/{code}/">{esc(name(code))}</a><small>{code}{km}</small>{tag}{pay}</li>'
             length = rows[-1].get("Distance")
             sections.append(f'<section id="way-{d}"><h2>Bus {no} {esc(title[0].lower() + full(title[1:]))}</h2><p class="meta">From {esc(name(first["BusStopCode"]))}. {len(rows)} stops{f", {length:.1f} km" if length else ""}.</p>'
-                            f'{f"<table class=plain><caption>First and last bus, and how often it runs</caption>{table}</table>" if table else ""}<ol class="stoplist">{items}</ol></section>')
+                            f'{f"<table class=plain><caption>First and last bus, and how often it runs</caption>{table}</table>" if table else ""}{prices}'
+                            f'{f"""<p class="from" data-steps="{",".join(str(v + 100 * more) for v in ADULT)}">Adult card fare from <b>{esc(name(first["BusStopCode"]))}</b></p>""" if by_stop else ""}<ol class="stoplist{" priced" if by_stop else ""}">{items}</ol></section>')
         operator = OPERATORS.get(routes[(no, directions[0])][0]["Operator"], routes[(no, directions[0])][0]["Operator"])
         terminals = list(dict.fromkeys(ends(no, d)[1] for d in directions))
         labels[no] = " ↔ ".join(terminals)
@@ -184,9 +213,9 @@ def build(snapshot, world):
         ways = ('<p class="more down">' + "".join(f'<a href="#way-{d}">{esc(ends(no, d)[0])}</a>' for d in directions) + "</p>") if len(directions) > 1 else ""
         page = head(title, about, f"/bus/{no}/",
                     breadcrumb(("Bus services", "/bus/"), (f"Bus {no}", f"/bus/{no}/")))
-        page += top() + (f'<main id="main" class="shell dir">{find_box(quick=False)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/bus/">Bus services</a></nav><h1>Bus {esc(no)} route, first and last bus</h1>'
+        page += top() + (f'<main id="main" class="shell dir">{find_box(quick=False)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/bus/">Bus services</a></nav><h1>Bus {esc(no)} route, {"fares, " if "fares" in "".join(sections) else ""}first and last bus</h1>'
                          f'<p class="lead">{esc(lead)}</p>{ways}<a class="cta" href="{STORE}">Live arrival times for bus {esc(no)} in the app</a><div class="ways2">{"".join(sections)}</div>'
-                         + (f'<h2>Bus routes with the same stops</h2><ul class="chips">{alike}</ul>' if alike else "") + f'<p class="fine">Planned times from LTA DataMall, as of {taken}.</p>{app_card()}</main>\n')
+                         + (f'<h2>Bus routes with the same stops</h2><ul class="chips">{alike}</ul>' if alike else "") + f'<p class="fine">Planned times from LTA DataMall, as of {taken}.{" Fares from the Public Transport Council. Change to another bus or the MRT and you pay one fare for the whole distance." if "fares" in "".join(sections) else ""}</p>{app_card()}</main>\n')
         write(f"/bus/{no}/", page + foot())
 
     chips = "".join(f'<li><a href="/bus/{s}/" title="{esc(labels[s])}">{s}</a></li>' for s in services)

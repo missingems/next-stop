@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pictures for the 3.4.0 pages, cut from real app captures. Nothing is retouched: crops and sizes only.
 
-    python3 tools/build_art_340.py <folder with the release captures> <iphone bezel png> <iPad day capture of a street>
+    python3 tools/build_art_340.py <folder with the release captures> <iphone bezel png>
 
-Needs avifenc and ffmpeg on the PATH. Every picture is written as AVIF with a WebP fallback.
+The fireworks come from build_show.py. Needs avifenc on the PATH. Every picture is written as AVIF with a WebP fallback.
 """
 import pathlib
 import subprocess
@@ -17,7 +17,6 @@ OUT = ROOT / "images/v340"
 SRC = pathlib.Path(sys.argv[1])
 BEZEL = Image.open(sys.argv[2]).convert("RGBA").resize((1470, 3000), Image.LANCZOS)
 SCREEN = (75, 66, 1320, 2868)
-DAY = pathlib.Path(sys.argv[3])
 
 
 def save(im, name, widths, quality=56):
@@ -58,16 +57,6 @@ def phones():
     save(framed(shot("gallery/final/planner-08-train-then-bus.png")), "phone-plan", (360, 720))
 
 
-def scene():
-    """The street behind the first section. Day and night are cut to the same shape, 1.6 to 1 and upright for phones."""
-    day = Image.open(DAY).convert("RGB")
-    night = shot("shopping-streets/morning-23-dec/classic-orchard.png")
-    save(part(day, (0, .235, 1, .7037)), "scene-light", (1440, 2064), 60)
-    save(part(day, (.44, .245, 1, .755)), "scene-phone-light", (780, 1156), 62)
-    save(part(night, (0, .376, 1, .8447)), "scene-dark", (1440, 2064), 46)
-    save(part(night, (.45, .34, .99, .832)), "scene-phone-dark", (780, 1114), 48)
-
-
 def styles():
     box = (0.27, 0.115, 0.73, 0.605)
     for theme in ("light", "dark"):
@@ -88,20 +77,7 @@ def wide():
     save(sheet.crop((42, 838, 760, 1336)), "last-train", (718,), 60)
 
 
-def show():
-    """The gold bursts first, then the rest, so the clip opens with its best moment. A small file for phones."""
-    clip = SRC / "map-fireworks/fireworks-midnight-last-90s-v3.mp4"
-    order = "[0:v]split[a][b];[a]trim=81.5:87,setpts=PTS-STARTPTS[x];[b]trim=74:81.5,setpts=PTS-STARTPTS[y];[x][y]concat=n=2,crop=1280:720:0:110,fps=30"
-    for name, size, crf in (("fireworks", 1280, 29), ("fireworks-small", 640, 30)):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-an", "-filter_complex", f"{order},scale={size}:-2[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "veryslow",
-                        "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / f"{name}.mp4")], check=True)
-    with tempfile.TemporaryDirectory() as d:
-        still = pathlib.Path(d) / "s.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "83", "-i", str(clip), "-frames:v", "1", "-vf", "crop=1280:720:0:110", str(still)], check=True)
-        save(Image.open(still), "fireworks", (720, 1280), 52)
-
-
 OUT.mkdir(parents=True, exist_ok=True)
-for step in (phones, scene, styles, wide, show):
+for step in (phones, styles, wide):
     step()
     print(step.__name__)
